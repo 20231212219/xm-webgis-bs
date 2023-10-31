@@ -1,4 +1,6 @@
 import Vue from 'vue'
+import ElementUI from 'element-ui';
+import 'element-ui/lib/theme-chalk/index.css';
 import App from './App.vue'
 import router from './router'
 import store from './store'
@@ -6,6 +8,7 @@ import store from './store'
 import dataV from '@jiaminghi/data-view'
 
 Vue.use(dataV)
+Vue.use(ElementUI);
 
 Vue.config.productionTip = false
 

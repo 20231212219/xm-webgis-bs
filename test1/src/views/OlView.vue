@@ -1,10 +1,12 @@
 <template>
   <div class="map-box">
     <div class="title">
-      <dv-decoration-5 class="decoration"></dv-decoration-5>
-      <h3 class="title-text">地震数据可视化平台</h3>
+      <dv-decoration-5 class="decoration transfromColor"></dv-decoration-5>
+      <h3 class="title-text transfromColor">地震数据可视化平台</h3>
     </div>
     <div id="map" class="map"></div>
+    <!-- 组件 -->
+    <left-row></left-row>
   </div>
 </template>
 
@@ -28,12 +30,19 @@ import { Style, Stroke, Fill } from "ol/style";
 import { fromLonLat } from "@/utils";
 
 import VectorSource from "ol/source/Vector";
+
+import LeftRow from '@/components/LeftRow'
 export default {
   name: "Test1OlView",
-
+  components: { 'left-row':LeftRow },
   data() {
     return {
       openMap: null,
+
+      // token
+      token: 'b9031f80391e6b65bd1dd80dcde1b097',
+      token1: 'bffd0ce8bba01c741131af47c414eafc',
+      t: 'cfa8d419cee99810c9987fca7fe904c9',
       // 西宁的坐标
       center: [104, 36],
       z: 4.5,
@@ -47,30 +56,42 @@ export default {
   methods: {
     initMap() {
       let _this = this;
-      let layerOrigin = new LayerTile({
-        name: "天地图矢量图层",
+
+      //高德使用
+      var gaodeMapLayer = new TileLayer({
+        title: "高德地图",
         className: "baseLayerClass",
         source: new XYZ({
-          url: "http://t4.tianditu.com/DataServer?T=vec_w&tk=b9031f80391e6b65bd1dd80dcde1b097&x={x}&y={y}&l={z}",
-          // wrapX: false,
-          crossOrigin: 'anonymous'
+          url: 'http://wprd0{1-4}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&x={x}&y={y}&z={z}',
+          wrapX: false
         })
       });
+
+      // 天地图
+      // let layerOrigin = new LayerTile({
+      //   name: "天地图矢量图层",
+      //   className: "baseLayerClass",
+      //   source: new XYZ({
+      //     url: `http://t4.tianditu.com/DataServer?T=vec_w&tk=${_this.token}&x={x}&y={y}&l={z}`,
+      //     // wrapX: false,
+      //     crossOrigin: 'anonymous'
+      //   })
+      // });
       // 标注图层(就是我们所看见的行政区名称，道路)
-      var tileMark = new TileLayer({
-        title: '标注图层',
-        className: "baseLayerClass",
-        source: new XYZ({
-          // wrapX: false,
-          crossOrigin: 'anonymous',
-          url: 'http://t4.tianditu.com/DataServer?T=cva_w&tk=b9031f80391e6b65bd1dd80dcde1b097&x={x}&y={y}&l={z}',
-          crossOrigin: 'anonymous',
-        })
-      })
+      // var tileMark = new TileLayer({
+      //   title: '标注图层',
+      //   className: "baseLayerClass",
+      //   source: new XYZ({
+      //     // wrapX: false,
+      //     crossOrigin: 'anonymous',
+      //     url: 'http://t4.tianditu.com/DataServer?T=cva_w&tk=b9031f80391e6b65bd1dd80dcde1b097&x={x}&y={y}&l={z}',
+      //     crossOrigin: 'anonymous',
+      //   })
+      // })
 
       this.openMap = new Map({
         target: "map",
-        layers: [layerOrigin, tileMark],
+        layers: [gaodeMapLayer],
         view: new View({
           projection: "EPSG:3857",   // 3857
           center: fromLonLat(_this.center[0], _this.center[1]),
@@ -135,7 +156,7 @@ export default {
     font-weight: bold;
     margin-top: 5px;
     // text-shadow: 0 5px 5px #3f96a5;
-    animation: flicker 1.2s infinite;
+    // animation: flicker 1.2s infinite;
   }
 
 }
@@ -156,4 +177,5 @@ export default {
     scale: 1;
   }
 
-}</style>
+}
+</style>

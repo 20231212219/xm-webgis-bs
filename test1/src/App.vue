@@ -2,9 +2,9 @@
   <div id="app">
     <dv-full-screen-container>
       <!-- <div class="loading-box" v-if="loading"><dv-loading >Loading...</dv-loading></div> -->
-      <dv-border-box-10 class="border-box">
+      <dv-border-box-8 class="border-box" :dur="30">
         
-      </dv-border-box-10>
+      </dv-border-box-8>
       <router-view/>
     </dv-full-screen-container>
     
@@ -43,8 +43,12 @@ export default {
   margin: 0;
 }
 .baseLayerClass{
-  filter:grayscale(100%) sepia(51%) invert(100%) saturate(350%) ;
+  filter:grayscale(100%) sepia(51%) invert(100%) saturate(450%) ;
 }
+.transfromColor{
+  filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
+}
+
 .geoJsonLine{
   box-shadow: 0 0 10px rgb(255, 6, 6);
 }
