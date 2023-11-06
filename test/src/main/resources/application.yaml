@@ -7,5 +7,6 @@ spring:
     username: postgres
     password: admin
     driver-class-name: org.postgresql.Driver
-
-
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
