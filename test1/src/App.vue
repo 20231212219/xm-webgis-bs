@@ -46,7 +46,7 @@ export default {
   filter:grayscale(100%) sepia(51%) invert(100%) saturate(450%) ;
 }
 .transfromColor{
-  filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
+  // filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
 }
 
 .geoJsonLine{
