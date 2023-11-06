@@ -32,6 +32,8 @@ import { fromLonLat } from "@/utils";
 import VectorSource from "ol/source/Vector";
 
 import LeftRow from '@/components/LeftRow'
+
+import {getDataAll} from "@/api/index"
 export default {
   name: "Test1OlView",
   components: { 'left-row':LeftRow },
@@ -51,6 +53,7 @@ export default {
 
   mounted() {
     this.initMap();
+    this.getDataAll()
   },
 
   methods: {
@@ -118,6 +121,11 @@ export default {
 
       this.openMap.addLayer(geoJson)
     },
+
+    async getDataAll(){
+      const {data: res} = await getDataAll(2011, 2012);
+      console.log(res);
+    }
   },
 };
 </script>
