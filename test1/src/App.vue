@@ -63,4 +63,64 @@ export default {
   pointer-events: none;
   z-index: 9;
 }
+
+
+
+
+/**橙色点扩散闪烁样式*/
+.point_animation {
+  position: absolute;
+  background: #ff9900;
+  width: 16px;
+  height: 16px;
+  border: 2px #ff9900 solid;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.point_animation p,
+.point_animation span {
+  position: relative;
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+  animation: point_animation 1.5s infinite;
+  // box-shadow: 0px 0px 1px #ff9900;
+  margin: 0px;
+  border-radius: 50%;
+}
+
+.point_animation span {
+  animation-delay: 0.8s;
+}
+
+@keyframes point_animation {
+  0% {
+    transform: scale(1);
+    background-color: #ff9900;
+  }
+
+  100% {
+    transform: scale(8);
+    background-color: #ff990055;
+  }
+}
+
+/**红色点扩散闪烁样式*/
+.css_animation {
+  height: 50px;
+  width: 50px;
+  border-radius: 25px;
+  background: rgba(255, 0, 0, 0.9);
+  transform: scale(0);
+  animation: mypoint 3s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes mypoint {
+  to {
+    transform: scale(1.5);
+    background: rgba(0, 0, 0, 0);
+  }
+}
 </style>

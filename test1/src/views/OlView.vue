@@ -11,7 +11,8 @@
 </template>
 
 <script>
-import { Map, View, Feature } from "ol";
+import { Map, View, Feature, Overlay } from "ol";
+
 import * as olProj from "ol/proj";
 import { Transform } from "ol/transform";
 import VectorLayer from "ol/layer/Vector";
@@ -33,10 +34,10 @@ import VectorSource from "ol/source/Vector";
 
 import LeftRow from '@/components/LeftRow'
 
-import {getDataAll} from "@/api/index"
+import { getDataAll } from "@/api/index"
 export default {
   name: "Test1OlView",
-  components: { 'left-row':LeftRow },
+  components: { 'left-row': LeftRow },
   data() {
     return {
       openMap: null,
@@ -66,7 +67,8 @@ export default {
         className: "baseLayerClass",
         source: new XYZ({
           url: 'http://wprd0{1-4}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&x={x}&y={y}&z={z}',
-          wrapX: false
+          wrapX: false,
+          extent:[68.17665, 7.96553, 97.40256, 35.49401]
         })
       });
 
@@ -98,7 +100,8 @@ export default {
         view: new View({
           projection: "EPSG:3857",   // 3857
           center: fromLonLat(_this.center[0], _this.center[1]),
-          zoom: _this.z
+          zoom: _this.z,
+          // extent: [-180, -90, 180, 90]
         }),
         // 显示鼠标位置坐标
         controls: []
@@ -120,11 +123,37 @@ export default {
       })
 
       this.openMap.addLayer(geoJson)
+
+      this.setFlashPoint()
     },
 
-    async getDataAll(){
-      const {data: res} = await getDataAll(2011, 2012);
+    async getDataAll() {
+      const { data: res } = await getDataAll(2011, 2012);
       console.log(res);
+    },
+    setFlashPoint() {
+      //第一种样式
+      var element = document.createElement("div");
+      element.className = "point_animation";
+      var p = document.createElement("p");
+      var span = document.createElement("span");
+      element.appendChild(p);
+      element.appendChild(span);
+      var point_overlay = new Overlay({
+        element: element,
+        positioning: 'center-center',
+      });
+      this.openMap.addOverlay(point_overlay);
+      point_overlay.setPosition(fromLonLat(120, 30));
+      //第二种样式
+      var ele = document.createElement("div");
+      ele.className = "css_animation";
+      var point_overlay2 = new Overlay({
+        element: ele,
+        positioning: 'center-center',
+      });
+      this.openMap.addOverlay(point_overlay2);
+      point_overlay2.setPosition(fromLonLat(110, 30));
     }
   },
 };
@@ -186,4 +215,5 @@ export default {
   }
 
 }
+
 </style>
