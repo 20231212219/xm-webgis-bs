@@ -50,7 +50,7 @@ myaxios.interceptors.request.use((config) => {
   return config
 }, (error) => {
   Message.error('请求超时')
-  return Promise.reject(error)
+  // return Promise.reject(error)
 })
 
 // // 相应拦截器

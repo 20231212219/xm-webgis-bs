@@ -6,11 +6,26 @@
                 <h4 style="text-align: center; margin: 0; font-size: 20px;">实时数据</h4>
             </div> -->
             <div class="content">
+                <div class="tools">
+                    <dv-decoration-7 :dur="2" class="title">&nbsp;实时信息&nbsp;</dv-decoration-7>
+                    <div class="tool">
+                        <i class="el-icon-close"></i>
+                    </div>
+                </div>
+                
                 <div class="box-content">
+
                     <Top />
                 </div>
-                <div class="box-content"></div>
-                <div class="box-content"></div>
+                <dv-decoration-7 class="title">&nbsp;逐年统计&nbsp;</dv-decoration-7>
+
+                <div class="box-content">
+                    <Center/>
+                </div>
+                <dv-decoration-7 class="title">&nbsp;历史统计&nbsp;</dv-decoration-7>
+                <div class="box-content">
+                    <Bottom />
+                </div>
             </div>
 
         </div>
@@ -20,9 +35,11 @@
 
 <script>
 import Top from '@/components/Left_top.vue';
+import Bottom from '@/components/Left_bottom.vue';
+import Center from '@/components/Left_center.vue';
 export default {
     name: 'Test1LeftRow',
-    components: { Top },
+    components: { Top, Bottom, Center },
     data() {
         return {
 
@@ -54,6 +71,7 @@ export default {
     -webkit-backdrop-filter: saturate(150%) blur(8px);
 
     // box-shadow: 14px 0px 16px -5px #000056;
+    color: #1dc1f5;
 
     animation: run 1s linear;
 
@@ -100,10 +118,34 @@ export default {
     }
 
     .box-content:nth-child(1n) {
-        flex: 1;
+        flex: 2;
     }
 
     .box-content:nth-child(2n) {
-        flex: 2;
+        flex: 1;
     }
-}</style>
+}
+
+
+.tools {
+    // display: flex;
+    // flex-direction: row;
+    // flex-wrap: nowrap;
+    // justify-content: space-around;
+    // align-items: center;
+    position: relative;
+    width: 100%;
+    margin-bottom: 5px;
+    .title {
+        width: 100%;
+        height: 30px;
+    }
+
+    .tool {
+        position: absolute;
+        right: 10px;
+        top: 5px;
+        background: #4687e240;
+    }
+}
+</style>

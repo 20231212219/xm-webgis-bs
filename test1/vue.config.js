@@ -31,5 +31,10 @@ module.exports = defineConfig({
         CESIUM_BASE_URL: JSON.stringify('')
       })
     ],
+  },
+  devServer:{
+    client: {
+      overlay: false,
+    },
   }
 })

@@ -2,12 +2,10 @@
   <div id="app">
     <dv-full-screen-container>
       <!-- <div class="loading-box" v-if="loading"><dv-loading >Loading...</dv-loading></div> -->
-      <dv-border-box-8 class="border-box" :dur="30">
-        
-      </dv-border-box-8>
-      <router-view/>
+      <!-- <dv-border-box-8 class="border-box" :dur="3000"></dv-border-box-8> -->
+      <router-view />
     </dv-full-screen-container>
-    
+
   </div>
 </template>
 <script>
@@ -16,7 +14,7 @@ export default {
 
   data() {
     return {
-      loading:true,
+      loading: true,
     };
   },
 
@@ -27,7 +25,7 @@ export default {
   },
 
   methods: {
-    
+
   },
 };
 </script>
@@ -42,23 +40,26 @@ export default {
   padding: 0;
   margin: 0;
 }
-.baseLayerClass{
-  filter:grayscale(100%) sepia(51%) invert(100%) saturate(450%) ;
+
+.baseLayerClass {
+  filter: grayscale(100%) sepia(51%) invert(100%) saturate(450%);
 }
-.transfromColor{
+
+.transfromColor {
   // filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
 }
 
-.geoJsonLine{
+.geoJsonLine {
   box-shadow: 0 0 10px rgb(255, 6, 6);
 }
-.loading-box{
+
+.loading-box {
   width: 100%;
   height: 100%;
   background: #4788e39d !important;
 }
 
-.border-box{
+.border-box {
   position: absolute !important;
   pointer-events: none;
   z-index: 9;
@@ -123,4 +124,14 @@ export default {
     background: rgba(0, 0, 0, 0);
   }
 }
+
+.row-item {
+  height: 50px !important;
+  text-align: left !important;
+}
+.el-descriptions__body{
+    background-color: inherit !important;
+    color: inherit !important;
+}
+
 </style>

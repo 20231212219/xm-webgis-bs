@@ -68,4 +68,16 @@ public class Point1Controller {
 	public List<Point1> getOne(){
 		return point1Mapper.getList();
 	}
+
+
+	@GetMapping("/rank")
+	public Object getByRank(){
+
+		List<Point1> list = point1Service.list();
+
+
+
+
+		return null;
+	}
 }
