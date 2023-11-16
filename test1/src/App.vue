@@ -5,7 +5,6 @@
       <!-- <dv-border-box-8 class="border-box" :dur="3000"></dv-border-box-8> -->
       <router-view />
     </dv-full-screen-container>
-
   </div>
 </template>
 <script>

@@ -12,7 +12,7 @@
                         <i class="el-icon-close"></i>
                     </div>
                 </div>
-                
+
                 <div class="box-content">
 
                     <Top />
@@ -20,7 +20,7 @@
                 <dv-decoration-7 class="title">&nbsp;逐年统计&nbsp;</dv-decoration-7>
 
                 <div class="box-content">
-                    <Center/>
+                    <Center />
                 </div>
                 <dv-decoration-7 class="title">&nbsp;历史统计&nbsp;</dv-decoration-7>
                 <div class="box-content">
@@ -42,16 +42,20 @@ export default {
     components: { Top, Bottom, Center },
     data() {
         return {
-
+            dataList:null
         };
     },
 
     mounted() {
-
+        this.getList()
     },
 
     methods: {
-
+        async getList() {
+            const { data: res } = await this.$axios.get("/api1")
+            this.dataList = JSON.parse(res.split('(')[1].split(')')[0]);
+            console.log(this.dataList.shuju);
+        }
     },
 };
 </script>
@@ -136,6 +140,7 @@ export default {
     position: relative;
     width: 100%;
     margin-bottom: 5px;
+
     .title {
         width: 100%;
         height: 30px;

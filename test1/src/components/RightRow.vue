@@ -18,11 +18,12 @@
                         <el-descriptions-item label="纬度">88.5741</el-descriptions-item>
                         <el-descriptions-item label="深度">44</el-descriptions-item>
                         <el-descriptions-item label="震级">6.8</el-descriptions-item>
-                        <el-descriptions-item label="发生地">江苏省苏州市吴中区吴中大道 1188 号</el-descriptions-item>
+                        <el-descriptions-item label="发点" :span="2">江苏省苏州市吴中区吴中大道 1188 号</el-descriptions-item>
+                        <el-descriptions-item label="损害">--</el-descriptions-item>
                     </el-descriptions>
 
                 </div>
-                <dv-decoration-7 class="title">&nbsp;范围统计&nbsp;</dv-decoration-7>
+                <dv-decoration-7 class="title">&nbsp;缓冲区分析&nbsp;</dv-decoration-7>
 
                 <div class="box-content">
                     <Center/>

@@ -44,16 +44,27 @@ export default {
             color: '#1dc1f5'
           }
         },
+        tooltip: {
+          confine: true,
+          trigger: 'item',
+          axisPointer: {
+            type: 'cross',
+            axis: 'y',
+            snap: true
+          },
+          enterable: true, //鼠标是否可以移动到tooltip区域内
+        },
         radar: {
           // shape: 'circle',
-          radius:'60%',
+          splitNumber: 3,
+          radius: '60%',
           indicator: [
-            { name: '≤3', max: 100 },
-            { name: '≤4.5', max: 100 },
-            { name: '≤6 ', max: 100 },
-            { name: '≤7', max: 100 },
-            { name: '≤8', max: 100 },
-            { name: '≥8', max: 100 }
+            { name: '≤3' },
+            { name: '≤4.5' },
+            { name: '≤6 ' },
+            { name: '≤7' },
+            { name: '≤8' },
+            { name: '≥8' }
           ]
         },
         series: [
@@ -72,7 +83,7 @@ export default {
             ]
           }
         ],
-        grid:{
+        grid: {
           left: 60,
         }
       };
