@@ -33,6 +33,8 @@ public class Point1Controller {
 	public Map<Integer, Object> getAll(){
 		int startYear = 2009;
 		int endYear = 2023;
+
+
 		return this.getDataList(startYear, endYear);
 	}
 
