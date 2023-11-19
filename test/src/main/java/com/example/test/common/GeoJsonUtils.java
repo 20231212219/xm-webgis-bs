@@ -5,6 +5,9 @@ import org.geotools.feature.FeatureIterator;
 import org.geotools.geojson.feature.FeatureJSON;
 import org.geotools.geometry.jts.JTSFactoryFinder;
 import org.locationtech.jts.geom.*;
+//import org.locationtech.jts.geom.Coordinate;
+//import org.locationtech.jts.geom.Point;
+//import org.locationtech.jts.geom.Polygon;
 import org.opengis.feature.Feature;
 import org.opengis.feature.Property;
 
@@ -22,8 +25,8 @@ public class GeoJsonUtils {
 	 */
 	public static FeatureCollection getFeatureCollection(String geoJsonFilePath) throws FileNotFoundException {
 		// 读取 GeoJson 文件
-//		InputStream resourceAsStream = GeoJsonUtils.class.getResourceAsStream(geoJsonFilePath);
-		InputStream resourceAsStream = new FileInputStream("E:\\Edge Download\\若羌县.json");
+		InputStream resourceAsStream = new FileInputStream(geoJsonFilePath);
+//		InputStream resourceAsStream = new FileInputStream("E:\\Edge Download\\China_1.json");
 		FeatureJSON featureJSON = new FeatureJSON();
 		try {
 			return featureJSON.readFeatureCollection(resourceAsStream);
@@ -63,23 +66,29 @@ public class GeoJsonUtils {
 	 */
 	public static Map<String, Object> properties(double longitude, double latitude, FeatureCollection featureCollection) {
 		FeatureIterator features = featureCollection.features();
+		Map<String, Object> map = new HashMap<>();
+		boolean contains;
 		try {
 			while (features.hasNext()) {
 				Feature next = features.next();
-				boolean contains = isContains(longitude, latitude, next);
+				contains = isContains(longitude, latitude, next);
 				// 如果点在面内则返回所需属性
 				if (contains) {
 					Collection<? extends Property> value = next.getValue();
 					HashMap<String, Object> properties = new HashMap<>();
-					properties.put("code", next.getProperty("adcode").getValue());
-					properties.put("name", next.getProperty("name").getValue());
-					return properties;
+					properties.put("code", next.getProperty("code").getValue());
+					properties.put("cityName", next.getProperty("fullname").getValue());
+					properties.put("bbox", next.getProperty("bbox").getValue());
+					map.put("contains",contains);
+					map.put("properties", properties);
+					return map;
 				}
 			}
 		} finally {
 			features.close();
 		}
-		return null;
+		map.put("contains", false);
+		return map;
 	}
 
 	private static boolean isContains(double longitude, double latitude, Feature feature) {
@@ -87,7 +96,7 @@ public class GeoJsonUtils {
 		Property geometry = feature.getProperty("geometry");
 		Object value = geometry.getValue();
 		// 创建坐标的point
-		GeometryFactory geometryFactory = JTSFactoryFinder.getGeometryFactory();
+		org.locationtech.jts.geom.GeometryFactory geometryFactory = JTSFactoryFinder.getGeometryFactory();
 		Point point = geometryFactory.createPoint(new Coordinate(longitude, latitude));
 		boolean contains = false;
 		// 判断是单面还是多面

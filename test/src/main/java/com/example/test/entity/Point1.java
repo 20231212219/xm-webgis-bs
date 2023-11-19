@@ -1,17 +1,9 @@
 package com.example.test.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.example.test.common.MyGeometryTypeHandler;
-import com.fasterxml.jackson.databind.util.JSONPObject;
-import netscape.javascript.JSObject;
-import org.postgis.Geometry;
-import org.postgis.Point;
-
 import lombok.Data;
 
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
 
 @Data
 public class Point1 {
@@ -34,4 +26,6 @@ public class Point1 {
 	private Double scale;
 
 	private Double depth;
+
+	private String dId;
 }

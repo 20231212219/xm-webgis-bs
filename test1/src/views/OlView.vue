@@ -11,8 +11,8 @@
 
     <div class="bottom-components">
       <dv-border-box-10 backgroundColor="#00003bc1" :color="['#4789e3', '#65bfe5']" class="left-row-bg">
-      <Time-Scroll></Time-Scroll>
-      
+        <Time-Scroll></Time-Scroll>
+
       </dv-border-box-10>
     </div>
 
@@ -21,7 +21,7 @@
 
 <script>
 import { Map, View, Feature, Overlay } from "ol";
-
+import { Polygon } from "ol/geom";
 import * as olProj from "ol/proj";
 import { Transform } from "ol/transform";
 import VectorLayer from "ol/layer/Vector";
@@ -48,7 +48,7 @@ import Time_Scroll from "@/components/Time_Scroll.vue";
 import { getDataAll } from "@/api/index"
 export default {
   name: "Test1OlView",
-  components: { 'left-row': LeftRow , 'right-row': RightRow, "Time-Scroll":Time_Scroll},
+  components: { 'left-row': LeftRow, 'right-row': RightRow, "Time-Scroll": Time_Scroll },
   data() {
     return {
       openMap: null,
@@ -124,6 +124,7 @@ export default {
         className: "geoJsonLine",
         source: new VectorSource({
           url: "./geoJson/China_line_.json",
+          // url: "./geoJson/China.json",
           format: new GeoJSON(),
         }),
         style: new Style({
@@ -133,8 +134,11 @@ export default {
           }),
         })
       })
-
       this.openMap.addLayer(geoJson)
+
+      
+
+
 
       this.setFlashPoint()
     },
