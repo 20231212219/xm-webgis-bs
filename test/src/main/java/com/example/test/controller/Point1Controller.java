@@ -1,5 +1,6 @@
 package com.example.test.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
 import com.example.test.mapper.Point1Mapper;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,25 +32,26 @@ public class Point1Controller {
 	int startMonth = 1;
 	int endMonth = 12;
 	@GetMapping
-	public Map<Integer, Object> getAll(){
+	public List<Map<Integer,Object>> getAll(){
 		int startYear = 2009;
 		int endYear = 2023;
 
 
 		return this.getDataList(startYear, endYear);
 	}
+//
+//	@GetMapping("/year")
+//	public Map<Integer, Object> getByYear(@RequestParam int start, @RequestParam int end){
+//		return this.getDataList(start, end);
+//	}
 
-	@GetMapping("/year")
-	public Map<Integer, Object> getByYear(@RequestParam int start, @RequestParam int end){
-		return this.getDataList(start, end);
-	}
 
-
-	public Map<Integer, Object> getDataList(int startYear, int endYear){
+	public List<Map<Integer,Object>> getDataList(int startYear, int endYear){
 		List<Point1> point1s;
 		point1s = point1Mapper.getList();
 
 		Map<Integer,Object> map = new HashMap<>();
+		List<Map<Integer,Object>> mapList = new ArrayList<>();
 
 		for (;startYear <= endYear; startYear ++){
 			Map<Integer,Object> m = new HashMap<>();
@@ -60,10 +63,15 @@ public class Point1Controller {
 
 				m.put(startMonth, byMonth);
 			}
-			map.put(startYear,m);
+//			map.put(startYear,m);
+			Map<Integer, Object> a = new HashMap<>();
+			a.put(startYear,m);
+			mapList.add(a);
+
 		}
 
-		return map;
+
+		return mapList;
 	}
 
 	@GetMapping("/xy")
@@ -81,5 +89,26 @@ public class Point1Controller {
 
 
 		return null;
+	}
+
+	@GetMapping("/lastOne")
+	public Point1 getLastOne(){
+//		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
+//		queryWrapper.orderByDesc(Point1::getId);
+//		queryWrapper.last("limit 1");
+
+
+		Point1 one = point1Mapper.getLastOne();
+
+		return one;
+	}
+
+
+	@GetMapping("/getByCity")
+	public List<Map<String, Object>> getByCity(){
+
+		List<Map<String, Object>> byCity = point1Mapper.getByCity();
+
+		return byCity;
 	}
 }

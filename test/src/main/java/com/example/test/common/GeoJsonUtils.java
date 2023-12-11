@@ -109,4 +109,9 @@ public class GeoJsonUtils {
 		}
 		return contains;
 	}
+
+	public static String geometryToString(double lat, double lon){
+		String geoStr = "POINT" + "(" + lat + " " + lon + ")";
+		return geoStr;
+	}
 }

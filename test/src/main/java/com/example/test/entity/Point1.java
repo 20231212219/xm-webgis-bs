@@ -21,11 +21,13 @@ public class Point1 {
 
 	private String location;
 
-	private LocalDateTime time;
+	private String time;
 
 	private Double scale;
 
 	private Double depth;
 
 	private String dId;
+
+	private String city;
 }

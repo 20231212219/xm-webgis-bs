@@ -3,6 +3,8 @@ package com.example.test.entity;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import org.postgis.Geometry;
+import org.postgis.Point;
 
 import java.time.LocalDateTime;
 
@@ -20,7 +22,7 @@ public class GPoint {
 
 	private String location;
 
-	private LocalDateTime time;
+	private String time;
 
 	private Double scale;
 
