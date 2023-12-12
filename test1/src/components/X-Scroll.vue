@@ -30,7 +30,7 @@ export default {
 
 <style lang="less" scoped>
 .scroll-box {
-    width: 60px;
+    width: 65px;
     height: 900px;
     box-sizing: border-box;
     overflow-y: auto;
@@ -43,7 +43,7 @@ export default {
 
 .content-box {
     width: fit-content;
-    height: 50px;
+    height: 65px;
     box-sizing: border-box;
     position: absolute;
     top: 0;
@@ -53,6 +53,7 @@ export default {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
+    overflow: auto;
 }
 
 ::-webkit-scrollbar {

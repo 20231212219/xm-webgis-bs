@@ -1,6 +1,7 @@
 <template>
   <div id="app">
-    <dv-full-screen-container>
+    <dv-full-screen-container v-loading="loading" element-loading-text="拼命加载中" element-loading-spinner="el-icon-loading"
+      element-loading-background="rgba(0, 0, 0, 0.8)">
       <!-- <div class="loading-box" v-if="loading"><dv-loading >Loading...</dv-loading></div> -->
       <!-- <dv-border-box-8 class="border-box" :dur="3000"></dv-border-box-8> -->
       <router-view />
@@ -18,9 +19,9 @@ export default {
   },
 
   mounted() {
-    // setTimeout(() => {
-    //   this.loading = false
-    // }, 110000);
+    setTimeout(() => {
+      this.loading = false
+    }, 3000);
   },
 
   methods: {
@@ -44,9 +45,10 @@ export default {
   filter: grayscale(100%) sepia(51%) invert(100%) saturate(450%);
 }
 
-.transfromColor {
-  // filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
-}
+// .transfromColor {
+//   // filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
+// }
+
 
 .geoJsonLine {
   box-shadow: 0 0 10px rgb(255, 6, 6);
@@ -76,6 +78,7 @@ export default {
   border: 2px #ff9900 solid;
   border-radius: 50%;
   position: absolute;
+  cursor: pointer;
 }
 
 .point_animation p,
@@ -88,6 +91,7 @@ export default {
   // box-shadow: 0px 0px 1px #ff9900;
   margin: 0px;
   border-radius: 50%;
+  cursor: pointer;
 }
 
 .point_animation span {
@@ -111,10 +115,23 @@ export default {
   height: 50px;
   width: 50px;
   border-radius: 25px;
-  background: rgba(255, 0, 0, 0.9);
+  background: rgba(255, 0, 0, 0.8);
   transform: scale(0);
   animation: mypoint 3s;
   animation-iteration-count: infinite;
+  cursor: pointer;
+}
+
+.css_animation::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 0, 0, 1);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
 @keyframes mypoint {
@@ -128,9 +145,9 @@ export default {
   height: 50px !important;
   text-align: left !important;
 }
-.el-descriptions__body{
-    background-color: inherit !important;
-    color: inherit !important;
-}
 
+.el-descriptions__body {
+  background-color: inherit !important;
+  color: inherit !important;
+}
 </style>

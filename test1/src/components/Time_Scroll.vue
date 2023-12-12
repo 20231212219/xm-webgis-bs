@@ -27,9 +27,9 @@
             <Timing text="3" /> -->
             <XScroll>
                 <template v-for="item in list">
-                    <Timing :text="item.year.toString() + '年'" size="big" />
+                    <Timing :year="item.year.toString()" size="big" />
                     <template v-for="i in item.month">
-                        <Timing :text="i.toString() + '月'"/>
+                        <Timing :month="i.toString()" :year="item.year.toString()" :classString="cs" />
                     </template>
                 </template>
             </XScroll>
@@ -52,16 +52,31 @@ export default {
                 { year: 2009, month: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
                 { year: 2010, month: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
                 { year: 2011, month: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
-            ]
+            ],
+            cs: {year: null, month: null},
+            y: 0,
+            m: 0,
         };
     },
 
     mounted() {
+        let y = 0, m = 0;
+        setInterval(() => {
+            if (y == this.list.length) y = 0;
+            if (m == this.list[y].month.length) m = 0,y ++;
 
+            // console.log(`${this.list[y].year}-${this.list[y].month[m]}`);
+            // this.cs = `${this.list[y].year}-${this.list[y].month[m]}`
+            this.cs = {year: this.list[y].year, month: this.list[y].month[m]};
+
+            m++;
+        }, 4000);
     },
 
     methods: {
+        getcs(y, m) {
 
+        }
     },
 };
 </script>

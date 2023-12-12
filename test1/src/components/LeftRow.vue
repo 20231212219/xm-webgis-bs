@@ -37,12 +37,14 @@
 import Top from '@/components/Left_top.vue';
 import Bottom from '@/components/Left_bottom.vue';
 import Center from '@/components/Left_center.vue';
+import { saveGPData } from '@/api';
 export default {
     name: 'Test1LeftRow',
     components: { Top, Bottom, Center },
     data() {
         return {
-            dataList:null
+            dataList: null,
+            point: null
         };
     },
 
@@ -54,9 +56,24 @@ export default {
         async getList() {
             const { data: res } = await this.$axios.get("/api1")
             this.dataList = JSON.parse(res.split('(')[1].split(')')[0]);
-            console.log(this.dataList.shuju);
-        }
+            this.dataList.shuju.forEach(async item => {
+                let ob = {
+                    'location': item.LOCATION_C,
+                    'lat': item.EPI_LAT,
+                    'lon': item.EPI_LON,
+                    'scale': item.M,
+                    'depth': item.EPI_DEPTH,
+                    'time': item.O_TIME,
+                    'did': item.NEW_DID
+                }
+                const { data: res } = await saveGPData(ob);
+                if (res.contains) {
+                    this.$store.commit("setPoint", res.points)
+                }
+            });
+        },
     },
+
 };
 </script>
 
@@ -75,10 +92,9 @@ export default {
     -webkit-backdrop-filter: saturate(150%) blur(8px);
 
     // box-shadow: 14px 0px 16px -5px #000056;
-    color: #1dc1f5;
 
     animation: run 1s linear;
-
+    color: #1dc1f5;
 }
 
 @keyframes run {
@@ -99,8 +115,6 @@ export default {
     bottom: 0;
     width: 100%;
     height: 100%;
-    // color: #4789e3;
-    color: #3f96a5;
 
     .border-box {
         width: 95%;
