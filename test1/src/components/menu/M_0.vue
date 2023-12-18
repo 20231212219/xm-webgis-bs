@@ -13,7 +13,7 @@
       <div class="content">
         <div class="tools">
           <dv-decoration-7 :dur="2" class="title"
-            >&nbsp;M_0&nbsp;</dv-decoration-7
+            >&nbsp;详细信息&nbsp;</dv-decoration-7
           >
           <div class="tool">
             <i class="el-icon-close" @click="removeFn"></i>
@@ -35,31 +35,52 @@
             <el-descriptions-item label="损害">--</el-descriptions-item>
           </el-descriptions>
         </div>
-<!--        <dv-decoration-7 class="title">&nbsp;缓冲区分析&nbsp;</dv-decoration-7>
- 
+        <dv-decoration-7 class="title">&nbsp;缓冲区分析&nbsp;</dv-decoration-7>
+
         <div class="box-content">
           <Center />
         </div>
         <dv-decoration-7 class="title">&nbsp;网络信息&nbsp;</dv-decoration-7>
         <div class="box-content">
           <Bottom />
-        </div> -->
+        </div>
       </div>
     </div>
   </dv-border-box-10>
 </template>
 
 <script>
+import Top from "@/components/Left_top.vue";
+import Bottom from "@/components/Left_bottom.vue";
+import Center from "@/components/Right_center.vue";
 export default {
   name: "Test1LeftRow",
+  components: { Top, Bottom, Center },
   data() {
     return {
-      right: -500,
+      right: 0,
+      flag: 'M0',
     };
   },
 
   mounted() {},
-
+  computed: {
+    getMenuFlag() {
+      return this.$store.state.activeMenu;
+    },
+  },
+  watch: {
+    getMenuFlag: {
+      handler(newValue, oldValue) {
+        this.right = -500;
+        if (newValue === this.flag) {
+          this.right = 0;
+        }
+      },
+      deep: true,
+      immediate: true,
+    },
+  },
   methods: {
     removeFn() {
       console.log("removeFn");
@@ -81,8 +102,6 @@ export default {
   backdrop-filter: saturate(150%) blur(8px);
   -webkit-backdrop-filter: saturate(150%) blur(8px);
   animation: run 1s linear;
-  transition: 0.5s linear;
-  -webkit-transition: 0.5s linear;
   color: #1dc1f5;
 }
 

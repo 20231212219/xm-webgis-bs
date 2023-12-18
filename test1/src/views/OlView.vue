@@ -6,13 +6,13 @@
     </div>
     <div class="menu-box">
       <div class="menu menu-left">
-        <div class="menu-item">图源</div>
-        <div class="menu-item">图层</div>
-        <div class="menu-item">查询</div>
+        <div @click="showMenuFn('M1')" class="menu-item">图源</div>
+        <div @click="showMenuFn('M2')" class="menu-item">图层</div>
+        <div @click="showMenuFn('M3')" class="menu-item">查询</div>
       </div>
       <div class="menu menu-right">
-        <div class="menu-item">工具</div>
-        <div class="menu-item">关于</div>
+        <div @click="showMenuFn('M4')" class="menu-item">工具</div>
+        <div @click="showMenuFn('M5')" class="menu-item">关于</div>
         <!-- <div class="menu-item">搜索</div> -->
       </div>
     </div>
@@ -20,8 +20,12 @@
     <!-- 组件 -->
     <left-row></left-row>
     <span class="right-menu-list">
-      <right-row></right-row>
-      <M0/>
+      <M0 />
+      <M1 :Map="openMap"/>
+      <M2 />
+      <M3 />
+      <M4 />
+      <M5 />
     </span>
 
     <div class="bottom-components">
@@ -59,18 +63,27 @@ import { fromLonLat, getLevel } from "@/utils";
 import VectorSource from "ol/source/Vector";
 
 import LeftRow from "@/components/LeftRow";
-import RightRow from "@/components/RightRow.vue";
+import M_0 from "@/components/menu/M_0.vue";
 import Time_Scroll from "@/components/Time_Scroll.vue";
-import M_0 from '@/components/menu/M_0'
+import M_2 from "@/components/menu/M_2";
+import M_1 from "@/components/menu/M_1";
+import M_3 from "@/components/menu/M_3.vue";
+import M_4 from "@/components/menu/M_4.vue";
+import M_5 from "@/components/menu/M_5.vue";
 
 import { getDataAll } from "@/api/index";
+import { GMapLayer_1, TMapLayer_1, TMapLayer_1_s, TMapTitle_1, TMapTitle_1_s, UMapVector_1 } from "@/utils/orignLayres";
 export default {
   name: "Test1OlView",
   components: {
     "left-row": LeftRow,
-    "right-row": RightRow,
     "Time-Scroll": Time_Scroll,
-    "M0": M_0
+    'M0': M_0,
+    'M1': M_1,
+    'M2': M_2,
+    'M3': M_3,
+    'M4': M_4,
+    'M5': M_5,
   },
   data() {
     return {
@@ -126,71 +139,23 @@ export default {
     initMap() {
       let _this = this;
 
-      //高德使用
-      var gaodeMapLayer = new TileLayer({
-        title: "高德地图",
-        className: "baseLayerClass",
-        source: new XYZ({
-          url: "http://wprd0{1-4}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&x={x}&y={y}&z={z}",
-          wrapX: false,
-          extent: [68.17665, 7.96553, 97.40256, 35.49401],
-        }),
-      });
-
-      // 天地图
-      let layerOrigin = new LayerTile({
-        name: "天地图矢量图层",
-        className: "baseLayerClass",
-        source: new XYZ({
-          url: `http://t4.tianditu.com/DataServer?T=vec_w&tk=${_this.token}&x={x}&y={y}&l={z}`,
-          // wrapX: false,
-          crossOrigin: "anonymous",
-        }),
-      });
-      // 标注图层(就是我们所看见的行政区名称，道路)
-      var tileMark = new TileLayer({
-        title: "标注图层",
-        className: "baseLayerClass",
-        source: new XYZ({
-          // wrapX: false,
-          crossOrigin: "anonymous",
-          url: "http://t4.tianditu.com/DataServer?T=cva_w&tk=b9031f80391e6b65bd1dd80dcde1b097&x={x}&y={y}&l={z}",
-          crossOrigin: "anonymous",
-        }),
-      });
-
       this.openMap = new Map({
         target: "map",
-        layers: [gaodeMapLayer],
-        // layers: [layerOrigin, tileMark],
+        // layers: [GMapLayer_1],
+        layers: [TMapLayer_1_s, TMapTitle_1_s],
         view: new View({
           projection: "EPSG:3857", // 3857
           center: fromLonLat(_this.center[0], _this.center[1]),
           zoom: _this.z,
           // extent: [-180, -90, 180, 90]
+          // extent:[-572513.341856, 5211017.966314, 916327.095083, 6636950.728974],
         }),
         // 显示鼠标位置坐标
         controls: [],
       });
 
-      let geoJson = new VectorLayer({
-        name: "geoJson",
-        className: "geoJsonLine",
-        source: new VectorSource({
-          url: "./geoJson/China_line_.json",
-          // url: "./geoJson/China.json",
-          format: new GeoJSON(),
-        }),
-        style: new Style({
-          stroke: new Stroke({
-            color: [71, 137, 227, 1],
-            width: 4, // 设置描边宽度为 4 像素
-          }),
-        }),
-      });
-      this.openMap.addLayer(geoJson);
+      this.openMap.addLayer(UMapVector_1);
 
-      // this.setFlashPoint()
     },
 
     async getDataAll() {
@@ -279,11 +244,16 @@ export default {
 
     setEvent(element, event = "click", id) {
       if (element) {
+        let _this = this;
         element.setAttribute("d_id", id);
         element.addEventListener(event, function (e) {
           console.log("click", e.target.getAttribute("d_id"));
+          _this.$store.commit("setActiveMenu", "M0");
         });
       }
+    },
+    showMenuFn(m) {
+      this.$store.commit("setActiveMenu", m);
     },
   },
 };

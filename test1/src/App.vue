@@ -150,4 +150,9 @@ export default {
   background-color: inherit !important;
   color: inherit !important;
 }
+
+.right-row-bg{
+  transition: 0.8s linear;
+  -webkit-transition: 0.8s linear;
+}
 </style>
