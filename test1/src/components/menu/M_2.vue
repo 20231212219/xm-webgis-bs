@@ -19,10 +19,110 @@
           <h3 class="title">平台图层</h3>
           <div class="card">
             <div class="card-item">
-              
+              <div class="content">
+                <img src="../../assets/icon/line.png" />
+                <span>中国境界</span>
+              </div>
+              <div class="tools">
+                <el-switch
+                  v-model="visible"
+                  active-color="#1dc1f5"
+                  size="mini"
+                  
+                >
+                </el-switch>
+                <el-button disabled size="mini" type="success" icon="el-icon-edit" circle></el-button>
+                <el-button disabled size="mini" type="info" icon="el-icon-delete" circle></el-button>
+              </div>
             </div>
-            <div class="card-item"><p>tuceng 1</p></div>
-            <div class="card-item"><p>tuceng 1</p></div>
+            <div class="card-item">
+              <div class="content">
+                <img src="../../assets/icon/point-01.png" />
+                <span>中国境界</span>
+              </div>
+              <div class="tools">
+                <el-switch
+                  v-model="visible"
+                  active-color="#1dc1f5"
+                  size="mini"
+                  
+                >
+                </el-switch>
+                <el-button disabled size="mini" type="success" icon="el-icon-edit" circle></el-button>
+                <el-button disabled size="mini" type="info" icon="el-icon-delete" circle></el-button>
+              </div>
+            </div>
+            <div class="card-item">
+              <div class="content">
+                <img src="../../assets/icon/mian.png" />
+                <span>中国境界</span>
+              </div>
+              <div class="tools">
+                <el-switch
+                  v-model="visible"
+                  active-color="#1dc1f5"
+                  size="mini"
+                  
+                >
+                </el-switch>
+                <el-button disabled size="mini" type="success" icon="el-icon-edit" circle></el-button>
+                <el-button disabled size="mini" type="info" icon="el-icon-delete" circle></el-button>
+              </div>
+            </div>
+          </div>
+          <h3 class="title">用户图层</h3>
+          <div class="card">
+            <div class="card-item">
+              <div class="content">
+                <img src="../../assets/icon/line.png" />
+                <span>Line 1</span>
+              </div>
+              <div class="tools">
+                <el-switch
+                  v-model="visible"
+                  active-color="#1dc1f5"
+                  size="mini"
+                  
+                >
+                </el-switch>
+                <el-button size="mini" type="success" icon="el-icon-edit" circle></el-button>
+                <el-button size="mini" type="info" icon="el-icon-delete" circle></el-button>
+              </div>
+            </div>
+            <div class="card-item">
+              <div class="content">
+                <img src="../../assets/icon/point-01.png" />
+                <span>Point 1</span>
+              </div>
+              <div class="tools">
+                <el-switch
+                  v-model="visible"
+                  active-color="#1dc1f5"
+                  size="mini"
+                  
+                >
+                </el-switch>
+                <el-button size="mini" type="success" icon="el-icon-edit" circle></el-button>
+                <el-button size="mini" type="info" icon="el-icon-delete" circle></el-button>
+              </div>
+            </div>
+            <div class="card-item">
+              <div class="content">
+                <img src="../../assets/icon/mian.png" />
+                <span>Polygon 1</span>
+              </div>
+              <div class="tools">
+                <el-switch
+                  v-model="visible"
+                  active-color="#1dc1f5"
+                  size="mini"
+                  
+                >
+                </el-switch>
+                <el-button size="mini" type="success" icon="el-icon-edit" circle></el-button>
+                <el-button size="mini" type="info" icon="el-icon-delete" circle></el-button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -37,6 +137,7 @@ export default {
     return {
       right: -500,
       flag: "M2",
+      visible: true,
     };
   },
 
@@ -143,12 +244,11 @@ export default {
     .card {
       margin: 5px;
       box-sizing: border-box;
-
+      padding-left: 10px;
       .card-item {
         width: 100%;
         height: 45px;
         box-sizing: border-box;
-
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
@@ -156,11 +256,30 @@ export default {
         align-items: center;
         margin-top: 5px;
         padding: 5px;
-        transition: 1s linear;
-        border-radius: 4px;
+        transition: 0.3s linear;
 
         &:hover {
-          border: 1px #4789e3 solid;
+          border-left: 4px #4789e3 solid;
+        }
+        div {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+        }
+        .content {
+          justify-content: flex-start;
+          img {
+            width: 30px;
+            margin-right: 10px;
+          }
+        }
+        .tools {
+          justify-content: flex-end;
+          i,.el-switch {
+            font-size: 22px !important;
+            cursor: pointer;
+            margin-right: 8px;
+          }
         }
       }
     }
@@ -195,7 +314,12 @@ export default {
   color: #1dc1f5 !important;
   font-size: 18px;
 }
-
+.el-switch__core{
+  height: 14px !important;
+}
+.el-switch__core:after{
+  height: 14px !important;
+}
 .margin-left {
   margin-left: 10px;
 }

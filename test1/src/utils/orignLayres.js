@@ -7,9 +7,9 @@ import VectorLayer from "ol/layer/Vector";
 import GeoJSON from "ol/format/GeoJSON";
 // import g from 'static/geoJson/China_line_.json'
 
-// const token = "b9031f80391e6b65bd1dd80dcde1b097";
+const token = "b9031f80391e6b65bd1dd80dcde1b097";
 // const token = "bffd0ce8bba01c741131af47c414eafc";
-const token = "cfa8d419cee99810c9987fca7fe904c9";
+// const token = "cfa8d419cee99810c9987fca7fe904c9";
 
 /**
  * 高德地图图层
