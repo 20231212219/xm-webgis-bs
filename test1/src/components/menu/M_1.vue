@@ -183,34 +183,37 @@ export default {
         layer.getSource().clear();
         this.Map.removeLayer(layer);
       }
-      //// 为了保险起见再次移除最后一个
-      layers[0] instanceof VectorLayer ? "" : this.Map.removeLayer(layers[0]);
       // this.Map.removeLayer(layers[0]);
+      setTimeout(() => {
+        //// 为了保险起见再次移除最后一个
+        layers[0] instanceof VectorLayer ? "" : this.Map.removeLayer(layers[0]);
 
-      switch (p) {
-        case "1":
-          this.Map.addLayer(TMapLayer_1_s);
-          this.Map.addLayer(TMapTitle_1_s);
-          break;
-        case "2":
-          this.Map.addLayer(TMapLayer_1);
-          this.Map.addLayer(TMapTitle_1);
-          break;
-        case "3":
-          this.Map.addLayer(TMapLayer_2);
-          this.Map.addLayer(TMapTitle_1);
-          break;
-        case "4":
-          this.Map.addLayer(TMapLayer_3);
-          this.Map.addLayer(TMapTitle_1);
-          break;
-        case "5":
-          this.Map.addLayer(GMapLayer_1);
-          break;
-        case "6":
-          this.Map.addLayer(GMapLayer_1_s);
-          break;
-      }
+        switch (p) {
+          case "1":
+            this.Map.addLayer(TMapLayer_1_s);
+            this.Map.addLayer(TMapTitle_1_s);
+            break;
+          case "2":
+            this.Map.addLayer(TMapLayer_1);
+            this.Map.addLayer(TMapTitle_1);
+            break;
+          case "3":
+            this.Map.addLayer(TMapLayer_2);
+            this.Map.addLayer(TMapTitle_1);
+            break;
+          case "4":
+            this.Map.addLayer(TMapLayer_3);
+            this.Map.addLayer(TMapTitle_1);
+            break;
+          case "5":
+            this.Map.addLayer(GMapLayer_1);
+            break;
+          case "6":
+            this.Map.addLayer(GMapLayer_1_s);
+            break;
+        }
+      }, 250);
+
       // this.Map.addLayer(TMapTitle_1);
       console.log(layers);
     },
@@ -370,8 +373,8 @@ export default {
 
 // 图层选择的 radiobotton
 .el-radio__input.is-checked .el-radio__inner {
-    border-color: #FFC107 !important;
-    background: #FFC107 !important;
+  border-color: #ffc107 !important;
+  background: #ffc107 !important;
 }
 </style>
 
