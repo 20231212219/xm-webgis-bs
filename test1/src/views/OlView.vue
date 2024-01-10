@@ -21,7 +21,7 @@
     <left-row></left-row>
     <span class="right-menu-list">
       <M0 />
-      <M1 :Map="openMap"/>
+      <M1 :Map="openMap" />
       <M2 />
       <M3 />
       <M4 />
@@ -72,18 +72,25 @@ import M_4 from "@/components/menu/M_4.vue";
 import M_5 from "@/components/menu/M_5.vue";
 
 import { getDataAll } from "@/api/index";
-import { GMapLayer_1, TMapLayer_1, TMapLayer_1_s, TMapTitle_1, TMapTitle_1_s, UMapVector_1 } from "@/utils/orignLayres";
+import {
+  GMapLayer_1,
+  TMapLayer_1,
+  TMapLayer_1_s,
+  TMapTitle_1,
+  TMapTitle_1_s,
+  UMapVector_1,
+} from "@/utils/orignLayres";
 export default {
   name: "Test1OlView",
   components: {
     "left-row": LeftRow,
     "Time-Scroll": Time_Scroll,
-    'M0': M_0,
-    'M1': M_1,
-    'M2': M_2,
-    'M3': M_3,
-    'M4': M_4,
-    'M5': M_5,
+    M0: M_0,
+    M1: M_1,
+    M2: M_2,
+    M3: M_3,
+    M4: M_4,
+    M5: M_5,
   },
   data() {
     return {
@@ -155,7 +162,20 @@ export default {
       });
 
       this.openMap.addLayer(UMapVector_1);
+      let l = {
+        title: UMapVector_1.get("title"),
+        name: UMapVector_1.get("name"),
+        uid: UMapVector_1.ol_uid,
+        visible: UMapVector_1.get("visible"),
+        type: UMapVector_1.get("type"),
+        edit: false,
+        delete: false,
+        layer: UMapVector_1,
+      };
+      let layeres = this.$store.getters.getLayeres;
+      layeres.al.push(l);
 
+      this.$store.commit('setLayeres', layeres)
     },
 
     async getDataAll() {

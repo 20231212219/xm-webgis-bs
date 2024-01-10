@@ -18,112 +18,99 @@
         <div class="box-content">
           <h3 class="title">平台图层</h3>
           <div class="card">
-            <div class="card-item">
+            <div v-for="item in mLayers.al" :key="item.uid" class="card-item">
               <div class="content">
-                <img src="../../assets/icon/line.png" />
-                <span>中国境界</span>
+                <template>
+                  <img
+                    v-if="item.type == 'line'"
+                    src="../../assets/icon/line.png"
+                  />
+                  <img
+                    v-else-if="item.type == 'point'"
+                    src="../../assets/icon/point-01.png"
+                  />
+                  <img
+                    v-else-if="item.type == 'main'"
+                    src="../../assets/icon/mian.png"
+                  />
+                </template>
+                <span class="tmp" :title="item.title">{{ item.title }}</span>
               </div>
               <div class="tools">
                 <el-switch
-                  v-model="visible"
+                  v-model="item.visible"
                   active-color="#1dc1f5"
                   size="mini"
-                  
+                  @change="changeFn($event, item.layer)"
                 >
                 </el-switch>
-                <el-button disabled size="mini" type="success" icon="el-icon-edit" circle></el-button>
-                <el-button disabled size="mini" type="info" icon="el-icon-delete" circle></el-button>
-              </div>
-            </div>
-            <div class="card-item">
-              <div class="content">
-                <img src="../../assets/icon/point-01.png" />
-                <span>中国境界</span>
-              </div>
-              <div class="tools">
-                <el-switch
-                  v-model="visible"
-                  active-color="#1dc1f5"
+                <el-button
+                  :disabled="!item.edit"
                   size="mini"
-                  
-                >
-                </el-switch>
-                <el-button disabled size="mini" type="success" icon="el-icon-edit" circle></el-button>
-                <el-button disabled size="mini" type="info" icon="el-icon-delete" circle></el-button>
-              </div>
-            </div>
-            <div class="card-item">
-              <div class="content">
-                <img src="../../assets/icon/mian.png" />
-                <span>中国境界</span>
-              </div>
-              <div class="tools">
-                <el-switch
-                  v-model="visible"
-                  active-color="#1dc1f5"
+                  type="success"
+                  icon="el-icon-edit"
+                  circle
+                ></el-button>
+                <el-button
+                  :disabled="!item.delete"
                   size="mini"
-                  
-                >
-                </el-switch>
-                <el-button disabled size="mini" type="success" icon="el-icon-edit" circle></el-button>
-                <el-button disabled size="mini" type="info" icon="el-icon-delete" circle></el-button>
+                  type="info"
+                  icon="el-icon-delete"
+                  circle
+                ></el-button>
               </div>
             </div>
           </div>
           <h3 class="title">用户图层</h3>
-          <div class="card">
-            <div class="card-item">
-              <div class="content">
-                <img src="../../assets/icon/line.png" />
-                <span>Line 1</span>
-              </div>
-              <div class="tools">
-                <el-switch
-                  v-model="visible"
-                  active-color="#1dc1f5"
-                  size="mini"
-                  
-                >
-                </el-switch>
-                <el-button size="mini" type="success" icon="el-icon-edit" circle></el-button>
-                <el-button size="mini" type="info" icon="el-icon-delete" circle></el-button>
-              </div>
-            </div>
-            <div class="card-item">
-              <div class="content">
-                <img src="../../assets/icon/point-01.png" />
-                <span>Point 1</span>
-              </div>
-              <div class="tools">
-                <el-switch
-                  v-model="visible"
-                  active-color="#1dc1f5"
-                  size="mini"
-                  
-                >
-                </el-switch>
-                <el-button size="mini" type="success" icon="el-icon-edit" circle></el-button>
-                <el-button size="mini" type="info" icon="el-icon-delete" circle></el-button>
-              </div>
-            </div>
-            <div class="card-item">
-              <div class="content">
-                <img src="../../assets/icon/mian.png" />
-                <span>Polygon 1</span>
-              </div>
-              <div class="tools">
-                <el-switch
-                  v-model="visible"
-                  active-color="#1dc1f5"
-                  size="mini"
-                  
-                >
-                </el-switch>
-                <el-button size="mini" type="success" icon="el-icon-edit" circle></el-button>
-                <el-button size="mini" type="info" icon="el-icon-delete" circle></el-button>
-              </div>
+          <div class="card" v-if="mLayers.ul.length">
+            <div v-for="item in mLayers.ul" :key="item.uid" class="card-item">
+              <template>
+                <div class="content">
+                  <template>
+                    <img
+                      v-if="item.type == 'line'"
+                      src="../../assets/icon/line.png"
+                    />
+                    <img
+                      v-else-if="item.type == 'point'"
+                      src="../../assets/icon/point-01.png"
+                    />
+                    <img
+                      v-else-if="item.type == 'main'"
+                      src="../../assets/icon/mian.png"
+                    />
+                  </template>
+                  <span class="tmp" :title="item.title">{{ item.title }}</span>
+                </div>
+                <div class="tools">
+                  <el-switch
+                    v-model="item.visible"
+                    active-color="#1dc1f5"
+                    size="mini"
+                    @change="changeFn($event, item.layer)"
+                  >
+                  </el-switch>
+                  <el-button
+                    :disabled="!item.edit"
+                    size="mini"
+                    type="success"
+                    icon="el-icon-edit"
+                    circle
+                  ></el-button>
+                  <el-button
+                    :disabled="!item.delete"
+                    size="mini"
+                    type="info"
+                    icon="el-icon-delete"
+                    circle
+                  ></el-button>
+                </div>
+              </template>
             </div>
           </div>
+          <template v-else>
+            <p style="color: #9e9e9e;">暂无用户图层或要素层...</p>
+          </template>
         </div>
       </div>
     </div>
@@ -138,6 +125,7 @@ export default {
       right: -500,
       flag: "M2",
       visible: true,
+      mLayers: [],
     };
   },
 
@@ -145,6 +133,9 @@ export default {
   computed: {
     getMenuFlag() {
       return this.$store.state.activeMenu;
+    },
+    getLayeres() {
+      return this.$store.getters.getLayeres;
     },
   },
   watch: {
@@ -159,12 +150,22 @@ export default {
       deep: true,
       immediate: true,
     },
+    getLayeres: {
+      handler(newValue, oldValue) {
+        this.mLayers = newValue;
+      },
+      deep: true,
+      immediate: true,
+    },
   },
 
   methods: {
     removeFn() {
       console.log("removeFn");
       this.right = -500;
+    },
+    changeFn($event, layer) {
+      layer.set("visible", $event);
     },
   },
 };
@@ -275,7 +276,8 @@ export default {
         }
         .tools {
           justify-content: flex-end;
-          i,.el-switch {
+          i,
+          .el-switch {
             font-size: 22px !important;
             cursor: pointer;
             margin-right: 8px;
@@ -314,13 +316,23 @@ export default {
   color: #1dc1f5 !important;
   font-size: 18px;
 }
-.el-switch__core{
+.el-switch__core {
   height: 14px !important;
 }
-.el-switch__core:after{
+.el-switch__core:after {
   height: 14px !important;
 }
 .margin-left {
   margin-left: 10px;
+}
+</style>
+
+<style>
+.tmp {
+  white-space: nowrap; /*强制单行显示*/
+  text-overflow: ellipsis; /*超出部分省略号表示*/
+  overflow: hidden; /*超出部分隐藏*/
+  width: 100px; /*设置显示的最大宽度*/
+  display: inline-block;
 }
 </style>

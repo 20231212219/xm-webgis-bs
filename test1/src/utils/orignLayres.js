@@ -35,16 +35,19 @@ export const GMapLayer_1_s = new TileLayer({
     }),
 });
 
-/**
- * 中国境界矢量图层
- */
+
 let g =  new Vector({
     url: "./geoJson/China_line_.json",
     format: new GeoJSON(),
     wrapX: false
 })
+/**
+ * 中国境界矢量图层
+ */
 export const UMapVector_1 = new VectorLayer({
     name: "geoJson",
+    title:"中国境界矢量图层",
+    type: "line",
     className: "geoJsonLine",
     source:g,
     zIndex: 999,

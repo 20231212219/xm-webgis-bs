@@ -135,22 +135,13 @@ export default {
     getMenuFlag() {
       return this.$store.state.activeMenu;
     },
+
   },
   watch: {
     getMenuFlag: {
       handler(newValue, oldValue) {
-        // console.log(newValue, oldValue);
+        
         this.right = -500;
-        // let layerOrigin = new LayerTile({
-        //   name: "天地图矢量图层",
-        //   // className: "baseLayerClass",
-        //   source: new XYZ({
-        //     url: `http://t4.tianditu.com/DataServer?T=ter_w&tk=b9031f80391e6b65bd1dd80dcde1b097&x={x}&y={y}&l={z}`,
-        //     // wrapX: false,
-        //     crossOrigin: "anonymous",
-        //   }),
-        // });
-        // this.Map.addLayer(layerOrigin);
         if (newValue === this.flag) {
           this.right = 0;
         }
@@ -158,6 +149,7 @@ export default {
       deep: true,
       immediate: true,
     },
+
   },
   methods: {
     removeFn() {
@@ -167,14 +159,7 @@ export default {
     changeFn(p) {
       // 获取所有图层
       let layers = this.Map.getLayers().getArray();
-      // 移除所有图层
-      // layers.forEach((layer) => {
-      //   if (layer instanceof VectorLayer) {
-      //     continue;
-      //   }
-      //   layer.getSource().clear();
-      //   this.Map.removeLayer(layer);
-      // });
+
       for (let i = 0; i < layers.length; i++) {
         const layer = layers[i];
         if (layer instanceof VectorLayer) {
