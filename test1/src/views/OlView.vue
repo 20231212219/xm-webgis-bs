@@ -24,7 +24,7 @@
       <M1 :Map="openMap" />
       <M2 />
       <M3 />
-      <M4 />
+      <M4 :Map="openMap"/>
       <M5 />
     </span>
 

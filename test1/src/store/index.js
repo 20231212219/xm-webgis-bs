@@ -12,7 +12,7 @@ export default new Vuex.Store({
     activeMenu: 'M0',
     layeres: {
       al: [], ul: [
-        { "title": "中国境界矢量图层", "name": "geoJson", "uid": "7", "visible": true, "type": "line", "edit": false, "delete": false }
+        // { "title": "中国境界矢量图层", "name": "geoJson", "uid": "7", "visible": true, "type": "line", "edit": false, "delete": false }
       ]
     }
   },

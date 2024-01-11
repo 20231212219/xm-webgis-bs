@@ -1,64 +1,69 @@
 <template>
-  <dv-border-box-10
-    :style="{ '--right': right + 'px' }"
-    backgroundColor="#00003bc1"
-    :color="['#4789e3', '#65bfe5']"
-    class="right-row-bg"
-  >
-    <div class="right-row-box">
-      <!-- <dv-border-box-12 class="border-box">dv-border-box-13</dv-border-box-12> -->
-      <!-- <div class="tolbar">
-                <h4 style="text-align: center; margin: 0; font-size: 20px;">实时数据</h4>
-            </div> -->
-      <div class="content">
-        <div class="tools">
-          <dv-decoration-7 :dur="2" class="title"
-            >&nbsp;M_4&nbsp;</dv-decoration-7
-          >
-          <div class="tool">
-            <i class="el-icon-close" @click="removeFn"></i>
+  <div >
+    <dv-border-box-10
+      :style="{ '--right': right + 'px' }"
+      backgroundColor="#00003bc1"
+      :color="['#4789e3', '#65bfe5']"
+      class="right-row-bg"
+    >
+      <div class="right-row-box">
+        <div class="content">
+          <div class="tools">
+            <dv-decoration-7 :dur="2" class="title"
+              >&nbsp;<font size="5">工具</font>&nbsp;</dv-decoration-7
+            >
+            <div class="tool">
+              <i class="el-icon-close" @click="removeFn"></i>
+            </div>
+          </div>
+          <div class="box-content">
+            <h3 class="title">创建要素</h3>
+            <div class="card">
+              <div class="card-item" @click="drawFeatures('Point')">
+                <img src="../../assets/icon/dot.png" class="image" />
+                <p>点</p>
+              </div>
+              <div class="card-item" @click="drawFeatures('LineString')">
+                <img src="../../assets/icon/xian_1.png" class="image" />
+                <p>线段</p>
+              </div>
+              <div class="card-item" @click="drawFeatures('Polygon')">
+                <img src="../../assets/icon/huaduobianxing.png" class="image" />
+                <p>多边形</p>
+              </div>
+              <div class="card-item" @click="drawFeatures('Circle')">
+                <img src="../../assets/icon/circle.png" class="image" />
+                <p>圆形</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="box-content">
-          <el-descriptions
-            class="margin-left"
-            :column="2"
-            :contentStyle="{ 'font-weight': 'bold' }"
-          >
-            <el-descriptions-item label="经度">65.3210</el-descriptions-item>
-            <el-descriptions-item label="纬度">88.5741</el-descriptions-item>
-            <el-descriptions-item label="深度">44</el-descriptions-item>
-            <el-descriptions-item label="震级">6.8</el-descriptions-item>
-            <el-descriptions-item label="发点" :span="2"
-              >江苏省苏州市吴中区吴中大道 1188 号</el-descriptions-item
-            >
-            <el-descriptions-item label="损害">--</el-descriptions-item>
-          </el-descriptions>
-        </div>
-        <!--        <dv-decoration-7 class="title">&nbsp;缓冲区分析&nbsp;</dv-decoration-7>
- 
-        <div class="box-content">
-          <Center />
-        </div>
-        <dv-decoration-7 class="title">&nbsp;网络信息&nbsp;</dv-decoration-7>
-        <div class="box-content">
-          <Bottom />
-        </div> -->
       </div>
-    </div>
-  </dv-border-box-10>
+    </dv-border-box-10>
+    <dv-border-box-12 class="dialog">dv-border-box-12</dv-border-box-12>
+  </div>
 </template>
 
 <script>
+import Draw from "ol/interaction/Draw.js";
+import { Vector as VectorSource } from "ol/source";
+import VectorLayer from "ol/layer/Vector";
 export default {
   name: "Test1LeftRow",
   data() {
     return {
       right: -500,
       flag: "M4",
+      openMap: Map,
+      draw: null,
     };
   },
-
+  props: {
+    Map: {
+      type: Object,
+      requered: true,
+    },
+  },
   mounted() {},
   computed: {
     getMenuFlag() {
@@ -75,7 +80,7 @@ export default {
         }
       },
       deep: true,
-      immediate: true
+      immediate: true,
     },
   },
 
@@ -83,6 +88,26 @@ export default {
     removeFn() {
       console.log("removeFn");
       this.right = -500;
+    },
+    drawFeatures(type) {
+      this.Map.removeInteraction(this.draw);
+      this.addInteraction(type);
+    },
+    addInteraction(type) {
+      const source = new VectorSource({ wrapX: false });
+
+      const vector = new VectorLayer({
+        source: source,
+      });
+      this.Map.addLayer(vector);
+
+      if (type) {
+        this.draw = new Draw({
+          source: source,
+          type: type,
+        });
+        this.Map.addInteraction(this.draw);
+      }
     },
   },
 };
@@ -142,7 +167,38 @@ export default {
     width: 100%;
     height: 100%;
   }
+  .box-content {
+    .title {
+      text-align: left;
+      margin: 10px;
+      padding-left: 5px;
+      border-left: 5px #139fc0 solid;
+    }
+    .card {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
 
+      .card-item {
+        width: 30%;
+        height: 100px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        margin-left: 8px;
+        background-color: #2f338a;
+        transition: 0.3s linear;
+
+        &:hover {
+          scale: 1.05;
+        }
+        p {
+          margin: 0;
+          text-align: center;
+        }
+      }
+    }
+  }
   .box-content:nth-child(1n) {
     flex: 2;
   }
@@ -183,5 +239,17 @@ export default {
 
 .margin-left {
   margin-left: 10px;
+}
+
+.dialog {
+  position: absolute;
+  width: 200px;
+  height: 250px;
+  right: 20.5%;
+  bottom: 70px;
+  background-color: #000b63;
+  backdrop-filter: saturate(150%) blur(8px);
+  -webkit-backdrop-filter: saturate(150%) blur(8px);
+  color: #1dc1f5;
 }
 </style>
