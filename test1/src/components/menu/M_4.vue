@@ -1,5 +1,5 @@
 <template>
-  <div >
+  <div class="box">
     <dv-border-box-10
       :style="{ '--right': right + 'px' }"
       backgroundColor="#00003bc1"
@@ -40,7 +40,22 @@
         </div>
       </div>
     </dv-border-box-10>
-    <dv-border-box-12 class="dialog">dv-border-box-12</dv-border-box-12>
+    <dv-border-box-12 class="dialog">
+      <p>配置项</p>
+      <span>图层名称：<input type="text" v-model="a" /></span>
+      <span>图层轮廓宽度：<input type="number" v-model="a" /></span>
+      <span>图层轮廓颜色：<input type="color" v-model="a" /></span>
+      <span>图层填充颜色：<input type="color" v-model="a" /></span>
+      <div class="dialog-commit">
+        <span>
+          <input type="button" value="撤销" />
+          &nbsp;
+          <input type="button" value="取消" />
+        </span>
+
+        <input type="button" value="结束绘制" />
+      </div>
+    </dv-border-box-12>
   </div>
 </template>
 
@@ -56,6 +71,7 @@ export default {
       flag: "M4",
       openMap: Map,
       draw: null,
+      a: null,
     };
   },
   props: {
@@ -251,5 +267,27 @@ export default {
   backdrop-filter: saturate(150%) blur(8px);
   -webkit-backdrop-filter: saturate(150%) blur(8px);
   color: #1dc1f5;
+
+  span {
+    display: block;
+    text-align: start;
+    margin: 5px 10px;
+    input {
+      width: 60px;
+    }
+    input[type="number"] {
+      width: 50px;
+    }
+    input[type="text"] {
+      width: 90px;
+    }
+  }
+
+  .dialog-commit {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+  }
 }
 </style>

@@ -155,4 +155,8 @@ export default {
   transition: 0.8s linear;
   -webkit-transition: 0.8s linear;
 }
+
+.dv-border-svg-container{
+  pointer-events: none;
+}
 </style>
