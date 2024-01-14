@@ -40,20 +40,26 @@
         </div>
       </div>
     </dv-border-box-10>
-    <dv-border-box-12 class="dialog">
+    <dv-border-box-12 v-show="dialogVisible" class="dialog">
       <p>配置项</p>
-      <span>图层名称：<input type="text" v-model="a" /></span>
-      <span>图层轮廓宽度：<input type="number" v-model="a" /></span>
-      <span>图层轮廓颜色：<input type="color" v-model="a" /></span>
-      <span>图层填充颜色：<input type="color" v-model="a" /></span>
+      <span>图层名称：<input type="text" v-model="options.title" /></span>
+      <span
+        >图层轮廓宽度：<input type="number" v-model="options.strokeWidth"
+      /></span>
+      <span
+        >图层轮廓颜色：<input type="color" v-model="options.strokeColor"
+      /></span>
+      <span
+        >图层填充颜色：<input type="color" v-model="options.fillColor"
+      /></span>
       <div class="dialog-commit">
         <span>
-          <input type="button" value="撤销" />
+          <input type="button" value="撤销" @click="undo" />
           &nbsp;
-          <input type="button" value="取消" />
+          <input type="button" value="清空" @click="draw.clear()" />
         </span>
 
-        <input type="button" value="结束绘制" />
+        <input type="button" value="结束绘制" @click="endDraw" />
       </div>
     </dv-border-box-12>
   </div>
@@ -63,15 +69,31 @@
 import Draw from "ol/interaction/Draw.js";
 import { Vector as VectorSource } from "ol/source";
 import VectorLayer from "ol/layer/Vector";
+import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
 export default {
   name: "Test1LeftRow",
   data() {
     return {
       right: -500,
+      dialogVisible: false,
       flag: "M4",
       openMap: Map,
       draw: null,
       a: null,
+      options: {
+        title: "",
+        fillColor: "#766f76",
+        strokeWidth: 2,
+        strokeColor: "#a22a9e",
+      },
+      // 记录仪
+      recorder: {
+        Point: 0,
+        LineString: 0,
+        Polygon: 0,
+        Circle: 0,
+        Undefined: 0,
+      },
     };
   },
   props: {
@@ -106,6 +128,19 @@ export default {
       this.right = -500;
     },
     drawFeatures(type) {
+      let t = "";
+      try {
+        this.recorder[type] += 1;
+        t = type + " " + this.recorder[type];
+      } catch (error) {
+        this.recorder.Undefined += 1;
+        t = "Undefined" + this.recorder.Undefined;
+      }
+
+      this.options.title = t;
+
+      this.dialogVisible = true;
+
       this.Map.removeInteraction(this.draw);
       this.addInteraction(type);
     },
@@ -114,6 +149,19 @@ export default {
 
       const vector = new VectorLayer({
         source: source,
+        zIndex: 999,
+        title: this.options.title,
+        name: "draw feacture",
+        type: type == "Circle" ? "Polygon" : type,
+        style: new Style({
+          fill: new Fill({
+            color: this.options.fillColor + "96",     // 为了填充透明色 所以‘96’加上了
+          }),
+          stroke: new Stroke({
+            color: this.options.strokeColor,
+            width: this.options.strokeWidth,
+          }),
+        }),
       });
       this.Map.addLayer(vector);
 
@@ -121,9 +169,48 @@ export default {
         this.draw = new Draw({
           source: source,
           type: type,
+          style: new Style({
+            fill: new Fill({
+              color: this.options.fillColor + "96",
+            }),
+            stroke: new Stroke({
+              color: this.options.strokeColor,
+              width: this.options.strokeWidth,
+            }),
+            image: new CircleStyle({
+              radius: 5,
+              fill: new Fill({
+                color: "orange",
+              }),
+            }),
+          }),
         });
         this.Map.addInteraction(this.draw);
       }
+
+      this.draw.on("drawend", (e) => {
+        let l = {
+          title: vector.get("title"),
+          name: vector.get("name"),
+          uid: vector.ol_uid,
+          visible: vector.get("visible"),
+          type: vector.get("type"),
+          edit: true,
+          delete: true,
+          layer: vector,
+        };
+        let layeres = this.$store.getters.getLayeres;
+        layeres.ul.push(l);
+
+        this.$store.commit("setLayeres", layeres);
+      });
+    },
+    undo() {
+      this.draw.removeLastPoint();
+    },
+    endDraw() {
+      this.dialogVisible = false;
+      this.Map.removeInteraction(this.draw);
     },
   },
 };

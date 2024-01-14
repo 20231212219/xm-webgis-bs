@@ -22,15 +22,15 @@
               <div class="content">
                 <template>
                   <img
-                    v-if="item.type == 'line'"
+                    v-if="item.type == 'LineString'"
                     src="../../assets/icon/line.png"
                   />
                   <img
-                    v-else-if="item.type == 'point'"
+                    v-else-if="item.type == 'Point'"
                     src="../../assets/icon/point-01.png"
                   />
                   <img
-                    v-else-if="item.type == 'main'"
+                    v-else-if="item.type == 'Polygon'"
                     src="../../assets/icon/mian.png"
                   />
                 </template>
@@ -68,15 +68,15 @@
                 <div class="content">
                   <template>
                     <img
-                      v-if="item.type == 'line'"
+                      v-if="item.type == 'LineString'"
                       src="../../assets/icon/line.png"
                     />
                     <img
-                      v-else-if="item.type == 'point'"
+                      v-else-if="item.type == 'Point'"
                       src="../../assets/icon/point-01.png"
                     />
                     <img
-                      v-else-if="item.type == 'main'"
+                      v-else-if="item.type == 'Polygon'"
                       src="../../assets/icon/mian.png"
                     />
                   </template>
@@ -109,7 +109,7 @@
             </div>
           </div>
           <template v-else>
-            <p style="color: #9e9e9e;">暂无用户图层或要素层...</p>
+            <p style="color: #9e9e9e">暂无用户图层或要素层...</p>
           </template>
         </div>
       </div>

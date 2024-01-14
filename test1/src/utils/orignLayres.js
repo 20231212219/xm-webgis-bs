@@ -47,7 +47,7 @@ let g =  new Vector({
 export const UMapVector_1 = new VectorLayer({
     name: "geoJson",
     title:"中国境界矢量图层",
-    type: "line",
+    type: "LineString",
     className: "geoJsonLine",
     source:g,
     zIndex: 999,
