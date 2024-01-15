@@ -155,7 +155,7 @@ export default {
         type: type == "Circle" ? "Polygon" : type,
         style: new Style({
           fill: new Fill({
-            color: this.options.fillColor + "96",     // 为了填充透明色 所以‘96’加上了
+            color: this.options.fillColor + "96", // 为了填充透明色 所以‘96’加上 就变成了'#******96'
           }),
           stroke: new Stroke({
             color: this.options.strokeColor,
@@ -343,11 +343,12 @@ export default {
 .margin-left {
   margin-left: 10px;
 }
-
+</style>
+<style lang="less">
 .dialog {
-  position: absolute;
-  width: 200px;
-  height: 250px;
+  position: absolute !important;
+  width: 200px !important;
+  height: 250px !important;
   right: 20.5%;
   bottom: 70px;
   background-color: #000b63;

@@ -22,7 +22,7 @@
     <span class="right-menu-list">
       <M0 />
       <M1 :Map="openMap" />
-      <M2 />
+      <M2 :Map="openMap"/>
       <M3 />
       <M4 :Map="openMap"/>
       <M5 />
@@ -148,8 +148,8 @@ export default {
 
       this.openMap = new Map({
         target: "map",
-        // layers: [GMapLayer_1],
-        layers: [TMapLayer_1_s, TMapTitle_1_s],
+        layers: [GMapLayer_1],
+        // layers: [TMapLayer_1_s, TMapTitle_1_s],
         view: new View({
           projection: "EPSG:3857", // 3857
           center: fromLonLat(_this.center[0], _this.center[1]),

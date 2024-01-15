@@ -1,70 +1,25 @@
 <template>
-  <dv-border-box-10
-    :style="{ '--right': right + 'px' }"
-    backgroundColor="#00003bc1"
-    :color="['#4789e3', '#65bfe5']"
-    class="right-row-bg"
-  >
-    <div class="right-row-box">
-      <div class="content">
-        <div class="tools">
-          <dv-decoration-7 :dur="2" class="title"
-            >&nbsp;<font size="5">图层</font>&nbsp;</dv-decoration-7
-          >
-          <div class="tool">
-            <i class="el-icon-close" @click="removeFn"></i>
-          </div>
-        </div>
-        <div class="box-content">
-          <h3 class="title">平台图层</h3>
-          <div class="card">
-            <div v-for="item in mLayers.al" :key="item.uid" class="card-item">
-              <div class="content">
-                <template>
-                  <img
-                    v-if="item.type == 'LineString'"
-                    src="../../assets/icon/line.png"
-                  />
-                  <img
-                    v-else-if="item.type == 'Point'"
-                    src="../../assets/icon/point-01.png"
-                  />
-                  <img
-                    v-else-if="item.type == 'Polygon'"
-                    src="../../assets/icon/mian.png"
-                  />
-                </template>
-                <span class="tmp" :title="item.title">{{ item.title }}</span>
-              </div>
-              <div class="tools">
-                <el-switch
-                  v-model="item.visible"
-                  active-color="#1dc1f5"
-                  size="mini"
-                  @change="changeFn($event, item.layer)"
-                >
-                </el-switch>
-                <el-button
-                  :disabled="!item.edit"
-                  size="mini"
-                  type="success"
-                  icon="el-icon-edit"
-                  circle
-                ></el-button>
-                <el-button
-                  :disabled="!item.delete"
-                  size="mini"
-                  type="info"
-                  icon="el-icon-delete"
-                  circle
-                ></el-button>
-              </div>
+  <div>
+    <dv-border-box-10
+      :style="{ '--right': right + 'px' }"
+      backgroundColor="#00003bc1"
+      :color="['#4789e3', '#65bfe5']"
+      class="right-row-bg"
+    >
+      <div class="right-row-box">
+        <div class="content">
+          <div class="tools">
+            <dv-decoration-7 :dur="2" class="title"
+              >&nbsp;<font size="5">图层</font>&nbsp;</dv-decoration-7
+            >
+            <div class="tool">
+              <i class="el-icon-close" @click="removeFn"></i>
             </div>
           </div>
-          <h3 class="title">用户图层</h3>
-          <div class="card" v-if="mLayers.ul.length">
-            <div v-for="item in mLayers.ul" :key="item.uid" class="card-item">
-              <template>
+          <div class="box-content">
+            <h3 class="title">平台图层</h3>
+            <div class="card">
+              <div v-for="item in mLayers.al" :key="item.uid" class="card-item">
                 <div class="content">
                   <template>
                     <img
@@ -105,19 +60,80 @@
                     circle
                   ></el-button>
                 </div>
-              </template>
+              </div>
             </div>
+            <h3 class="title">用户图层</h3>
+            <div class="card" v-if="mLayers.ul.length > 0">
+              <div v-for="item in mLayers.ul" :key="item.uid" class="card-item">
+                <template v-if="item.uid">
+                  <div class="content">
+                    <template>
+                      <img
+                        v-if="item.type == 'LineString'"
+                        src="../../assets/icon/line.png"
+                      />
+                      <img
+                        v-else-if="item.type == 'Point'"
+                        src="../../assets/icon/point-01.png"
+                      />
+                      <img
+                        v-else-if="item.type == 'Polygon'"
+                        src="../../assets/icon/mian.png"
+                      />
+                    </template>
+                    <span class="tmp" :title="item.title">{{
+                      item.title
+                    }}</span>
+                  </div>
+                  <div class="tools">
+                    <el-switch
+                      v-model="item.visible"
+                      active-color="#1dc1f5"
+                      size="mini"
+                      @change="changeFn($event, item.layer)"
+                    >
+                    </el-switch>
+                    <el-button
+                      :disabled="!item.edit"
+                      size="mini"
+                      type="success"
+                      icon="el-icon-edit"
+                      circle
+                      @click="editFn(item.layer)"
+                    ></el-button>
+                    <el-button
+                      :disabled="!item.delete"
+                      size="mini"
+                      type="info"
+                      icon="el-icon-delete"
+                      circle
+                      @click="deleteFn(item.layer, item.uid)"
+                    ></el-button>
+                  </div>
+                </template>
+              </div>
+            </div>
+            <template v-else>
+              <p style="color: red">暂无用户图层或要素层...</p>
+            </template>
           </div>
-          <template v-else>
-            <p style="color: #9e9e9e">暂无用户图层或要素层...</p>
-          </template>
         </div>
       </div>
-    </div>
-  </dv-border-box-10>
+    </dv-border-box-10>
+    <dv-border-box-12 v-show="dialogVisible" class="dialog" style="height: 150px !important;">
+      <p>配置项</p>
+      <span v-if="currentEditLayer">正在修改图层：{{currentEditLayer.get("title")}}</span>
+      <p></p>
+      <div class="dialog-commit">
+
+        <input type="button" value="结束修改" @click="endModify" />
+      </div> 
+    </dv-border-box-12>
+  </div>
 </template>
 
 <script>
+import { Snap, Modify } from "ol/interaction.js";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -126,9 +142,18 @@ export default {
       flag: "M2",
       visible: true,
       mLayers: [],
+      modify: null,
+      snap: null,
+      dialogVisible: false,
+      currentEditLayer: null
     };
   },
-
+  props: {
+    Map: {
+      type: Object,
+      requered: true,
+    },
+  },
   mounted() {},
   computed: {
     getMenuFlag() {
@@ -167,6 +192,46 @@ export default {
     changeFn($event, layer) {
       layer.set("visible", $event);
     },
+    deleteFn(l, uid) {
+      this.Map.removeLayer(l);
+
+      let layeres = this.$store.getters.getLayeres;
+      let arr = [];
+
+      // layeres.ul.forEach(p => {
+      //   if(p.uid != uid){
+      //     arr.push(p)
+      //   }
+      // });
+      // layeres.ul = arr;
+      layeres.ul = layeres.ul.filter((p) => p.uid != uid);
+      this.$store.commit("setLayeres", layeres);
+    },
+    editFn(layer) {
+      this.currentEditLayer = layer
+      layer.setOpacity(0.8);
+
+      let source = layer.getSource();
+
+      this.modify = new Modify({
+        source,
+      });
+
+      this.snap = new Snap({
+        source,
+      });
+
+      this.Map.addInteraction(this.modify);
+      this.Map.addInteraction(this.snap);
+
+      this.dialogVisible = true
+    },
+    endModify(){
+      this.Map.removeInteraction(this.modify);
+      this.Map.removeInteraction(this.snap);
+
+      this.dialogVisible = false
+    }
   },
 };
 </script>
