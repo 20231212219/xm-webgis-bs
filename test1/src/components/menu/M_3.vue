@@ -6,44 +6,57 @@
     class="right-row-bg"
   >
     <div class="right-row-box">
-      <!-- <dv-border-box-12 class="border-box">dv-border-box-13</dv-border-box-12> -->
-      <!-- <div class="tolbar">
-                <h4 style="text-align: center; margin: 0; font-size: 20px;">实时数据</h4>
-            </div> -->
       <div class="content">
         <div class="tools">
           <dv-decoration-7 :dur="2" class="title"
-            >&nbsp;M_3&nbsp;</dv-decoration-7
+            >&nbsp;<font size="5">查询</font>&nbsp;</dv-decoration-7
           >
           <div class="tool">
             <i class="el-icon-close" @click="removeFn"></i>
           </div>
         </div>
         <div class="box-content">
-          <el-descriptions
-            class="margin-left"
-            :column="2"
-            :contentStyle="{ 'font-weight': 'bold' }"
-          >
-            <el-descriptions-item label="经度">65.3210</el-descriptions-item>
-            <el-descriptions-item label="纬度">88.5741</el-descriptions-item>
-            <el-descriptions-item label="深度">44</el-descriptions-item>
-            <el-descriptions-item label="震级">6.8</el-descriptions-item>
-            <el-descriptions-item label="发点" :span="2"
-              >江苏省苏州市吴中区吴中大道 1188 号</el-descriptions-item
-            >
-            <el-descriptions-item label="损害">--</el-descriptions-item>
-          </el-descriptions>
+          <h3 class="title">关键词查询</h3>
+          <div class="card">
+            <div class="card-item">
+              <el-input placeholder="请输入关键词" v-model="keyword">
+                <el-button slot="append" icon="el-icon-search"></el-button>
+              </el-input>
+              <p><b>*</b> 根据地名关键词搜索，如“新疆喀什地区”等</p>
+            </div>
+          </div>
+          <h3 class="title">时间段查询</h3>
+          <div class="card">
+            <div class="card-item">
+              <el-date-picker
+                v-model="timeBucket"
+                type="daterange"
+                range-separator="至"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+              >
+              </el-date-picker>
+              <el-button slot="append" icon="el-icon-search"></el-button>
+              <p><b>*</b> 根据地震发生时间查询，如“2009-01-01到2012-11-30”等</p>
+            </div>
+          </div>
+          <h3 class="title">几何体查询</h3>
+          <div class="card">
+            <div class="card-item">
+              <el-select v-model="value" clearable placeholder="请选择">
+                <el-option
+                  v-for="item in options"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                >
+                </el-option>
+              </el-select>
+              <el-button slot="append" icon="el-icon-search"></el-button>
+              <p><b>*</b> 根据面状几何体查询，几何体可以在“工具菜单栏”“创建要素”创建使用。</p>
+            </div>
+          </div>
         </div>
-        <!--        <dv-decoration-7 class="title">&nbsp;缓冲区分析&nbsp;</dv-decoration-7>
- 
-        <div class="box-content">
-          <Center />
-        </div>
-        <dv-decoration-7 class="title">&nbsp;网络信息&nbsp;</dv-decoration-7>
-        <div class="box-content">
-          <Bottom />
-        </div> -->
       </div>
     </div>
   </dv-border-box-10>
@@ -56,6 +69,8 @@ export default {
     return {
       right: -500,
       flag: "M3",
+      keyword: "",
+      timeBucket: "",
     };
   },
 
@@ -75,7 +90,7 @@ export default {
         }
       },
       deep: true,
-      immediate: true
+      immediate: true,
     },
   },
 
@@ -142,7 +157,36 @@ export default {
     width: 100%;
     height: 100%;
   }
+  .box-content {
+    .title {
+      text-align: left;
+      margin: 10px;
+      padding-left: 5px;
+      border-left: 5px #139fc0 solid;
+    }
+    .card {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
 
+      .card-item {
+        width: 100%;
+        padding: 10px 15px;
+        border-radius: 8px;
+        background-color: #2f338a;
+        transition: 0.3s linear;
+
+        &:hover {
+          scale: 1.0005;
+        }
+        p {
+          margin-bottom: 0;
+          text-align: start;
+        }
+      }
+    }
+  }
   .box-content:nth-child(1n) {
     flex: 2;
   }

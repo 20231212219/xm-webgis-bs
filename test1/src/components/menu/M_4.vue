@@ -161,6 +161,19 @@ export default {
             color: this.options.strokeColor,
             width: this.options.strokeWidth,
           }),
+          image: new CircleStyle({
+            radius: 8,
+            // fill: new Fill({
+            //   color: "orange",
+            // }),
+            fill: new Fill({
+              color: "red", 
+            }),
+            stroke: new Stroke({
+              color: 'blak',
+              width: 5,
+            }),
+          }),
         }),
       });
       this.Map.addLayer(vector);
