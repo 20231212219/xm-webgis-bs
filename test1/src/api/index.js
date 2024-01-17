@@ -29,21 +29,30 @@ export const getDataByYaer = (start, end) => {
     })
 }
 
-export const saveGPData = (v)=>{
+export const getCityNameQuery = (k) => {
     return request({
-        url: '/gp',
+        url: "/point/getByCityName",
         method: "post",
-        data:v
+        data:{k}
+
     })
 }
 
-export const getLastOne = () =>{
+export const saveGPData = (v) => {
+    return request({
+        url: '/gp',
+        method: "post",
+        data: v
+    })
+}
+
+export const getLastOne = () => {
     return request({
         url: "/point/lastOne",
     })
 }
 
-export const getByCity = () =>{
+export const getByCity = () => {
     return request({
         url: "/point/getByCity",
     })

@@ -20,7 +20,7 @@
           <div class="card">
             <div class="card-item">
               <el-input placeholder="请输入关键词" v-model="keyword">
-                <el-button slot="append" icon="el-icon-search"></el-button>
+                <el-button slot="append" icon="el-icon-search" @click="byKeyWordsQueryFn"></el-button>
               </el-input>
               <p><b>*</b> 根据地名关键词搜索，如“新疆喀什地区”等</p>
             </div>
@@ -43,17 +43,20 @@
           <h3 class="title">几何体查询</h3>
           <div class="card">
             <div class="card-item">
-              <el-select v-model="value" clearable placeholder="请选择">
+              <el-select v-model="feature" clearable placeholder="请选择">
                 <el-option
                   v-for="item in options"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
+                  :key="item.title"
+                  :label="item.title"
+                  :value="item.layer"
                 >
                 </el-option>
               </el-select>
               <el-button slot="append" icon="el-icon-search"></el-button>
-              <p><b>*</b> 根据面状几何体查询，几何体可以在“工具菜单栏”“创建要素”创建使用。</p>
+              <p>
+                <b>*</b>
+                根据面状几何体查询，几何体可以在“工具菜单栏”“创建要素”创建使用。
+              </p>
             </div>
           </div>
         </div>
@@ -63,6 +66,7 @@
 </template>
 
 <script>
+import {getCityNameQuery} from '@/api'
 export default {
   name: "Test1LeftRow",
   data() {
@@ -71,6 +75,8 @@ export default {
       flag: "M3",
       keyword: "",
       timeBucket: "",
+      options: (this.$store.getters.getLayeres).ul,
+      feature:''
     };
   },
 
@@ -99,6 +105,10 @@ export default {
       console.log("removeFn");
       this.right = -500;
     },
+    async byKeyWordsQueryFn(){
+      const {data : res} = await getCityNameQuery(this.keyword)
+      console.log(res);
+    }
   },
 };
 </script>
@@ -227,5 +237,11 @@ export default {
 
 .margin-left {
   margin-left: 10px;
+}
+.el-date-editor--daterange.el-input,
+.el-date-editor--daterange.el-input__inner,
+.el-date-editor--timerange.el-input,
+.el-date-editor--timerange.el-input__inner {
+  width: 79% !important;
 }
 </style>
