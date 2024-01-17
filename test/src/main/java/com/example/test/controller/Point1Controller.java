@@ -3,13 +3,11 @@ package com.example.test.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
+import com.example.test.entity.vo.S;
 import com.example.test.mapper.Point1Mapper;
 import com.example.test.service.Point1Service;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -110,5 +108,15 @@ public class Point1Controller {
 		List<Map<String, Object>> byCity = point1Mapper.getByCity();
 
 		return byCity;
+	}
+
+	@PostMapping("/getByCityName")
+	public List<Point1> byCityNameQuery(@RequestBody S s){
+
+		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
+		queryWrapper.like(Point1::getLocation, s.getK());
+
+		List<Point1> list = point1Service.list(queryWrapper);
+		return list;
 	}
 }
