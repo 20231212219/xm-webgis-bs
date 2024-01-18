@@ -160,3 +160,9 @@ export default {
   pointer-events: none;
 }
 </style>
+
+<style>
+:root {
+  --t-color: #1dc1f5;
+}
+</style>

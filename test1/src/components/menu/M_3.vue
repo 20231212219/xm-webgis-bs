@@ -15,7 +15,7 @@
             <i class="el-icon-close" @click="removeFn"></i>
           </div>
         </div>
-        <div class="box-content">
+        <!-- <div class="box-content">
           <h3 class="title">关键词查询</h3>
           <div class="card">
             <div class="card-item">
@@ -59,6 +59,110 @@
               </p>
             </div>
           </div>
+        </div> -->
+        <div class="box-content">
+          <el-collapse v-model="activeNames" @change="handleChange">
+            <el-collapse-item name="1">
+              <template slot="title">
+                <h3 class="title">关键词查询</h3>
+              </template>
+              <div class="card">
+                <div class="card-item">
+                  <el-input placeholder="请输入关键词" v-model="keyword">
+                    <el-button
+                      slot="append"
+                      icon="el-icon-search"
+                      @click="byKeyWordsQueryFn"
+                    ></el-button>
+                  </el-input>
+                  <p><b>*</b> 根据地名关键词搜索，如“新疆喀什地区”等</p>
+                </div>
+              </div>
+            </el-collapse-item>
+            <el-collapse-item name="2">
+              <template slot="title">
+                <h3 class="title">时间段查询</h3>
+              </template>
+              <div class="card">
+                <div class="card-item">
+                  <el-date-picker
+                    v-model="timeBucket"
+                    type="daterange"
+                    range-separator="至"
+                    start-placeholder="开始日期"
+                    end-placeholder="结束日期"
+                  >
+                  </el-date-picker>
+                  <el-button slot="append" icon="el-icon-search"></el-button>
+                  <p>
+                    <b>*</b> 根据地震发生时间查询，如“2009-01-01到2012-11-30”等
+                  </p>
+                </div>
+              </div>
+            </el-collapse-item>
+            <el-collapse-item name="3">
+              <template slot="title">
+                <h3 class="title">几何体查询</h3>
+              </template>
+
+              <div class="card">
+                <div class="card-item">
+                  <el-select v-model="feature" clearable placeholder="请选择">
+                    <el-option
+                      v-for="item in options"
+                      :key="item.title"
+                      :label="item.title"
+                      :value="item.layer"
+                    >
+                    </el-option>
+                  </el-select>
+                  <el-button slot="append" icon="el-icon-search"></el-button>
+                  <p>
+                    <b>*</b>
+                    根据面状几何体查询，几何体可以在“工具菜单栏”“创建要素”创建使用。
+                  </p>
+                </div>
+              </div>
+            </el-collapse-item>
+            <el-divider></el-divider>
+            <el-collapse-item name="4">
+              <template slot="title">
+                <h3 class="title">结果数据集</h3>
+              </template>
+              <div v-if="resultes.length > 0" class="card">
+                <el-collapse class="result" accordion>
+                  <el-collapse-item v-for="item in resultes" :key="item.id">
+                    <template slot="title">
+                      <div class="card-item">
+                        <div>
+                          <p>{{ item.title }}</p>
+                          <span>total:{{ item.length }}</span>
+                          <span>是否添加地图上：否</span>
+                        </div>
+                      </div>
+                    </template>
+                    <template>
+                      <el-table :data="item.points" stripe style="width: 100%">
+                        <el-table-column type="index" label="id">
+                        </el-table-column>
+                        <el-table-column prop="scale" label="日期" width="180">
+                        </el-table-column>
+                        <el-table-column prop="depth" label="姓名" width="180">
+                        </el-table-column>
+                        <el-table-column prop="location" label="地址">
+                        </el-table-column>
+                      </el-table>
+                    </template>
+                  </el-collapse-item>
+                </el-collapse>
+              </div>
+              <template v-else>
+                <p style="color: red; text-align: center">
+                  暂无用户查询数据集...
+                </p>
+              </template>
+            </el-collapse-item>
+          </el-collapse>
         </div>
       </div>
     </div>
@@ -66,7 +170,7 @@
 </template>
 
 <script>
-import {getCityNameQuery} from '@/api'
+import { getCityNameQuery } from "@/api";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -75,8 +179,10 @@ export default {
       flag: "M3",
       keyword: "",
       timeBucket: "",
-      options: (this.$store.getters.getLayeres).ul,
-      feature:''
+      options: this.$store.getters.getLayeres.ul,
+      feature: "",
+      activeNames: ["4"],
+      resultes: [{}, {}],
     };
   },
 
@@ -84,6 +190,9 @@ export default {
   computed: {
     getMenuFlag() {
       return this.$store.state.activeMenu;
+    },
+    getSelection() {
+      return this.$store.state.selections;
     },
   },
   watch: {
@@ -98,6 +207,13 @@ export default {
       deep: true,
       immediate: true,
     },
+    getSelection: {
+      handler(newValue, oldValue) {
+        this.resultes = newValue;
+      },
+      deep: true,
+      immediate: true,
+    },
   },
 
   methods: {
@@ -105,10 +221,27 @@ export default {
       console.log("removeFn");
       this.right = -500;
     },
-    async byKeyWordsQueryFn(){
-      const {data : res} = await getCityNameQuery(this.keyword)
+    async byKeyWordsQueryFn() {
+      if (this.keyword == "") return this.$message.error("请输入关键字");
+      const { data: res } = await getCityNameQuery(this.keyword);
+      if (res) {
+        let l = {
+          id: new Date().getTime(),
+          title: "关键词  '" + this.keyword + "'  查询",
+          length: res.length,
+          points: res,
+        };
+
+        // 数据集中提交
+        let selections = this.$store.state.selections;
+        selections.push(l);
+        this.$store.commit("setSelections", selections);
+      }
       console.log(res);
-    }
+    },
+    handleChange(val) {
+      // console.log(val);
+    },
   },
 };
 </script>
@@ -173,6 +306,8 @@ export default {
       margin: 10px;
       padding-left: 5px;
       border-left: 5px #139fc0 solid;
+      font-size: 18px;
+      font-family: "Courier New", Courier, monospace;
     }
     .card {
       display: flex;
@@ -243,5 +378,43 @@ export default {
 .el-date-editor--timerange.el-input,
 .el-date-editor--timerange.el-input__inner {
   width: 79% !important;
+}
+</style>
+<style>
+.el-collapse {
+  border: none;
+}
+.el-collapse-item__header,
+.el-collapse-item__wrap,
+.el-collapse-item__content {
+  background-color: transparent;
+  color: var(--t-color);
+  text-align: start;
+}
+
+.el-collapse-item__header {
+  line-height: normal;
+  border: none;
+}
+.el-collapse-item__content {
+  padding-bottom: 0%;
+}
+.el-collapse-item__wrap {
+  border-bottom: none;
+  /* border-bottom: 1px dashed var(--t-color); */
+}
+.result {
+  width: 100%;
+  height: 100%;
+}
+.result .el-collapse-item__header,
+.result.el-collapse-item__wrap,
+.result.el-collapse-item__content {
+  background-color: #2f338a;
+}
+.result .el-collapse-item__header {
+  height: 100%;
+  margin: 8px;
+  border-radius: 4px;
 }
 </style>

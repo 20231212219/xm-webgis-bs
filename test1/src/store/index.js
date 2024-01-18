@@ -14,7 +14,8 @@ export default new Vuex.Store({
       al: [], ul: [
         // { "title": "中国境界矢量图层", "name": "geoJson", "uid": "7", "visible": true, "type": "line", "edit": false, "delete": false }
       ]
-    }
+    },
+    selections: []
   },
   getters: {
     getPoint: state => state.point,
@@ -22,6 +23,7 @@ export default new Vuex.Store({
     getPoints: state => state.points,
     getActiveMenu: state => state.activeMenu,
     getLayeres: state => state.layeres,
+    getSelections: state => state.selections
     // getLayeres(){
     //   return state.layeres
     // }
@@ -41,6 +43,9 @@ export default new Vuex.Store({
     },
     setLayeres(state, val) {
       state.layeres = val
+    },
+    setSelections(state, val) {
+      state.selections = val
     }
   },
   actions: {
