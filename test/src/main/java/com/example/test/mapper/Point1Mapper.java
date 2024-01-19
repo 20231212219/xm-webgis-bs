@@ -20,6 +20,9 @@ public interface Point1Mapper extends BaseMapper<Point1> {
 	@Select("select *,ST_X(geom)as lon,ST_Y(geom)as lat,geometrytype(geom)as type from point1 ORDER BY id DESC limit 1")
 	Point1 getLastOne();
 
+	@Select("select *,ST_X(geom)as lon,ST_Y(geom)as lat,geometrytype(geom)as type from point1 where location like #{k}")
+	List<Point1> getByKeyWords(@Param("k") String k);
+
 	@Insert("INSERT INTO point1(SCALE,DEPTH,LOCATION,d_id,TIME,GEOM) VALUES(#{gPoint.scale},#{gPoint.depth},#{gPoint.location},#{gPoint.dId},#{gPoint.time},ST_GeomFromText(#{geoStr}, 4326))")
 	void saveFn(@Param("gPoint") GPoint gPoint, @Param("geoStr") String geoStr);
 

@@ -93,7 +93,7 @@
                     end-placeholder="结束日期"
                   >
                   </el-date-picker>
-                  <el-button slot="append" icon="el-icon-search"></el-button>
+                  <el-button slot="append" icon="el-icon-search" @click="byTimeQueryFn"></el-button>
                   <p>
                     <b>*</b> 根据地震发生时间查询，如“2009-01-01到2012-11-30”等
                   </p>
@@ -133,25 +133,52 @@
                 <el-collapse class="result" accordion>
                   <el-collapse-item v-for="item in resultes" :key="item.id">
                     <template slot="title">
+                      &nbsp;&nbsp;
+                      <el-checkbox
+                        v-model="item.load"
+                        title="加载到地图"
+                      ></el-checkbox>
+
                       <div class="card-item">
                         <div>
-                          <p>{{ item.title }}</p>
-                          <span>total:{{ item.length }}</span>
-                          <span>是否添加地图上：否</span>
+                          <p style="">{{ item.title }}</p>
+
+                          <span>数据量：{{ item.length }} 条</span>&nbsp;&nbsp;
+                          <span
+                            >状态：
+                            <template v-if="item.load"> 已加载 </template>
+                            <template v-else> 未加载 </template> </span
+                          >&nbsp;&nbsp;
+                          <span>
+                            <i class="el-icon-delete-solid" title="删除"></i>
+                          </span>
                         </div>
                       </div>
                     </template>
                     <template>
-                      <el-table :data="item.points" stripe style="width: 100%">
-                        <el-table-column type="index" label="id">
-                        </el-table-column>
-                        <el-table-column prop="scale" label="日期" width="180">
-                        </el-table-column>
-                        <el-table-column prop="depth" label="姓名" width="180">
-                        </el-table-column>
-                        <el-table-column prop="location" label="地址">
-                        </el-table-column>
-                      </el-table>
+                      <div
+                        class="item"
+                        v-for="(i, index) in item.points"
+                        :key="i.id"
+                      >
+                        <p class="idx">{{ index + 1 }}</p>
+                        <div class="left">
+                          <p class="location">地点：{{ i.location }}</p>
+                          <p>
+                            <span>E:{{ i.lon }}</span
+                            >&nbsp; <span>N:{{ i.lat }}</span
+                            >&nbsp; <span>震级: {{ i.scale }}</span
+                            >&nbsp;
+                            <span>深度: {{ i.depth }}km</span>
+                          </p>
+                        </div>
+                        <div class="right">
+                          <i
+                            class="el-icon-map-location"
+                            title="定位到地图上"
+                          ></i>
+                        </div>
+                      </div>
                     </template>
                   </el-collapse-item>
                 </el-collapse>
@@ -183,6 +210,7 @@ export default {
       feature: "",
       activeNames: ["4"],
       resultes: [{}, {}],
+      checked: "",
     };
   },
 
@@ -229,6 +257,7 @@ export default {
           id: new Date().getTime(),
           title: "关键词  '" + this.keyword + "'  查询",
           length: res.length,
+          load: false,
           points: res,
         };
 
@@ -242,6 +271,9 @@ export default {
     handleChange(val) {
       // console.log(val);
     },
+    byTimeQueryFn(){
+      console.log("byTimeQueryFn",this.timeBucket);
+    }
   },
 };
 </script>
@@ -322,12 +354,58 @@ export default {
         background-color: #2f338a;
         transition: 0.3s linear;
 
-        &:hover {
-          scale: 1.0005;
-        }
         p {
-          margin-bottom: 0;
+          font-size: 16px;
+          font-weight: bold;
           text-align: start;
+        }
+      }
+      .item {
+        display: flex;
+        flex-direction: row;
+        height: 50px;
+        justify-content: space-between;
+        padding: 5px 10px;
+        border-bottom: 1px dashed;
+        .left {
+          width: 80%;
+          display: flex;
+          flex-wrap: wrap;
+          flex-direction: row;
+          p {
+            margin: 0;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            width: 100%;
+            display: inline-block;
+          }
+          .location {
+            font-weight: bold;
+            font-size: 16px;
+          }
+        }
+        .right {
+          width: 20%;
+          display: flex;
+          align-items: center;
+          flex-wrap: nowrap;
+          justify-content: space-evenly;
+
+          i {
+            font-size: 24px;
+            transition: all 0.1s linear;
+            cursor: pointer;
+            &:hover {
+              scale: 1.01;
+            }
+          }
+        }
+
+        .idx {
+          text-align: center;
+          margin-right: 15px;
+          font-weight: bold;
         }
       }
     }
@@ -414,7 +492,38 @@ export default {
 }
 .result .el-collapse-item__header {
   height: 100%;
-  margin: 8px;
+  margin: 0px 8px;
   border-radius: 4px;
+  border-bottom: 1px dashed;
+}
+.result .el-collapse-item__wrap {
+  max-height: 250px;
+  margin: 0px 8px;
+  background-color: #2f348aa0;
+  overflow-y: auto;
+}
+
+::-webkit-scrollbar {
+  /* 修改滚动条的宽度 */
+  width: 4px;
+  height: 2px;
+  /* display: none; */
+}
+
+::-webkit-scrollbar-track {
+  /* 修改滚动条的轨道颜色 */
+  background-color: #007bffa3;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  /* 修改滚动条滑块的颜色 */
+  background-color: #007bff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  /* 修改滚动条滑块在悬停状态下的颜色 */
+  background-color: #0056b3;
 }
 </style>

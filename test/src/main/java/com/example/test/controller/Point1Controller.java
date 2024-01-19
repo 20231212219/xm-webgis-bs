@@ -113,10 +113,11 @@ public class Point1Controller {
 	@PostMapping("/getByCityName")
 	public List<Point1> byCityNameQuery(@RequestBody S s){
 
-		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
-		queryWrapper.like(Point1::getLocation, s.getK());
+//		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
+//		queryWrapper.like(Point1::getLocation, s.getK());
+//
+//		List<Point1> list = point1Service.list(queryWrapper);
 
-		List<Point1> list = point1Service.list(queryWrapper);
-		return list;
+		return point1Mapper.getByKeyWords("%"+s.getK()+"%");
 	}
 }
