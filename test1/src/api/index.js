@@ -33,27 +33,34 @@ export const getCityNameQuery = (k) => {
     return request({
         url: "/point/getByCityName",
         method: "post",
-        data:{k}
+        data: { k }
 
     })
 }
+
+export const byTimeBucketQuery = (s, e) => {
+    return request({
+        url: "/point/getByTimeBucket",
+        method: "get",
+        params: { start: s, end: e }
+    })}
 
 export const saveGPData = (v) => {
-    return request({
-        url: '/gp',
-        method: "post",
-        data: v
-    })
-}
+        return request({
+            url: '/gp',
+            method: "post",
+            data: v
+        })
+    }
 
-export const getLastOne = () => {
-    return request({
-        url: "/point/lastOne",
-    })
-}
+    export const getLastOne = () => {
+        return request({
+            url: "/point/lastOne",
+        })
+    }
 
-export const getByCity = () => {
-    return request({
-        url: "/point/getByCity",
-    })
-}
+    export const getByCity = () => {
+        return request({
+            url: "/point/getByCity",
+        })
+    }

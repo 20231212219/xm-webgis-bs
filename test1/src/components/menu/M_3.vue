@@ -91,9 +91,14 @@
                     range-separator="至"
                     start-placeholder="开始日期"
                     end-placeholder="结束日期"
+                    value-format="yyyy-MM-dd"
                   >
                   </el-date-picker>
-                  <el-button slot="append" icon="el-icon-search" @click="byTimeQueryFn"></el-button>
+                  <el-button
+                    slot="append"
+                    icon="el-icon-search"
+                    @click="byTimeQueryFn"
+                  ></el-button>
                   <p>
                     <b>*</b> 根据地震发生时间查询，如“2009-01-01到2012-11-30”等
                   </p>
@@ -116,7 +121,7 @@
                     >
                     </el-option>
                   </el-select>
-                  <el-button slot="append" icon="el-icon-search"></el-button>
+                  <el-button slot="append" icon="el-icon-search" @click="byGeometryQueryFn"></el-button>
                   <p>
                     <b>*</b>
                     根据面状几何体查询，几何体可以在“工具菜单栏”“创建要素”创建使用。
@@ -197,7 +202,7 @@
 </template>
 
 <script>
-import { getCityNameQuery } from "@/api";
+import { getCityNameQuery, byTimeBucketQuery } from "@/api";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -266,13 +271,37 @@ export default {
         selections.push(l);
         this.$store.commit("setSelections", selections);
       }
-      console.log(res);
+      // console.log(res);
     },
     handleChange(val) {
       // console.log(val);
     },
-    byTimeQueryFn(){
-      console.log("byTimeQueryFn",this.timeBucket);
+    async byTimeQueryFn() {
+      if (this.timeBucket == "")
+        return this.$message.error("请选择时间范围!!!");
+
+      let start = this.timeBucket[0];
+      let end = this.timeBucket[1];
+
+      const { data: res } = await byTimeBucketQuery(start, end);
+
+      if (res) {
+        let l = {
+          id: new Date().getTime(),
+          title: "时间段  '" + start + " 到 " + end + "'  查询",
+          length: res.length,
+          load: false,
+          points: res,
+        };
+
+        // 数据集中提交
+        let selections = this.$store.state.selections;
+        selections.push(l);
+        this.$store.commit("setSelections", selections);
+      }
+    },
+    byGeometryQueryFn(){
+      console.log(this.feature.getSource());
     }
   },
 };
