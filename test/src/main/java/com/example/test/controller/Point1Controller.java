@@ -27,10 +27,12 @@ public class Point1Controller {
 	public Point1Controller(Point1Service point1Service) {
 		this.point1Service = point1Service;
 	}
+
 	int startMonth = 1;
 	int endMonth = 12;
+
 	@GetMapping
-	public List<Map<Integer,Object>> getAll(){
+	public List<Map<Integer, Object>> getAll() {
 		int startYear = 2009;
 		int endYear = 2023;
 
@@ -44,15 +46,15 @@ public class Point1Controller {
 //	}
 
 
-	public List<Map<Integer,Object>> getDataList(int startYear, int endYear){
+	public List<Map<Integer, Object>> getDataList(int startYear, int endYear) {
 		List<Point1> point1s;
 		point1s = point1Mapper.getList();
 
-		Map<Integer,Object> map = new HashMap<>();
-		List<Map<Integer,Object>> mapList = new ArrayList<>();
+		Map<Integer, Object> map = new HashMap<>();
+		List<Map<Integer, Object>> mapList = new ArrayList<>();
 
-		for (;startYear <= endYear; startYear ++){
-			Map<Integer,Object> m = new HashMap<>();
+		for (; startYear <= endYear; startYear++) {
+			Map<Integer, Object> m = new HashMap<>();
 
 			List<Point1> byYear = Utils.byYear(startYear, point1s);
 
@@ -63,7 +65,7 @@ public class Point1Controller {
 			}
 //			map.put(startYear,m);
 			Map<Integer, Object> a = new HashMap<>();
-			a.put(startYear,m);
+			a.put(startYear, m);
 			mapList.add(a);
 
 		}
@@ -73,24 +75,22 @@ public class Point1Controller {
 	}
 
 	@GetMapping("/xy")
-	public List<Point1> getOne(){
+	public List<Point1> getOne() {
 		return point1Mapper.getList();
 	}
 
 
 	@GetMapping("/rank")
-	public Object getByRank(){
+	public Object getByRank() {
 
 		List<Point1> list = point1Service.list();
-
-
 
 
 		return null;
 	}
 
 	@GetMapping("/lastOne")
-	public Point1 getLastOne(){
+	public Point1 getLastOne() {
 //		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
 //		queryWrapper.orderByDesc(Point1::getId);
 //		queryWrapper.last("limit 1");
@@ -103,7 +103,7 @@ public class Point1Controller {
 
 
 	@GetMapping("/getByCity")
-	public List<Map<String, Object>> getByCity(){
+	public List<Map<String, Object>> getByCity() {
 
 		List<Map<String, Object>> byCity = point1Mapper.getByCity();
 
@@ -111,13 +111,19 @@ public class Point1Controller {
 	}
 
 	@PostMapping("/getByCityName")
-	public List<Point1> byCityNameQuery(@RequestBody S s){
+	public List<Point1> byCityNameQuery(@RequestBody S s) {
 
 //		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
 //		queryWrapper.like(Point1::getLocation, s.getK());
 //
 //		List<Point1> list = point1Service.list(queryWrapper);
 
-		return point1Mapper.getByKeyWords("%"+s.getK()+"%");
+		return point1Mapper.getByKeyWords("%" + s.getK() + "%");
+	}
+
+
+	@GetMapping("/getByTimeBucket")
+	public List<Point1> byTimeBucket(@RequestParam String start, @RequestParam String end) {
+		return point1Mapper.getByTimeBucket(start, end);
 	}
 }
