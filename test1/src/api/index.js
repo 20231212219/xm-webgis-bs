@@ -43,24 +43,33 @@ export const byTimeBucketQuery = (s, e) => {
         url: "/point/getByTimeBucket",
         method: "get",
         params: { start: s, end: e }
-    })}
+    })
+}
+
+export const byGeometryQuery = (type, c, epsg) => {
+    return request({
+        url: "/point/getByGeometry",
+        method: "post",
+        data: { type, coordinates: c, epsg }
+    })
+}
 
 export const saveGPData = (v) => {
-        return request({
-            url: '/gp',
-            method: "post",
-            data: v
-        })
-    }
+    return request({
+        url: '/gp',
+        method: "post",
+        data: v
+    })
+}
 
-    export const getLastOne = () => {
-        return request({
-            url: "/point/lastOne",
-        })
-    }
+export const getLastOne = () => {
+    return request({
+        url: "/point/lastOne",
+    })
+}
 
-    export const getByCity = () => {
-        return request({
-            url: "/point/getByCity",
-        })
-    }
+export const getByCity = () => {
+    return request({
+        url: "/point/getByCity",
+    })
+}

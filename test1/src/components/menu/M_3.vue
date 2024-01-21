@@ -121,7 +121,11 @@
                     >
                     </el-option>
                   </el-select>
-                  <el-button slot="append" icon="el-icon-search" @click="byGeometryQueryFn"></el-button>
+                  <el-button
+                    slot="append"
+                    icon="el-icon-search"
+                    @click="byGeometryQueryFn"
+                  ></el-button>
                   <p>
                     <b>*</b>
                     根据面状几何体查询，几何体可以在“工具菜单栏”“创建要素”创建使用。
@@ -202,7 +206,9 @@
 </template>
 
 <script>
-import { getCityNameQuery, byTimeBucketQuery } from "@/api";
+import { getCityNameQuery, byTimeBucketQuery, byGeometryQuery } from "@/api";
+import { toLonLat } from "@/utils";
+import { MultiPolygon } from "ol/geom";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -300,9 +306,24 @@ export default {
         this.$store.commit("setSelections", selections);
       }
     },
-    byGeometryQueryFn(){
-      console.log(this.feature.getSource());
-    }
+    async byGeometryQueryFn() {
+      var s = this.feature
+        .getSource()
+        .getFeatures()[0]
+        .getGeometry()
+        .getFlatCoordinates();
+      const result = [];
+      for (let i = 0; i < s.length; i += 2) {
+        result.push(toLonLat(s[i], s[i + 1]));
+      }
+      console.log(result);
+      // var ml = new MultiPolygon(result,"XYM");
+      // console.log(ml.transform('EPSG:4326','EPSG:3857'));
+      // console.log(toLonLat(s[0], s[1]));
+
+      const { data: res } = await byGeometryQuery("Ploygon", result, "4326");
+      console.log(res);
+    },
   },
 };
 </script>
