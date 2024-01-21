@@ -3,6 +3,7 @@ package com.example.test.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
+import com.example.test.entity.vo.G;
 import com.example.test.entity.vo.S;
 import com.example.test.mapper.Point1Mapper;
 import com.example.test.service.Point1Service;
@@ -125,5 +126,16 @@ public class Point1Controller {
 	@GetMapping("/getByTimeBucket")
 	public List<Point1> byTimeBucket(@RequestParam String start, @RequestParam String end) {
 		return point1Mapper.getByTimeBucket(start, end);
+	}
+
+
+	@PostMapping("/getByGeometry")
+	public List<Point1> byGeometry(@RequestBody G g){
+
+		System.out.println(g.getType());
+		System.out.println(g.getCoordinates().stream().count());
+		System.out.println(g.getEpsg());
+
+		return null;
 	}
 }
