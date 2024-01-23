@@ -9,7 +9,9 @@ public class G {
 
 	private String type;
 
-	private List<Object> coordinates;
+	private List<List> coordinates;
 
 	private String epsg;
+
+	private String s;
 }

@@ -7,6 +7,9 @@ import com.example.test.entity.vo.G;
 import com.example.test.entity.vo.S;
 import com.example.test.mapper.Point1Mapper;
 import com.example.test.service.Point1Service;
+import org.geotools.geometry.jts.JTSFactoryFinder;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Polygon;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -132,10 +135,16 @@ public class Point1Controller {
 	@PostMapping("/getByGeometry")
 	public List<Point1> byGeometry(@RequestBody G g){
 
-		System.out.println(g.getType());
-		System.out.println(g.getCoordinates().stream().count());
-		System.out.println(g.getEpsg());
+		System.out.println(g.toString());
 
-		return null;
+//		String s = null;
+//
+//		Coordinate[] coordinates = new Coordinate[g.getCoordinates().size()];
+//		g.getCoordinates().forEach((item) ->{
+////			coordinates[0].setX(item.get(0));
+//		});
+//		Polygon polygon = JTSFactoryFinder.getGeometryFactory().createPolygon(coordinates);
+
+		return point1Mapper.getByGeometry(g.getS());
 	}
 }
