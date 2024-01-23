@@ -320,9 +320,34 @@ export default {
       // var ml = new MultiPolygon(result,"XYM");
       // console.log(ml.transform('EPSG:4326','EPSG:3857'));
       // console.log(toLonLat(s[0], s[1]));
+      let k = "SRID=4326;POLYGON((";
+      result.forEach((item) => {
+        k += item[0] + " " + item[1] + ",";
+      });
 
-      const { data: res } = await byGeometryQuery("Ploygon", result, "4326");
-      console.log(res);
+      k += "))";
+
+      k = k.split(",))")[0];
+
+      k += "))";
+
+      console.log(k);
+
+      const { data: res } = await byGeometryQuery("Ploygon", result, "4326", k);
+            if (res) {
+        let l = {
+          id: new Date().getTime(),
+          title: "几何体  '" + this.feature.get("title") + "'  查询",
+          length: res.length,
+          load: false,
+          points: res,
+        };
+
+        // 数据集中提交
+        let selections = this.$store.state.selections;
+        selections.push(l);
+        this.$store.commit("setSelections", selections);
+      }
     },
   },
 };
