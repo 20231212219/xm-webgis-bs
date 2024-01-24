@@ -13,10 +13,7 @@ import org.locationtech.jts.geom.Polygon;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequestMapping("/point")
@@ -136,15 +133,22 @@ public class Point1Controller {
 	public List<Point1> byGeometry(@RequestBody G g){
 
 		System.out.println(g.toString());
+		System.out.println(g.getSs());
 
-//		String s = null;
-//
-//		Coordinate[] coordinates = new Coordinate[g.getCoordinates().size()];
-//		g.getCoordinates().forEach((item) ->{
-////			coordinates[0].setX(item.get(0));
-//		});
-//		Polygon polygon = JTSFactoryFinder.getGeometryFactory().createPolygon(coordinates);
+		StringBuilder s = new StringBuilder();
+		s.append("SRID=").append(g.getEpsg()).append(";").append(g.getType()).append("((");
+		long count = Arrays.stream(g.getCoordinates()).count();
+		for (int i = 0; i < count; i++) {
+			double[] item  = g.getCoordinates()[i];
 
-		return point1Mapper.getByGeometry(g.getS());
+			if (i != 0) s.append(",");
+
+			s.append(item[0]).append(" ").append(item[1]);
+		}
+
+		s.append("))");
+		System.out.println(s);
+
+		return point1Mapper.getByGeometry(g.getSs());
 	}
 }

@@ -12,13 +12,13 @@ import org.geotools.geojson.geom.GeometryJSON;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.geometry.jts.JTSFactoryFinder;
 import org.geotools.referencing.CRS;
+import org.geotools.referencing.GeodeticCalculator;
+import org.geotools.referencing.crs.DefaultGeographicCRS;
 import org.junit.jupiter.api.Test;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Geometry;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.geom.*;
 import org.locationtech.jts.io.ParseException;
 import org.locationtech.jts.io.WKBWriter;
+import org.locationtech.jts.operation.buffer.BufferOp;
 import org.opengis.feature.Feature;
 import org.opengis.feature.Property;
 import org.opengis.feature.simple.SimpleFeature;
@@ -57,30 +57,69 @@ class TestApplicationTests {
 //		System.out.println(s1);
 
 
-		//坐标转
-		String source = "EPSG:4326";
-		String target = "EPSG:4326";
 
-		Coordinate coordinate = new Coordinate(30,100);
+		/**
+		 * 坐标转
+		 */
+//		String source = "EPSG:4326";
+//		String target = "EPSG:4326";
+//
+//		Coordinate coordinate = new Coordinate(30,100);
+//
+//		GeometryFactory geometryFactory = JTSFactoryFinder.getGeometryFactory();
+//
+//
+//
+//		try {
+//			MathTransform mathTransform = CRS.findMathTransform(CRS.decode(source), CRS.decode(target));
+//
+//			Point point = geometryFactory.createPoint(coordinate);
+//
+//			try {
+//				Point transform1 = (Point) JTS.transform(point, mathTransform);
+//				System.out.println(transform1.toString());
+//			} catch (TransformException e) {
+//				e.printStackTrace();
+//			}
+//		} catch (FactoryException e) {
+//			e.printStackTrace();
+//		}
 
-		GeometryFactory geometryFactory = JTSFactoryFinder.getGeometryFactory();
 
+		/**
+		 * 缓冲区创建
+ 		 */
 
+//		GeometryFactory geometryFactory = JTSFactoryFinder.getGeometryFactory();
+//
+//
+//		Point point = geometryFactory.createPoint(new Coordinate(87, 45));
+//
+//		BufferOp bufferOp = new BufferOp(point);
+//		bufferOp.setEndCapStyle(1);
+//		// 米转换度
+//		double mi = 1000D;
+//		double degree = mi / (2*Math.PI*6371004)*360;
+//
+//		// 计算
+//		Geometry resultGeometry = bufferOp.getResultGeometry(degree);
+//		resultGeometry.setSRID(4326);
+//		System.out.println(resultGeometry.toString());
+//		System.out.println(resultGeometry.getSRID());
 
-		try {
-			MathTransform mathTransform = CRS.findMathTransform(CRS.decode(source), CRS.decode(target));
+		/**
+		 * 计算距离
+		 */
 
-			Point point = geometryFactory.createPoint(coordinate);
-
-			try {
-				Point transform1 = (Point) JTS.transform(point, mathTransform);
-				System.out.println(transform1.toString());
-			} catch (TransformException e) {
-				e.printStackTrace();
-			}
-		} catch (FactoryException e) {
-			e.printStackTrace();
-		}
+//		// 84坐标系构造GeodeticCalculator
+//		GeodeticCalculator geodeticCalculator = new GeodeticCalculator(DefaultGeographicCRS.WGS84);
+//		// 起点经纬度
+//		geodeticCalculator.setStartingGeographicPoint(120,0);
+//		// 末点经纬度
+//		geodeticCalculator.setDestinationGeographicPoint(121,0);
+//		// 计算距离，单位：米
+//		double orthodromicDistance = geodeticCalculator.getOrthodromicDistance();
+//		System.out.println(orthodromicDistance / 1000D);
 
 
 	}

@@ -3,10 +3,12 @@ package com.example.test.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.GeoJsonUtils;
 import com.example.test.entity.GPoint;
+import com.example.test.entity.Point1;
 import com.example.test.mapper.GPointMapper;
 import com.example.test.mapper.Point1Mapper;
 import com.example.test.service.GPointServece;
 import org.geotools.feature.FeatureCollection;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
@@ -79,7 +81,10 @@ public class GPointController {
 			properties = GeoJsonUtils.properties(gPoint.getLon(), gPoint.getLat(), featureCollection);
 			properties.put("points",null);
 			if ((boolean)properties.get("contains")){
-				point1Mapper.saveFn(gPoint, geoString);
+				Point1 point1 = new Point1();
+				BeanUtils.copyProperties(gPoint, point1);
+				point1.setCity(gPoint.getLocation().substring(0, 2));
+				point1Mapper.saveFn(point1, geoString);
 				properties.put("points",gPoint);
 			}
 		}

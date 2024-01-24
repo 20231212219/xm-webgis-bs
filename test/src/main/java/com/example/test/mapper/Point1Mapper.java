@@ -35,8 +35,8 @@ public interface Point1Mapper extends BaseMapper<Point1> {
 	@Select("SELECT *,ST_X(geom)as lon,ST_Y(geom)as lat,geometrytype(geom)as type from point1 WHERE ST_Intersects(geom, '${s}');")
 	List<Point1> getByGeometry(@Param("s") String s);
 
-	@Insert("INSERT INTO point1(SCALE,DEPTH,LOCATION,d_id,TIME,GEOM) VALUES(#{gPoint.scale},#{gPoint.depth},#{gPoint.location},#{gPoint.dId},#{gPoint.time},ST_GeomFromText(#{geoStr}, 4326))")
-	void saveFn(@Param("gPoint") GPoint gPoint, @Param("geoStr") String geoStr);
+	@Insert("INSERT INTO point1(SCALE,DEPTH,LOCATION,d_id,TIME,CITY,GEOM) VALUES(#{gPoint.scale},#{gPoint.depth},#{gPoint.location},#{gPoint.dId},#{gPoint.time},#{gPoint.city},ST_GeomFromText(#{geoStr}, 4326))")
+	void saveFn(@Param("gPoint") Point1 gPoint, @Param("geoStr") String geoStr);
 
 	@Select("select * from by_city_view")
 	List<Map<String, Object>> getByCity();
