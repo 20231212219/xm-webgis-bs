@@ -333,8 +333,8 @@ export default {
 
       console.log(k);
 
-      const { data: res } = await byGeometryQuery("Ploygon", result, "4326", k);
-            if (res) {
+      const { data: res } = await byGeometryQuery(this.feature.get("type").toLocaleUpperCase(), result, "4326", k);
+      if (res) {
         let l = {
           id: new Date().getTime(),
           title: "几何体  '" + this.feature.get("title") + "'  查询",

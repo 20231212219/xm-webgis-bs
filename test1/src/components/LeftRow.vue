@@ -48,16 +48,18 @@ export default {
     return {
       dataList: null,
       point: null,
+      num: 1,
     };
   },
 
   mounted() {
+    // this.num = 3
     this.getNum();
   },
 
   methods: {
     async getNum() {
-      const { data: res } = await this.$axios.get("/api1/speedsearch?num=1");
+      const { data: res } = await this.$axios.get("/api1/speedsearch?num="+this.num);
 
       let num = res.split('"num":')[1].split("})")[0];
 
@@ -68,7 +70,7 @@ export default {
     async getList(p) {
         // console.log(p);
       const { data: res } = await this.$axios.get(
-        "/api1/speedsearch?num=1&&page=" + p
+        "/api1/speedsearch?num="+this.num+"&&page=" + p
       );
       //   console.log(
       //     JSON.parse(

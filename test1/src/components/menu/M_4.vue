@@ -152,7 +152,7 @@ export default {
         zIndex: 999,
         title: this.options.title,
         name: "draw feacture",
-        type: type == "Circle" ? "Polygon" : type,
+        type: type,
         style: new Style({
           fill: new Fill({
             color: this.options.fillColor + "96", // 为了填充透明色 所以‘96’加上 就变成了'#******96'
