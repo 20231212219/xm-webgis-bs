@@ -21,9 +21,9 @@ public class G {
 
 	private String epsg;
 
-	private String s;
+//	private String s;
 
-	public String getSs() {
+	public String getS() {
 
 		StringBuilder s = new StringBuilder();
 

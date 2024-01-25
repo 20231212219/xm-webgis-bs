@@ -133,22 +133,22 @@ public class Point1Controller {
 	public List<Point1> byGeometry(@RequestBody G g){
 
 		System.out.println(g.toString());
-		System.out.println(g.getSs());
+		System.out.println(g.getS());
+//
+//		StringBuilder s = new StringBuilder();
+//		s.append("SRID=").append(g.getEpsg()).append(";").append(g.getType()).append("((");
+//		long count = Arrays.stream(g.getCoordinates()).count();
+//		for (int i = 0; i < count; i++) {
+//			double[] item  = g.getCoordinates()[i];
+//
+//			if (i != 0) s.append(",");
+//
+//			s.append(item[0]).append(" ").append(item[1]);
+//		}
+//
+//		s.append("))");
+//		System.out.println(s);
 
-		StringBuilder s = new StringBuilder();
-		s.append("SRID=").append(g.getEpsg()).append(";").append(g.getType()).append("((");
-		long count = Arrays.stream(g.getCoordinates()).count();
-		for (int i = 0; i < count; i++) {
-			double[] item  = g.getCoordinates()[i];
-
-			if (i != 0) s.append(",");
-
-			s.append(item[0]).append(" ").append(item[1]);
-		}
-
-		s.append("))");
-		System.out.println(s);
-
-		return point1Mapper.getByGeometry(g.getSs());
+		return point1Mapper.getByGeometry(g.getS());
 	}
 }
