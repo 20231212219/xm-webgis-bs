@@ -50,7 +50,7 @@ export const UMapVector_1 = new VectorLayer({
     type: "LineString",
     className: "geoJsonLine",
     source:g,
-    zIndex: 999,
+    zIndex: 990,
     style: new Style({
         stroke: new Stroke({
             color: [71, 137, 227, 1],

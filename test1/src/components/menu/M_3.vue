@@ -148,8 +148,8 @@
                         title="加载到地图"
                       ></el-checkbox>
 
-                      <div class="card-item">
-                        <div>
+                      <div class="card-item results">
+                        <div class="">
                           <p style="">{{ item.title }}</p>
 
                           <span>数据量：{{ item.length }} 条</span>&nbsp;&nbsp;
@@ -158,16 +158,41 @@
                             <template v-if="item.load"> 已加载 </template>
                             <template v-else> 未加载 </template> </span
                           >&nbsp;&nbsp;
-                          <span>
+                          <!-- <span>
                             <i class="el-icon-delete-solid" title="删除"></i>
-                          </span>
+                          </span> -->
                         </div>
                       </div>
+                      <el-dropdown trigger="hover">
+                        <span class="el-dropdown-link">
+                          <i class="el-icon-more el-icon--left icon-menu"></i>
+                        </span>
+                        <el-dropdown-menu
+                          slot="dropdown"
+                          class="re-el-dropdown-menu"
+                        >
+                          <el-dropdown-item
+                            icon="el-icon-connection"
+                            @click.native="loadToMap(item)"
+                            >加载到地图</el-dropdown-item
+                          >
+                          <el-dropdown-item
+                            icon="el-icon-download"
+                            @click.native="downloadFile(item)"
+                            >下载</el-dropdown-item
+                          >
+                          <el-dropdown-item
+                            icon="el-icon-delete"
+                            @click.native="deleteItem(item)"
+                            >删除</el-dropdown-item
+                          >
+                        </el-dropdown-menu>
+                      </el-dropdown>
                     </template>
                     <template>
                       <div
                         class="item"
-                        v-for="(i, index) in item.points"
+                        v-for="(i, index) in item.points.slice(0, 100)"
                         :key="i.id"
                       >
                         <p class="idx">{{ index + 1 }}</p>
@@ -188,6 +213,11 @@
                           ></i>
                         </div>
                       </div>
+                      <div class="warning" v-if="item.length > 100">
+                        <p>
+                          目前只显示前 100 个，剩下的请<br />下载后查看！！！
+                        </p>
+                      </div>
                     </template>
                   </el-collapse-item>
                 </el-collapse>
@@ -207,8 +237,13 @@
 
 <script>
 import { getCityNameQuery, byTimeBucketQuery, byGeometryQuery } from "@/api";
-import { toLonLat } from "@/utils";
-import { MultiPolygon } from "ol/geom";
+import { toLonLat, fromLonLat } from "@/utils";
+import VectorLayer from "ol/layer/Vector";
+import VectorSource from "ol/source/Vector";
+import { Feature } from "ol";
+import { Point } from "ol/geom";
+import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
+
 export default {
   name: "Test1LeftRow",
   data() {
@@ -222,10 +257,17 @@ export default {
       activeNames: ["4"],
       resultes: [{}, {}],
       checked: "",
+      featuresArr: [],
     };
   },
 
   mounted() {},
+  props: {
+    Map: {
+      type: Object,
+      requered: true,
+    },
+  },
   computed: {
     getMenuFlag() {
       return this.$store.state.activeMenu;
@@ -316,24 +358,8 @@ export default {
       for (let i = 0; i < s.length; i += 2) {
         result.push(toLonLat(s[i], s[i + 1]));
       }
-      console.log(result);
-      // var ml = new MultiPolygon(result,"XYM");
-      // console.log(ml.transform('EPSG:4326','EPSG:3857'));
-      // console.log(toLonLat(s[0], s[1]));
-      let k = "SRID=4326;POLYGON((";
-      result.forEach((item) => {
-        k += item[0] + " " + item[1] + ",";
-      });
-
-      k += "))";
-
-      k = k.split(",))")[0];
-
-      k += "))";
-
-      console.log(k);
-
-      const { data: res } = await byGeometryQuery(this.feature.get("type").toLocaleUpperCase(), result, "4326", k);
+      let type = this.feature.get("type").toLocaleUpperCase();
+      const { data: res } = await byGeometryQuery(type, result, "4326");
       if (res) {
         let l = {
           id: new Date().getTime(),
@@ -348,6 +374,65 @@ export default {
         selections.push(l);
         this.$store.commit("setSelections", selections);
       }
+    },
+    loadToMap(i) {
+      let pointLayer = new VectorLayer({
+        source: new VectorSource(),
+        zIndex: 995,
+        title: i.title,
+        name:'',
+        type: "PointCollection",
+      });
+      // 添加图层
+      this.Map.addLayer(pointLayer);
+      // 循环添加feature
+      for (let k = 0; k < i.length; k++) {
+        let coordinate = fromLonLat(i.points[k].lon, i.points[k].lat);
+        // console.log(i);
+        let feature = new Feature({
+          geometry: new Point(coordinate),
+        });
+
+        feature.setStyle(
+          new Style({
+            image: new CircleStyle({
+              radius: 10,
+              fill: new Fill({
+                color: "yellow",
+              }),
+              stroke: new Stroke({
+                color: "blak",
+                width: 2,
+              }),
+            }),
+          })
+        );
+
+        this.featuresArr.push(feature);
+      }
+      pointLayer.getSource().addFeatures(this.featuresArr);
+
+      let l = {
+          title: pointLayer.get("title"),
+          name: pointLayer.get("name"),
+          uid: pointLayer.ol_uid,
+          visible: pointLayer.get("visible"),
+          type: pointLayer.get("type"),
+          edit: true,
+          delete: true,
+          layer: pointLayer,
+        };
+        let layeres = this.$store.getters.getLayeres;
+        layeres.ul.push(l);
+
+        this.$store.commit("setLayeres", layeres);
+
+    },
+    downloadFile(i) {
+      console.log(i);
+    },
+    deleteItem(i) {
+      console.log(i);
     },
   },
 };
@@ -433,6 +518,14 @@ export default {
           font-size: 16px;
           font-weight: bold;
           text-align: start;
+        }
+      }
+      .results {
+        width: 100%;
+        padding: 10px 10px;
+
+        p {
+          margin-top: 0px;
         }
       }
       .item {
@@ -600,5 +693,36 @@ export default {
 ::-webkit-scrollbar-thumb:hover {
   /* 修改滚动条滑块在悬停状态下的颜色 */
   background-color: #0056b3;
+}
+
+.warning {
+  width: 100%;
+  color: #e6a23c;
+  text-align: center;
+}
+
+.icon-menu {
+  transform: rotate(90deg) !important;
+}
+.icon-menu::before {
+  font-size: 20px !important;
+  color: var(--t-color) !important;
+}
+.re-el-dropdown-menu {
+  background-color: var(--b-color-1);
+  border: none;
+  color: var(--t-color) !important;
+}
+
+/* 消除小三角 */
+.el-popper[x-placement^="bottom"] .popper__arrow {
+  border-color: var(--b-color-1);
+}
+.el-popper[x-placement^="bottom"] .popper__arrow::after {
+  border-color: var(--b-color-1);
+}
+
+.el-dropdown-menu__item {
+  color: var(--t-color) !important;
 }
 </style>

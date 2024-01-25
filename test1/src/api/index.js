@@ -46,11 +46,11 @@ export const byTimeBucketQuery = (s, e) => {
     })
 }
 
-export const byGeometryQuery = (type, c, epsg,s) => {
+export const byGeometryQuery = (type, coordinates, epsg) => {
     return request({
         url: "/point/getByGeometry",
         method: "post",
-        data: { type, coordinates: c, epsg,s }
+        data: { type, coordinates, epsg }
     })
 }
 

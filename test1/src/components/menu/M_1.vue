@@ -363,8 +363,3 @@ export default {
 }
 </style>
 
-<style>
-:root {
-  --b-color: #1dc1f5;
-}
-</style>
