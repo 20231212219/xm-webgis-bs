@@ -112,12 +112,20 @@
 
               <div class="card">
                 <div class="card-item">
-                  <el-select v-model="feature" clearable placeholder="请选择">
+                  <el-select
+                    v-model="uid"
+                    clearable
+                    placeholder="请选择"
+                    @change="$forceUpdate()"
+                  >
                     <el-option
                       v-for="item in options"
-                      :key="item.title"
+                      :key="item.uid"
                       :label="item.title"
-                      :value="item.layer"
+                      :value="item.uid"
+                      :disabled="
+                        item.type != 'Polygon' && item.type != 'Circle'
+                      "
                     >
                     </el-option>
                   </el-select>
@@ -140,14 +148,17 @@
               </template>
               <div v-if="resultes.length > 0" class="card">
                 <el-collapse class="result" accordion>
-                  <el-collapse-item v-for="item in resultes" :key="item.id">
+                  <el-collapse-item
+                    v-for="(item, index) in resultes"
+                    :key="item.id"
+                  >
                     <template slot="title">
                       &nbsp;&nbsp;
-                      <el-checkbox
+                      <!-- <el-checkbox
                         v-model="item.load"
                         title="加载到地图"
-                      ></el-checkbox>
-
+                      ></el-checkbox> -->
+                      <p class="idx">{{ index + 1 }}</p>
                       <div class="card-item results">
                         <div class="">
                           <p style="">{{ item.title }}</p>
@@ -236,7 +247,7 @@
 </template>
 
 <script>
-import { getCityNameQuery, byTimeBucketQuery, byGeometryQuery } from "@/api";
+import { getCityNameQuery, byTimeBucketQuery, byGeometryQuery, excelExport } from "@/api";
 import { toLonLat, fromLonLat } from "@/utils";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
@@ -253,7 +264,7 @@ export default {
       keyword: "",
       timeBucket: "",
       options: this.$store.getters.getLayeres.ul,
-      feature: "",
+      uid: "",
       activeNames: ["4"],
       resultes: [{}, {}],
       checked: "",
@@ -349,7 +360,9 @@ export default {
       }
     },
     async byGeometryQueryFn() {
-      var s = this.feature
+      const geom = this.options.filter((item) => item.uid === this.uid)[0]
+        .layer;
+      var s = geom
         .getSource()
         .getFeatures()[0]
         .getGeometry()
@@ -358,12 +371,12 @@ export default {
       for (let i = 0; i < s.length; i += 2) {
         result.push(toLonLat(s[i], s[i + 1]));
       }
-      let type = this.feature.get("type").toLocaleUpperCase();
+      let type = geom.get("type").toLocaleUpperCase();
       const { data: res } = await byGeometryQuery(type, result, "4326");
       if (res) {
         let l = {
           id: new Date().getTime(),
-          title: "几何体  '" + this.feature.get("title") + "'  查询",
+          title: "几何体  '" + geom.get("title") + "'  查询",
           length: res.length,
           load: false,
           points: res,
@@ -380,7 +393,7 @@ export default {
         source: new VectorSource(),
         zIndex: 995,
         title: i.title,
-        name:'',
+        name: "",
         type: "PointCollection",
       });
       // 添加图层
@@ -413,26 +426,30 @@ export default {
       pointLayer.getSource().addFeatures(this.featuresArr);
 
       let l = {
-          title: pointLayer.get("title"),
-          name: pointLayer.get("name"),
-          uid: pointLayer.ol_uid,
-          visible: pointLayer.get("visible"),
-          type: pointLayer.get("type"),
-          edit: true,
-          delete: true,
-          layer: pointLayer,
-        };
-        let layeres = this.$store.getters.getLayeres;
-        layeres.ul.push(l);
+        title: pointLayer.get("title"),
+        name: pointLayer.get("name"),
+        uid: pointLayer.ol_uid,
+        visible: pointLayer.get("visible"),
+        type: pointLayer.get("type"),
+        edit: false,
+        delete: true,
+        layer: pointLayer,
+      };
+      let layeres = this.$store.getters.getLayeres;
+      layeres.ul.push(l);
 
-        this.$store.commit("setLayeres", layeres);
+      this.$store.commit("setLayeres", layeres);
 
+      i.load = true;
     },
-    downloadFile(i) {
+    async downloadFile(i) {
       console.log(i);
+
+      const {data: res} = await excelExport(Array.from(i.points), i.title)
+      console.log(res);
     },
     deleteItem(i) {
-      console.log(i);
+      this.resultes = this.resultes.filter(item => item !== i)
     },
   },
 };
@@ -716,10 +733,10 @@ export default {
 
 /* 消除小三角 */
 .el-popper[x-placement^="bottom"] .popper__arrow {
-  border-color: var(--b-color-1);
+  border: none;
 }
 .el-popper[x-placement^="bottom"] .popper__arrow::after {
-  border-color: var(--b-color-1);
+  border: none;
 }
 
 .el-dropdown-menu__item {

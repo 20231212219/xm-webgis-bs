@@ -46,6 +46,15 @@ export const byTimeBucketQuery = (s, e) => {
     })
 }
 
+export const excelExport = (points, title) => {
+    console.log(points);
+    return request({
+        url: "/point/excelExport",
+        method: "post",
+        data: { points, title}
+    })
+}
+
 export const byGeometryQuery = (type, coordinates, epsg) => {
     return request({
         url: "/point/getByGeometry",
