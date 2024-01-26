@@ -1,6 +1,7 @@
 package com.example.test.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.example.test.common.ExcelExport;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
 import com.example.test.entity.vo.G;
@@ -13,6 +14,7 @@ import org.locationtech.jts.geom.Polygon;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
 import java.util.*;
 
 @RestController
@@ -130,25 +132,14 @@ public class Point1Controller {
 
 
 	@PostMapping("/getByGeometry")
-	public List<Point1> byGeometry(@RequestBody G g){
-
-		System.out.println(g.toString());
-		System.out.println(g.getS());
-//
-//		StringBuilder s = new StringBuilder();
-//		s.append("SRID=").append(g.getEpsg()).append(";").append(g.getType()).append("((");
-//		long count = Arrays.stream(g.getCoordinates()).count();
-//		for (int i = 0; i < count; i++) {
-//			double[] item  = g.getCoordinates()[i];
-//
-//			if (i != 0) s.append(",");
-//
-//			s.append(item[0]).append(" ").append(item[1]);
-//		}
-//
-//		s.append("))");
-//		System.out.println(s);
-
+	public List<Point1> byGeometry(@RequestBody G g) {
 		return point1Mapper.getByGeometry(g.getS());
+	}
+
+
+	@PostMapping("excelExport")
+	public void ExcelExport(HttpServletResponse response, @RequestBody List<Point1> points, @RequestBody String title){
+		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度"};
+//		ExcelExport.export(response, points, arr, title);
 	}
 }

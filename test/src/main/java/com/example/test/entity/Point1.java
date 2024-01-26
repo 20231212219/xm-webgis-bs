@@ -14,10 +14,10 @@ public class Point1 {
 	private String type;
 
 	@TableField(exist = false)
-	private Double lat;
+	private Double lon;
 
 	@TableField(exist = false)
-	private Double lon;
+	private Double lat;
 
 	private String location;
 

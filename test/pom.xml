@@ -163,6 +163,14 @@
             <artifactId>jts-core</artifactId>
             <version>1.17.1</version>
         </dependency>
+    
+        <!--数据导出excel-->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>3.17</version>
+        </dependency>
+
 
     </dependencies>
     
