@@ -443,9 +443,11 @@ export default {
       i.load = true;
     },
     async downloadFile(i) {
-      console.log(i);
-
-      const {data: res} = await excelExport(Array.from(i.points), i.title)
+      let d = {
+        points: i.points,
+        title: i.title
+      }
+      const {data: res} = await excelExport(d)
       console.log(res);
     },
     deleteItem(i) {

@@ -46,12 +46,15 @@ export const byTimeBucketQuery = (s, e) => {
     })
 }
 
-export const excelExport = (points, title) => {
-    console.log(points);
+export const excelExport = (p) => {
+    // console.log(points);
     return request({
         url: "/point/excelExport",
         method: "post",
-        data: { points, title}
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        data: p
     })
 }
 
