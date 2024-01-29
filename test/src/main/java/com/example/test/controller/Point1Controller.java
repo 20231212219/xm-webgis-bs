@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.ExcelExport;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
+import com.example.test.entity.vo.E;
 import com.example.test.entity.vo.G;
 import com.example.test.entity.vo.S;
 import com.example.test.mapper.Point1Mapper;
@@ -137,9 +138,10 @@ public class Point1Controller {
 	}
 
 
-	@PostMapping("excelExport")
-	public void ExcelExport(HttpServletResponse response, @RequestBody List<Point1> points, @RequestBody String title){
-		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度"};
-//		ExcelExport.export(response, points, arr, title);
+	@PostMapping("/excelExport")
+	public void ExcelExport(HttpServletResponse response, @RequestBody E e){
+		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度", "d_id", "city"};
+		System.out.println(e);
+		ExcelExport.export(response, e.getPoints(), arr, e.getTitle());
 	}
 }

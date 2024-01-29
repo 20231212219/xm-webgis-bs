@@ -1,6 +1,9 @@
 package com.example.test.common;
 
-import org.apache.poi.hssf.usermodel.*;
+
+
+import org.apache.poi.hssf.usermodel.HSSFSheet;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
@@ -80,6 +83,7 @@ public final class ExcelExport {
 
 		try {
 			response.flushBuffer();
+			System.out.println(response.getOutputStream());
 			workbook.write(response.getOutputStream());
 		} catch (IOException e) {
 			e.printStackTrace();
