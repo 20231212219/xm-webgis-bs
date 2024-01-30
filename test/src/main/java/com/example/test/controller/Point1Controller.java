@@ -1,7 +1,10 @@
 package com.example.test.controller;
 
+import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.ExcelExport;
+import com.example.test.common.ExcelUtil;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
 import com.example.test.entity.vo.E;
@@ -16,6 +19,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 @RestController
@@ -139,9 +144,22 @@ public class Point1Controller {
 
 
 	@PostMapping("/excelExport")
-	public void ExcelExport(HttpServletResponse response, @RequestBody E e){
-		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度", "d_id", "city"};
-		System.out.println(e);
-		ExcelExport.export(response, e.getPoints(), arr, e.getTitle());
+	public void ExcelExport(HttpServletResponse response, @RequestBody E e) throws IOException {
+//		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度", "d_id", "city"};
+//		System.out.println(e);
+//		ExcelExport.export(response, e.getPoints(), arr, e.getTitle());
+
+//		response.setContentType("application/vbn.ms-excel");
+//		response.setHeader("Content-Disposition","attachment; filename="+ e.getTitle() +".xls");
+		String f = "points.xlsx";
+		String fileName = new String(f.getBytes(), StandardCharsets.ISO_8859_1);
+		response.setContentType("application/vnd.ms-excel");
+		response.setCharacterEncoding("utf8");
+		response.setHeader("Content-disposition", "attachment;filename=" + fileName );
+		EasyExcel.write(response.getOutputStream())
+				.head(Point1.class)
+				.excelType(ExcelTypeEnum.XLSX)
+				.sheet("sheet1")
+				.doWrite(e.getPoints());
 	}
 }
