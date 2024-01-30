@@ -53,7 +53,9 @@ export const excelExport = (p) => {
         method: "post",
         headers: {
             'Content-Type': 'application/json',
+            
         },
+        responseType: 'blob',
         data: p
     })
 }

@@ -116,7 +116,9 @@ export default {
   width: 50px;
   border-radius: 25px;
   background: rgba(255, 0, 0, 0.8);
-  transform: scale(0);
+  border: rgba(255, 0, 0, 1) 1px solid;
+  // transform: scale(0);
+  transform: scale(0.3);
   animation: mypoint 3s;
   animation-iteration-count: infinite;
   cursor: pointer;
@@ -138,6 +140,7 @@ export default {
   to {
     transform: scale(1.5);
     background: rgba(0, 0, 0, 0);
+    border: rgba(255, 0, 0, 0) 1px solid;
   }
 }
 

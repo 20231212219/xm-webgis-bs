@@ -221,6 +221,7 @@
                           <i
                             class="el-icon-map-location"
                             title="定位到地图上"
+                            @click="location(i)"
                           ></i>
                         </div>
                       </div>
@@ -247,7 +248,12 @@
 </template>
 
 <script>
-import { getCityNameQuery, byTimeBucketQuery, byGeometryQuery, excelExport } from "@/api";
+import {
+  getCityNameQuery,
+  byTimeBucketQuery,
+  byGeometryQuery,
+  excelExport,
+} from "@/api";
 import { toLonLat, fromLonLat } from "@/utils";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
@@ -445,14 +451,39 @@ export default {
     async downloadFile(i) {
       let d = {
         points: i.points,
-        title: i.title
-      }
-      const {data: res} = await excelExport(d)
-      console.log(res);
+        title: i.title,
+      };
+      const res = await excelExport(d);
+      if (res.data === null) return this.$message.warning("导出失败");
+
+      // post 请求中浏览器不会出发自动下载，所以在浏览器上创建下载链接再触发下载事件
+      let blob = new Blob([res.data], {
+        // type: "application/vnd.ms-excel;charset=utf-8",    // 适合于 xls 文件
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", //适合于 xlsx 文件
+      }); // 文件类型
+      let url = window.URL.createObjectURL(blob); // 创建下载链接
+      window.open(url);
+      this.$message.success("导出成功");
     },
     deleteItem(i) {
-      this.resultes = this.resultes.filter(item => item !== i)
+      this.resultes = this.resultes.filter((item) => item !== i);
+
+      
+      // 数据集中提交
+      let selections = this.$store.state.selections;
+      selections = this.resultes;
+      this.$store.commit("setSelections", selections);
     },
+    location(point){
+      var center = fromLonLat(point.lon, point.lat);
+      this.Map.getView().animate({
+          // 只设置需要的属性即可
+          center: center, // 中心点
+          zoom: 9, // 缩放级别
+          rotation: undefined, // 缩放完成view视图旋转弧度
+          duration: 1000, // 缩放持续时间，默认不需要设置
+        });
+    }
   },
 };
 </script>
