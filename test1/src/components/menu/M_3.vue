@@ -260,6 +260,7 @@ import VectorSource from "ol/source/Vector";
 import { Feature } from "ol";
 import { Point } from "ol/geom";
 import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
+import WebGLPoints from "ol/layer/WebGLPoints";
 
 export default {
   name: "Test1LeftRow",
@@ -395,12 +396,68 @@ export default {
       }
     },
     loadToMap(i) {
-      let pointLayer = new VectorLayer({
+      console.log(i);
+      if (i.length <= 0) return this.$message.warning("没有数据");
+
+      if (i.length >= 1000) {
+        this.$message.info("所加载的数据量较大，请耐心等待！！！");
+      }
+      const newStyle = {
+        symbol: {
+          symbolType: "circle", //图标形状可选值为：circle/triangle/square/image
+
+          size: [
+            //大小
+
+            "interpolate",
+
+            ["linear"],
+
+            ["get", "population"],
+
+            40000,
+
+            8,
+
+            2000000,
+
+            28,
+          ],
+
+          color: ["match", ["get", "hover"], 1, "#ff3f3f", "#006688"], //设置hover值为1时的颜色为：#ff3f3f,默认颜色为：#006688
+
+          rotateWithView: false, //是否随视图旋转
+
+          offset: [0, 0], //偏移
+
+          opacity: [
+            //透明度
+
+            "interpolate",
+
+            ["linear"],
+
+            ["get", "population"],
+
+            40000,
+
+            0.6,
+
+            2000000,
+
+            0.92,
+          ],
+        },
+      };
+
+      let pointLayer = new WebGLPoints({
         source: new VectorSource(),
         zIndex: 995,
         title: i.title,
         name: "",
         type: "PointCollection",
+        style: newStyle,
+        disableHitDetection: false,
       });
       // 添加图层
       this.Map.addLayer(pointLayer);
@@ -412,24 +469,42 @@ export default {
           geometry: new Point(coordinate),
         });
 
-        feature.setStyle(
-          new Style({
-            image: new CircleStyle({
-              radius: 10,
-              fill: new Fill({
-                color: "yellow",
-              }),
-              stroke: new Stroke({
-                color: "blak",
-                width: 2,
-              }),
-            }),
-          })
-        );
+        // feature.setStyle(
+        //   new Style({
+        //     image: new CircleStyle({
+        //       radius: 10,
+        //       fill: new Fill({
+        //         color: "yellow",
+        //       }),
+        //       stroke: new Stroke({
+        //         color: "blak",
+        //         width: 2,
+        //       }),
+        //     }),
+        //   })
+        // );
 
         this.featuresArr.push(feature);
       }
       pointLayer.getSource().addFeatures(this.featuresArr);
+
+      let selected = null;
+      const _this = this;
+      this.Map.on("pointermove", function (ev) {
+        if (selected !== null) {
+          selected.set("hover", 0); //
+
+          selected = null;
+        }
+
+        _this.Map.forEachFeatureAtPixel(ev.pixel, function (feature) {
+          feature.set("hover", 1); //设置hover值，改变颜色
+
+          selected = feature;
+
+          return true;
+        });
+      });
 
       let l = {
         title: pointLayer.get("title"),
@@ -468,22 +543,21 @@ export default {
     deleteItem(i) {
       this.resultes = this.resultes.filter((item) => item !== i);
 
-      
       // 数据集中提交
       let selections = this.$store.state.selections;
       selections = this.resultes;
       this.$store.commit("setSelections", selections);
     },
-    location(point){
+    location(point) {
       var center = fromLonLat(point.lon, point.lat);
       this.Map.getView().animate({
-          // 只设置需要的属性即可
-          center: center, // 中心点
-          zoom: 9, // 缩放级别
-          rotation: undefined, // 缩放完成view视图旋转弧度
-          duration: 1000, // 缩放持续时间，默认不需要设置
-        });
-    }
+        // 只设置需要的属性即可
+        center: center, // 中心点
+        zoom: 9, // 缩放级别
+        rotation: undefined, // 缩放完成view视图旋转弧度
+        duration: 1000, // 缩放持续时间，默认不需要设置
+      });
+    },
   },
 };
 </script>
