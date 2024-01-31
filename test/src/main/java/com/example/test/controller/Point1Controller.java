@@ -146,11 +146,7 @@ public class Point1Controller {
 	@PostMapping("/excelExport")
 	public void ExcelExport(HttpServletResponse response, @RequestBody E e) throws IOException {
 //		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度", "d_id", "city"};
-//		System.out.println(e);
-//		ExcelExport.export(response, e.getPoints(), arr, e.getTitle());
 
-//		response.setContentType("application/vbn.ms-excel");
-//		response.setHeader("Content-Disposition","attachment; filename="+ e.getTitle() +".xls");
 		String f = "points.xlsx";
 		String fileName = new String(f.getBytes(), StandardCharsets.ISO_8859_1);
 		response.setContentType("application/vnd.ms-excel");
