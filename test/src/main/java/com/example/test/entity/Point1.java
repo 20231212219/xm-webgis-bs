@@ -30,6 +30,7 @@ public class Point1 {
 	@ExcelProperty("时间")
 	private String time;
 
+
 	@ExcelProperty("发生地")
 	private String location;
 

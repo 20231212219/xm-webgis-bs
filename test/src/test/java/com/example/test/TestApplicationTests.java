@@ -1,5 +1,8 @@
 package com.example.test;
 
+import it.geosolutions.geoserver.rest.GeoServerRESTManager;
+import it.geosolutions.geoserver.rest.GeoServerRESTReader;
+import it.geosolutions.geoserver.rest.manager.GeoServerRESTStyleManager;
 import org.geotools.data.DataStore;
 import org.geotools.data.FeatureWriter;
 import org.geotools.data.Transaction;
@@ -27,6 +30,7 @@ import org.opengis.geometry.DirectPosition;
 import org.opengis.referencing.FactoryException;
 import org.opengis.referencing.operation.MathTransform;
 import org.opengis.referencing.operation.TransformException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.io.FileInputStream;
@@ -122,6 +126,27 @@ class TestApplicationTests {
 //		System.out.println(orthodromicDistance / 1000D);
 
 
+		/**
+		 * geoserevr 测试
+		 */
+
+
+	}
+
+	@Autowired
+	private GeoServerRESTManager geoServerRESTManager;
+
+	@Test
+	void testPublishTif() throws Exception {
+		GeoServerRESTReader geoServerRESTReader = geoServerRESTManager.getReader();
+
+		GeoServerRESTStyleManager styleManager = geoServerRESTManager.getStyleManager();
+		boolean b = styleManager.existsStyle("poi");
+		System.out.println("style是否存在：" + b);
+
+		String workspace = "ne";
+		boolean workspaceNull = geoServerRESTReader.existsWorkspace(workspace);
+		System.out.println("workspace是否存在：" + workspaceNull);
 	}
 
 

@@ -10,3 +10,11 @@ spring:
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+geoserver:
+  url: http://localhost:8084/geoserver
+  username: admin
+  password: geoserver
+  workspacename: geoserver
+  storename: geoserver
+
