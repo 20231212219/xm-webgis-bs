@@ -257,10 +257,12 @@ import {
 import { toLonLat, fromLonLat } from "@/utils";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
-import { Feature } from "ol";
+import { Feature, Overlay } from "ol";
+import GeoJSON from "ol/format/GeoJSON";
 import { Point } from "ol/geom";
 import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
 import WebGLPoints from "ol/layer/WebGLPoints";
+import WebGLPointsLayer from "ol/layer/WebGLPoints";
 
 export default {
   name: "Test1LeftRow",
@@ -449,62 +451,58 @@ export default {
           ],
         },
       };
+      let style = {
+        symbol: {
+          symbolType: "image",
+          size: 3,
+          color: "red",
+        },
+      };
 
-      let pointLayer = new WebGLPoints({
-        source: new VectorSource(),
-        zIndex: 995,
-        title: i.title,
-        name: "",
-        type: "PointCollection",
-        style: newStyle,
-        disableHitDetection: false,
-      });
-      // 添加图层
-      this.Map.addLayer(pointLayer);
       // 循环添加feature
+      let m = i.length > 500 ? 500 : i.length;
       for (let k = 0; k < i.length; k++) {
         let coordinate = fromLonLat(i.points[k].lon, i.points[k].lat);
         // console.log(i);
         let feature = new Feature({
           geometry: new Point(coordinate),
         });
-
-        // feature.setStyle(
-        //   new Style({
-        //     image: new CircleStyle({
-        //       radius: 10,
-        //       fill: new Fill({
-        //         color: "yellow",
-        //       }),
-        //       stroke: new Stroke({
-        //         color: "blak",
-        //         width: 2,
-        //       }),
-        //     }),
-        //   })
-        // );
-
         this.featuresArr.push(feature);
       }
-      pointLayer.getSource().addFeatures(this.featuresArr);
 
-      let selected = null;
-      const _this = this;
-      this.Map.on("pointermove", function (ev) {
-        if (selected !== null) {
-          selected.set("hover", 0); //
-
-          selected = null;
-        }
-
-        _this.Map.forEachFeatureAtPixel(ev.pixel, function (feature) {
-          feature.set("hover", 1); //设置hover值，改变颜色
-
-          selected = feature;
-
-          return true;
-        });
+      let vectorSource = new VectorSource({
+        features: this.featuresArr,
+        //   url: "http://localhost:8080/geoJson/data.geojson",
+        //   format: new GeoJSON(),
+        wrapX: false,
       });
+
+      // let pointLayer = new WebGLPointsLayer({
+      //   source: vectorSource,
+      //   style: style,
+      //   zIndex: 999,
+      //   title: i.title,
+      //   name: "",
+      //   type: "PointCollection",
+      //   wrapX: false,
+      // });
+      let pointLayer = new VectorLayer({
+        source: vectorSource,
+        style: new Style({
+          image: new CircleStyle({
+            radius: 5,
+            fill: new Fill({
+              color: "orange",
+            }),
+          }),
+        }),
+        zIndex: 999,
+        title: i.title,
+        name: "",
+        type: "PointCollection",
+        wrapX: false,
+      });
+      this.Map.addLayer(pointLayer);
 
       let l = {
         title: pointLayer.get("title"),

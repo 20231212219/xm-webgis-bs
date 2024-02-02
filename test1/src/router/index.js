@@ -15,6 +15,11 @@ const routes = [
     path:'/ol',
     name:'openlayers',
     component:OlView
+  },{
+    path: "/test",
+    name: 'test',
+    // 懒加载
+    component: () => import('../views/olTest.vue')
   }
 ]
 

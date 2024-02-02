@@ -41,27 +41,8 @@
 </template>
 
 <script>
-import { Map, View, Feature, Overlay } from "ol";
-import { Polygon } from "ol/geom";
-import * as olProj from "ol/proj";
-import { Transform } from "ol/transform";
-import VectorLayer from "ol/layer/Vector";
-import TileLayer from "ol/layer/Tile";
-import LayerTile from "ol/layer/Tile";
-import GeoJSON from "ol/format/GeoJSON";
-import { pan } from "ol/interaction/Interaction";
-import TileGrid from "ol/tilegrid/TileGrid";
-import TileImage from "ol/source/TileImage";
-import ImageLayer from "ol/layer/Image";
-import { Raster as RasterSource } from "ol/source";
-import XYZ from "ol/source/XYZ";
-import OSM from "ol/source/OSM";
-import { Style, Stroke, Fill } from "ol/style";
-
-import { fromLonLat, getLevel } from "@/utils";
-
-import VectorSource from "ol/source/Vector";
-
+import { Map, Overlay, View } from "ol";
+import { fromLonLat } from "@/utils";
 import LeftRow from "@/components/LeftRow";
 import M_0 from "@/components/menu/M_0.vue";
 import Time_Scroll from "@/components/Time_Scroll.vue";

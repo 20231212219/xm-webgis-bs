@@ -5,12 +5,17 @@
       <!-- <div class="loading-box" v-if="loading"><dv-loading >Loading...</dv-loading></div> -->
       <!-- <dv-border-box-8 class="border-box" :dur="3000"></dv-border-box-8> -->
       <router-view />
+      <!-- <t /> -->
     </dv-full-screen-container>
   </div>
 </template>
 <script>
+import t from"@/views/olTest.vue"
 export default {
   name: 'Test1App',
+  components:{
+    t
+  },
 
   data() {
     return {
