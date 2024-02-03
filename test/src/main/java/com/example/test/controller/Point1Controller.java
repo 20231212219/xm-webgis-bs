@@ -2,9 +2,6 @@ package com.example.test.controller;
 
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.example.test.common.ExcelExport;
-import com.example.test.common.ExcelUtil;
 import com.example.test.common.Utils;
 import com.example.test.entity.Point1;
 import com.example.test.entity.vo.E;
@@ -12,16 +9,16 @@ import com.example.test.entity.vo.G;
 import com.example.test.entity.vo.S;
 import com.example.test.mapper.Point1Mapper;
 import com.example.test.service.Point1Service;
-import org.geotools.geometry.jts.JTSFactoryFinder;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.Polygon;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/point")
@@ -48,18 +45,11 @@ public class Point1Controller {
 
 		return this.getDataList(startYear, endYear);
 	}
-//
-//	@GetMapping("/year")
-//	public Map<Integer, Object> getByYear(@RequestParam int start, @RequestParam int end){
-//		return this.getDataList(start, end);
-//	}
-
 
 	public List<Map<Integer, Object>> getDataList(int startYear, int endYear) {
 		List<Point1> point1s;
 		point1s = point1Mapper.getList();
 
-		Map<Integer, Object> map = new HashMap<>();
 		List<Map<Integer, Object>> mapList = new ArrayList<>();
 
 		for (; startYear <= endYear; startYear++) {
@@ -100,32 +90,20 @@ public class Point1Controller {
 
 	@GetMapping("/lastOne")
 	public Point1 getLastOne() {
-//		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
-//		queryWrapper.orderByDesc(Point1::getId);
-//		queryWrapper.last("limit 1");
 
 
-		Point1 one = point1Mapper.getLastOne();
-
-		return one;
+		return point1Mapper.getLastOne();
 	}
 
 
 	@GetMapping("/getByCity")
 	public List<Map<String, Object>> getByCity() {
 
-		List<Map<String, Object>> byCity = point1Mapper.getByCity();
-
-		return byCity;
+		return point1Mapper.getByCity();
 	}
 
 	@PostMapping("/getByCityName")
 	public List<Point1> byCityNameQuery(@RequestBody S s) {
-
-//		LambdaQueryWrapper<Point1> queryWrapper = new LambdaQueryWrapper<>();
-//		queryWrapper.like(Point1::getLocation, s.getK());
-//
-//		List<Point1> list = point1Service.list(queryWrapper);
 
 		return point1Mapper.getByKeyWords("%" + s.getK() + "%");
 	}
@@ -158,4 +136,18 @@ public class Point1Controller {
 				.sheet("sheet1")
 				.doWrite(e.getPoints());
 	}
+
+
+	@GetMapping("/id/{id}")
+	public Point1 getById(@PathVariable("id") Integer id) {
+	    return point1Mapper.getByID(id);
+	}
+
+
+	@GetMapping("/byBuffer")
+	public List<Point1> getByBuffer(@RequestParam Double lon, @RequestParam Double lat, @RequestParam Integer distance){
+
+		return point1Mapper.getByBuffer(lon,lat,distance);
+	}
+
 }
