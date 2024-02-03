@@ -11,6 +11,7 @@
         <div @click="showMenuFn('M3')" class="menu-item">查询</div>
       </div>
       <div class="menu menu-right">
+        <div @click="showMenuFn('M6')" class="menu-item">分析</div>
         <div @click="showMenuFn('M4')" class="menu-item">工具</div>
         <div @click="showMenuFn('M5')" class="menu-item">关于</div>
         <!-- <div class="menu-item">搜索</div> -->
@@ -26,6 +27,7 @@
       <M3 :Map="openMap"/>
       <M4 :Map="openMap"/>
       <M5 />
+      <M6 :Map="openMap"/>
     </span>
 
     <div class="bottom-components">
@@ -51,6 +53,7 @@ import M_1 from "@/components/menu/M_1";
 import M_3 from "@/components/menu/M_3.vue";
 import M_4 from "@/components/menu/M_4.vue";
 import M_5 from "@/components/menu/M_5.vue";
+import M_6 from "@/components/menu/M_6.vue";
 
 import { getDataAll } from "@/api/index";
 import {
@@ -72,6 +75,7 @@ export default {
     M3: M_3,
     M4: M_4,
     M5: M_5,
+    M6: M_6
   },
   data() {
     return {
@@ -118,7 +122,7 @@ export default {
 
     setTimeout(() => {
       this.setFlashPoint2(this.point.lon, this.point.lat, this.point.id);
-    }, 500);
+    }, 1000);
 
     this.getDataAll();
   },
@@ -247,9 +251,14 @@ export default {
       if (element) {
         let _this = this;
         element.setAttribute("d_id", id);
+        this.$store.commit("setSelectedId", id);
         element.addEventListener(event, function (e) {
-          console.log("click", e.target.getAttribute("d_id"));
-          _this.$store.commit("setActiveMenu", "M0");
+          // console.log("click", e.target.getAttribute("d_id"));
+         _this.$store.commit("setActiveMenu", "M0");
+          // 判断是否获取到唯一值
+          if(!e.target.getAttribute("d_id")) return _this.$message.error("无法获取唯一值")
+          // 设置选中的id
+          _this.$store.commit("setSelectedId", e.target.getAttribute("d_id"));
         });
       }
     },

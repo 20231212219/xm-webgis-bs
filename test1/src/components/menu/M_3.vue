@@ -263,6 +263,7 @@ import { Point } from "ol/geom";
 import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
 import WebGLPoints from "ol/layer/WebGLPoints";
 import WebGLPointsLayer from "ol/layer/WebGLPoints";
+import { scale } from "ol/transform";
 
 export default {
   name: "Test1LeftRow",
@@ -469,9 +470,14 @@ export default {
         // console.log(i);
         let feature = new Feature({
           geometry: new Point(coordinate),
+          scale: i.points[k].scale,
+          d_id: i.points[k].id,
         });
         this.featuresArr.push(feature);
       }
+      this.Map.on("click", (evt) => {
+        this.clickMap(evt);
+      });
 
       let vectorSource = new VectorSource({
         features: this.featuresArr,
@@ -491,18 +497,22 @@ export default {
       // });
       let pointLayer = new VectorLayer({
         source: vectorSource,
-        style: new Style({
-          image: new CircleStyle({
-            radius: 8,
-            fill: new Fill({
-              color: "orange",
+        style: function (feature) {
+          let c = feature.get("scale");
+          let opacity = c > 6 ? 1 : 0.8;
+          return new Style({
+            image: new CircleStyle({
+              radius: c * 2,
+              fill: new Fill({
+                color: "rgba(255, 165, " + c * 20 + ", " + opacity + ")",
+              }),
+              stroke: new Stroke({
+                width: 1,
+                color: "black",
+              }),
             }),
-            stroke: new Stroke({
-              width: 1,
-              color: "black",
-            }),
-          }),
-        }),
+          });
+        },
         zIndex: 999,
         title: i.title,
         name: "",
@@ -562,6 +572,18 @@ export default {
         rotation: undefined, // 缩放完成view视图旋转弧度
         duration: 1000, // 缩放持续时间，默认不需要设置
       });
+    },
+    clickMap(evt) {
+      let featureMouseOver = this.Map.forEachFeatureAtPixel(
+        evt.pixel,
+        function (feature, layer) {
+          return feature;
+        }
+      );
+      if (!featureMouseOver) return;
+      if (!featureMouseOver.get("d_id")) return;
+      this.$store.commit("setActiveMenu", "M0");
+      this.$store.commit("setSelectedId", featureMouseOver.get("d_id"));
     },
   },
 };

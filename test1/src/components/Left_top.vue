@@ -42,15 +42,18 @@ export default {
             immediate: true,
         },
     },
-    mounted() {
+    created() {
         this.getLastOne()
+    },
+    
+    mounted() {
+        // this.getLastOne()
     },
 
     methods: {
         async getLastOne() {
             const { data: res } = await getLastOne()
             this.point = res
-
             this.$store.commit('setPoint', res)
         },
         goto() {

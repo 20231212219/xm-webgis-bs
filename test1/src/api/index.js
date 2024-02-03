@@ -53,7 +53,7 @@ export const excelExport = (p) => {
         method: "post",
         headers: {
             'Content-Type': 'application/json',
-            
+
         },
         responseType: 'blob',
         data: p
@@ -85,5 +85,22 @@ export const getLastOne = () => {
 export const getByCity = () => {
     return request({
         url: "/point/getByCity",
+    })
+}
+
+// 导出一个名为getById的函数，该函数接收一个参数id
+export const getById = (id) => {
+    // 返回一个请求对象，该请求对象的url属性值为拼接字符串，其中id为参数
+    return request({
+        url: "/point/id/" + id,
+    })
+}
+
+export const getByBuffer = (lon, lat, r) => {
+    return request({
+        url: "/point/byBuffer",
+        params: {
+            lon, lat, distance: r
+        }
     })
 }
