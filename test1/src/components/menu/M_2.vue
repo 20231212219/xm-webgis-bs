@@ -115,7 +115,7 @@
                       type="info"
                       icon="el-icon-delete"
                       circle
-                      @click="deleteFn(item.layer, item.uid)"
+                      @click="deleteFn(item)"
                     ></el-button>
                   </div>
                 </template>
@@ -128,14 +128,19 @@
         </div>
       </div>
     </dv-border-box-10>
-    <dv-border-box-12 v-show="dialogVisible" class="dialog" style="height: 150px !important;">
+    <dv-border-box-12
+      v-show="dialogVisible"
+      class="dialog"
+      style="height: 150px !important"
+    >
       <p>配置项</p>
-      <span v-if="currentEditLayer">正在修改图层：{{currentEditLayer.get("title")}}</span>
+      <span v-if="currentEditLayer"
+        >正在修改图层：{{ currentEditLayer.get("title") }}</span
+      >
       <p></p>
       <div class="dialog-commit">
-
         <input type="button" value="结束修改" @click="endModify" />
-      </div> 
+      </div>
     </dv-border-box-12>
   </div>
 </template>
@@ -153,7 +158,7 @@ export default {
       modify: null,
       snap: null,
       dialogVisible: false,
-      currentEditLayer: null
+      currentEditLayer: null,
     };
   },
   props: {
@@ -200,23 +205,24 @@ export default {
     changeFn($event, layer) {
       layer.set("visible", $event);
     },
-    deleteFn(l, uid) {
-      this.Map.removeLayer(l);
+    deleteFn(item) {
+      this.Map.removeLayer(item.layer);
+
+      // 修改所数据集的加载状态
+      let selections = this.$store.state.selections;
+      for (let i = 0; i < selections.length; i++) {
+        if (selections[i].id == item.id) {
+          selections[i].load = false;
+        }
+      }
+      this.$store.commit("setSelections", selections);
 
       let layeres = this.$store.getters.getLayeres;
-      let arr = [];
-
-      // layeres.ul.forEach(p => {
-      //   if(p.uid != uid){
-      //     arr.push(p)
-      //   }
-      // });
-      // layeres.ul = arr;
-      layeres.ul = layeres.ul.filter((p) => p.uid != uid);
+      layeres.ul = layeres.ul.filter((p) => p.uid != item.uid);
       this.$store.commit("setLayeres", layeres);
     },
     editFn(layer) {
-      this.currentEditLayer = layer
+      this.currentEditLayer = layer;
       layer.setOpacity(0.8);
 
       let source = layer.getSource();
@@ -232,14 +238,14 @@ export default {
       this.Map.addInteraction(this.modify);
       this.Map.addInteraction(this.snap);
 
-      this.dialogVisible = true
+      this.dialogVisible = true;
     },
-    endModify(){
+    endModify() {
       this.Map.removeInteraction(this.modify);
       this.Map.removeInteraction(this.snap);
 
-      this.dialogVisible = false
-    }
+      this.dialogVisible = false;
+    },
   },
 };
 </script>

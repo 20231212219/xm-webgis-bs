@@ -401,9 +401,12 @@ export default {
       console.log(i);
       if (i.length <= 0) return this.$message.warning("没有数据");
 
+      if (i.load) return this.$message.warning("数据已加载到地图");
+
       if (i.length >= 1000) {
         this.$message.info("所加载的数据量较大，请耐心等待！！！");
       }
+
       const newStyle = {
         symbol: {
           symbolType: "circle", //图标形状可选值为：circle/triangle/square/image
@@ -461,7 +464,7 @@ export default {
 
       // 循环添加feature
       let m = i.length > 500 ? 500 : i.length;
-      for (let k = 0; k < i.length; k++) {
+      for (let k = 0; k < m; k++) {
         let coordinate = fromLonLat(i.points[k].lon, i.points[k].lat);
         // console.log(i);
         let feature = new Feature({
@@ -490,9 +493,13 @@ export default {
         source: vectorSource,
         style: new Style({
           image: new CircleStyle({
-            radius: 5,
+            radius: 8,
             fill: new Fill({
               color: "orange",
+            }),
+            stroke: new Stroke({
+              width: 1,
+              color: "black",
             }),
           }),
         }),
@@ -508,6 +515,7 @@ export default {
         title: pointLayer.get("title"),
         name: pointLayer.get("name"),
         uid: pointLayer.ol_uid,
+        id: i.id,
         visible: pointLayer.get("visible"),
         type: pointLayer.get("type"),
         edit: false,
@@ -516,7 +524,6 @@ export default {
       };
       let layeres = this.$store.getters.getLayeres;
       layeres.ul.push(l);
-
       this.$store.commit("setLayeres", layeres);
 
       i.load = true;

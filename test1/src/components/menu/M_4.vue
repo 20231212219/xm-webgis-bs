@@ -206,6 +206,7 @@ export default {
           title: vector.get("title"),
           name: vector.get("name"),
           uid: vector.ol_uid,
+          id: new Date().getTime(),
           visible: vector.get("visible"),
           type: vector.get("type"),
           edit: true,
