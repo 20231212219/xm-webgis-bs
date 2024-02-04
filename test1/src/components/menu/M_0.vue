@@ -47,7 +47,6 @@
         <dv-decoration-7 class="title">&nbsp;缓冲区分析&nbsp;</dv-decoration-7>
 
         <div class="box-content">
-          <!-- <Center :lon="point.lon" :lat="point.lat" /> -->
           <div
             class="radar"
             id="radar"
@@ -88,13 +87,9 @@
 
 <script>
 // https://www.baidu.com/s?wd=aaa&pn=1&rn=10&tn=json
-import Top from "@/components/Left_top.vue";
-import Bottom from "@/components/Left_bottom.vue";
-import Center from "@/components/Right_center.vue";
 import { getById, getByBuffer } from "@/api";
 export default {
   name: "Test1LeftRow",
-  components: { Top, Bottom, Center },
   filters: {},
   data() {
     return {
