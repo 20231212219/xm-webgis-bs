@@ -125,6 +125,10 @@ public class Point1Controller {
 	public void ExcelExport(HttpServletResponse response, @RequestBody E e) throws IOException {
 //		String[] arr = new String[]{"ID", "类型", "X", "Y", "发生地", "发生时间", "震级", "深度", "d_id", "city"};
 
+		extracted(response, e);
+	}
+
+	private void extracted(HttpServletResponse response, E e) throws IOException {
 		String f = "points.xlsx";
 		String fileName = new String(f.getBytes(), StandardCharsets.ISO_8859_1);
 		response.setContentType("application/vnd.ms-excel");
