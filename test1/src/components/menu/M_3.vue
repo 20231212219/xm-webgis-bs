@@ -204,7 +204,7 @@
                       <div
                         class="item"
                         v-for="(i, index) in item.points.slice(0, 100)"
-                        :key="i.id"
+                        :key="index"
                       >
                         <p class="idx">{{ index + 1 }}</p>
                         <div class="left">
