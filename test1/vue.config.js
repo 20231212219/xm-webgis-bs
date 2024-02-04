@@ -45,6 +45,14 @@ module.exports = defineConfig({
           // '^/api1': '' //当你的接口中没有/api字眼时，采用这种，直接替换成空即可
           '^/api1': ''   //当你的接口中刚好有/api 时，采用这种方式
         }
+      },
+      '/api2': {
+        target: 'https://www.baidu.com', 
+        ws: true,
+        changeOrigin: true, 
+        pathRewrite: { 
+          '^/api2': ''
+        }
       }
     },
     client: {
