@@ -46,14 +46,15 @@
 import { Map, Overlay, View } from "ol";
 import { fromLonLat } from "@/utils";
 import LeftRow from "@/components/LeftRow";
-import M_0 from "@/components/menu/M_0.vue";
+
 import Time_Scroll from "@/components/Time_Scroll.vue";
-import M_2 from "@/components/menu/M_2";
-import M_1 from "@/components/menu/M_1";
-import M_3 from "@/components/menu/M_3.vue";
-import M_4 from "@/components/menu/M_4.vue";
-import M_5 from "@/components/menu/M_5.vue";
-import M_6 from "@/components/menu/M_6.vue";
+import M_0 from "@/components/right-components/M_0.vue";
+import M_2 from "@/components/right-components/M_2";
+import M_1 from "@/components/right-components/M_1";
+import M_3 from "@/components/right-components/M_3.vue";
+import M_4 from "@/components/right-components/M_4.vue";
+import M_5 from "@/components/right-components/M_5.vue";
+import M_6 from "@/components/right-components/M_6.vue";
 
 import { getDataAll } from "@/api/index";
 import {

@@ -41,8 +41,8 @@
   </div>
 </template>
 <script>
-import Timing from "@/components/Timing";
-import XScroll from "@/components/X-Scroll";
+import Timing from "@/components/bottom-components/Timing.vue";
+import XScroll from "@/components/bottom-components/X-Scroll.vue";
 
 export default {
   name: "Test1TimeScroll",

@@ -37,9 +37,9 @@
 </template>
 
 <script>
-import Top from "@/components/Left_top.vue";
-import Bottom from "@/components/Left_bottom.vue";
-import Center from "@/components/Left_center.vue";
+import Top from "@/components/left-components/Left_top.vue";
+import Bottom from "@/components/left-components/Left_bottom.vue";
+import Center from "@/components/left-components/Left_center.vue";
 import { saveGPData } from "@/api";
 export default {
   name: "Test1LeftRow",

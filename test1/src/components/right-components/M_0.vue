@@ -153,8 +153,6 @@ export default {
     },
     point: {
       handler(newVal, oldVal) {
-        console.log(newVal);
-
         if (Object.keys(newVal).length == 0) return;
 
         this.eData = [];
