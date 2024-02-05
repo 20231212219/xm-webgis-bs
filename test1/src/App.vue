@@ -1,7 +1,11 @@
 <template>
   <div id="app">
-    <dv-full-screen-container v-loading="loading" element-loading-text="拼命加载中" element-loading-spinner="el-icon-loading"
-      element-loading-background="rgba(0, 0, 0, 0.8)">
+    <dv-full-screen-container
+      v-loading="loading"
+      element-loading-text="拼命加载中"
+      element-loading-spinner="el-icon-loading"
+      element-loading-background="rgba(0, 0, 0, 0.8)"
+    >
       <!-- <div class="loading-box" v-if="loading"><dv-loading >Loading...</dv-loading></div> -->
       <!-- <dv-border-box-8 class="border-box" :dur="3000"></dv-border-box-8> -->
       <router-view />
@@ -10,11 +14,11 @@
   </div>
 </template>
 <script>
-import t from"@/views/olTest.vue"
+import t from "@/views/olTest.vue";
 export default {
-  name: 'Test1App',
-  components:{
-    t
+  name: "Test1App",
+  components: {
+    t,
   },
 
   data() {
@@ -25,13 +29,11 @@ export default {
 
   mounted() {
     setTimeout(() => {
-      this.loading = false
+      this.loading = false;
     }, 3000);
   },
 
-  methods: {
-
-  },
+  methods: {},
 };
 </script>
 <style lang="less">
@@ -54,7 +56,6 @@ export default {
 //   // filter:grayscale(200%) sepia(51%) invert(100%) saturate(650%) ;
 // }
 
-
 .geoJsonLine {
   box-shadow: 0 0 10px rgb(255, 6, 6);
 }
@@ -70,9 +71,6 @@ export default {
   pointer-events: none;
   z-index: 9;
 }
-
-
-
 
 /**橙色点扩散闪烁样式*/
 .point_animation {
@@ -130,7 +128,7 @@ export default {
 }
 
 .css_animation::after {
-  content: '';
+  content: "";
   position: absolute;
   width: 8px;
   height: 8px;
@@ -159,12 +157,12 @@ export default {
   color: inherit !important;
 }
 
-.right-row-bg{
+.right-row-bg {
   transition: 0.8s linear;
   -webkit-transition: 0.8s linear;
 }
 
-.dv-border-svg-container{
+.dv-border-svg-container {
   pointer-events: none;
 }
 </style>
@@ -174,5 +172,41 @@ export default {
   --t-color: #1dc1f5;
   --b-color: #2f338a;
   --b-color-1: #303370;
+}
+
+.ol-tooltip {
+  position: relative;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  color: white;
+  padding: 4px 8px;
+  opacity: 0.7;
+  white-space: nowrap;
+  font-size: 12px;
+  cursor: default;
+  user-select: none;
+}
+.ol-tooltip-measure {
+  opacity: 1;
+  font-weight: bold;
+}
+.ol-tooltip-static {
+  background-color: #ffcc33;
+  color: black;
+  border: 1px solid white;
+}
+.ol-tooltip-measure:before,
+.ol-tooltip-static:before {
+  border-top: 6px solid rgba(0, 0, 0, 0.5);
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  margin-left: -7px;
+  left: 50%;
+}
+.ol-tooltip-static:before {
+  border-top-color: #ffcc33;
 }
 </style>

@@ -6,6 +6,7 @@ import router from './router'
 import store from './store'
 import axios from 'axios'
 import * as echarts from 'echarts';
+import 'ol/ol.css'
 
 import dataV from '@jiaminghi/data-view'
 

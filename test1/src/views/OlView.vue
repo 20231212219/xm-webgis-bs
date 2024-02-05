@@ -30,6 +30,8 @@
       <M6 :Map="openMap"/>
     </span>
 
+    <Tool-Bar :Map="openMap"/>
+
     <div class="bottom-components">
       <dv-border-box-10
         backgroundColor="#00003bc1"
@@ -46,8 +48,8 @@
 import { Map, Overlay, View } from "ol";
 import { fromLonLat } from "@/utils";
 import LeftRow from "@/components/LeftRow";
-
 import Time_Scroll from "@/components/Time_Scroll.vue";
+
 import M_0 from "@/components/right-components/M_0.vue";
 import M_2 from "@/components/right-components/M_2";
 import M_1 from "@/components/right-components/M_1";
@@ -55,6 +57,8 @@ import M_3 from "@/components/right-components/M_3.vue";
 import M_4 from "@/components/right-components/M_4.vue";
 import M_5 from "@/components/right-components/M_5.vue";
 import M_6 from "@/components/right-components/M_6.vue";
+
+import ToolBar from "@/components/ToolBar.vue";
 
 import { getDataAll } from "@/api/index";
 import {
@@ -70,6 +74,7 @@ export default {
   components: {
     "left-row": LeftRow,
     "Time-Scroll": Time_Scroll,
+    "Tool-Bar": ToolBar,
     M0: M_0,
     M1: M_1,
     M2: M_2,

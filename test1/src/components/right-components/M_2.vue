@@ -207,6 +207,12 @@ export default {
     },
     deleteFn(item) {
       this.Map.removeLayer(item.layer);
+      if (item.children.length > 0) {
+        var children = item.children;
+        for (let i = 0; i < children.length; i++) {
+          children[i].parentNode.removeChild(children[i]);
+        }
+      }
 
       // 修改所数据集的加载状态
       let selections = this.$store.state.selections;

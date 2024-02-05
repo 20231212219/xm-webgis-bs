@@ -528,6 +528,7 @@ export default {
         edit: false,
         delete: true,
         layer: pointLayer,
+        children: []
       };
       let layeres = this.$store.getters.getLayeres;
       layeres.ul.push(l);

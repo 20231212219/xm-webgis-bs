@@ -212,6 +212,7 @@ export default {
           edit: true,
           delete: true,
           layer: vector,
+          children: [],
         };
         let layeres = this.$store.getters.getLayeres;
         layeres.ul.push(l);
