@@ -257,14 +257,10 @@ import {
 import { toLonLat, fromLonLat } from "@/utils";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
-import { Feature, Overlay } from "ol";
-import GeoJSON from "ol/format/GeoJSON";
+import { Feature } from "ol";
 import { Point } from "ol/geom";
 import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
-import WebGLPoints from "ol/layer/WebGLPoints";
-import WebGLPointsLayer from "ol/layer/WebGLPoints";
-import { scale } from "ol/transform";
-
+import ColorUtils from "@/utils/colorUtils";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -399,7 +395,6 @@ export default {
       }
     },
     loadToMap(i) {
-      console.log(i);
       if (i.length <= 0) return this.$message.warning("没有数据");
 
       if (i.load) return this.$message.warning("数据已加载到地图");
@@ -463,6 +458,8 @@ export default {
         },
       };
 
+      let _this = this;
+
       // 循环添加feature
       let m = i.length > 500 ? 500 : i.length;
       for (let k = 0; k < m; k++) {
@@ -495,16 +492,16 @@ export default {
       //   type: "PointCollection",
       //   wrapX: false,
       // });
+      var color = ColorUtils.getColor();
       let pointLayer = new VectorLayer({
         source: vectorSource,
         style: function (feature) {
           let c = feature.get("scale");
-          let opacity = c > 6 ? 1 : 0.8;
           return new Style({
             image: new CircleStyle({
               radius: c * 2,
               fill: new Fill({
-                color: "rgba(255, 165, " + c * 20 + ", " + opacity + ")",
+                color: color,
               }),
               stroke: new Stroke({
                 width: 1,
