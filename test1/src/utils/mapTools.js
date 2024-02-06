@@ -11,13 +11,13 @@ import { Tile as TileLayer, Vector as VectorLayer } from 'ol/layer.js';
 import { getArea, getLength } from 'ol/sphere.js';
 import { unByKey } from 'ol/Observable.js';
 
+
 import store from '@/store';
 
 export default class MapTools {
     // 地图工具类
     constructor(map) {
         this.map = map;
-        console.log("map", this.map)
         this.center = [104, 36];
         this.draw = null
         this.helpTooltipElement = null
@@ -36,6 +36,23 @@ export default class MapTools {
         });
     }
 
+    // set view
+    /**
+     * 
+     * @param {import('ol/coordinate.js').Coordinate} center 
+     * @param {Number} zoom 
+     * @returns 
+     */
+    setView(center, zoom) {
+        if (!this.map) return;
+        this.map.getView().animate({
+            // 只设置需要的属性即可
+            center: center, // 中心点
+            zoom: zoom, // 缩放级别
+            rotation: undefined, // 缩放完成view视图旋转弧度
+            duration: 1000, // 缩放持续时间，默认不需要设置
+        });
+    }
 
     /**
      * 测距
@@ -51,12 +68,13 @@ export default class MapTools {
 
         const source = new VectorSource();
 
+        let t = value == 'area' ? "测面" : "测距";
         const vector = new VectorLayer({
             source: source,
             zIndex: 999,
-            title: value == 'area' ? "测面" : "测距" + "_" + new Date().getTime(),
+            title: t + "_" + new Date().getTime(),
             name: "draw feacture",
-            type: value =='area' ? 'Polygon' : 'LineString',
+            type: value == 'area' ? 'Polygon' : 'LineString',
             style: {
                 'fill-color': 'rgba(255, 255, 255, 0.2)',
                 'stroke-color': '#ffcc33',
@@ -245,7 +263,7 @@ export default class MapTools {
                 // unset tooltip so that a new one can be created
                 measureTooltipElement = null;
                 createMeasureTooltip();
-                
+
                 let l = {
                     title: vector.get("title"),
                     name: vector.get("name"),

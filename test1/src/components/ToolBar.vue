@@ -3,15 +3,23 @@
     <div class="tool" title="返回原视角" @click="resetView">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="icon"
+        class="ico"
         width="64px"
         height="64.00px"
         viewBox="0 0 1024 1024"
         version="1.1"
       >
         <path
-          fill="#8a8a8a"
-          d="M511.872 109.952l435.712 357.76h-160.96v446.528c0 18.944-15.36 34.304-34.304 34.304H632.064v-274.752a34.304 34.304 0 0 0-34.304-34.304H426.048a34.368 34.368 0 0 0-34.368 34.304v274.752H271.488a34.368 34.368 0 0 1-34.368-34.304V467.712H77.248l434.688-357.76z m0-51.2a51.2 51.2 0 0 0-32.512 11.648L44.672 428.224a51.264 51.264 0 0 0 32.512 90.752h108.672v395.328c0 47.168 38.4 85.504 85.568 85.504h120.192a51.2 51.2 0 0 0 51.2-51.2v-257.92h137.984v257.92a51.2 51.2 0 0 0 51.2 51.2h120.256c47.168 0 85.504-38.4 85.504-85.504V518.976h109.76a51.136 51.136 0 0 0 32.512-90.752l-435.712-357.76a51.328 51.328 0 0 0-32.512-11.648z"
+          d="M512 512m-463.584 0a463.584 463.584 0 1 0 927.168 0 463.584 463.584 0 1 0-927.168 0Z"
+          fill="#00A2FF"
+        />
+        <path
+          d="M49.144 538.188a469.72 469.72 0 0 1-0.728-26.188c0-65.248 13.508-127.368 37.88-183.708l14.12-4.708 40 42-8 86-83.272 86.604z m121.588 287.444c-67.904-73.84-112.18-169.74-120.784-275.664 45.864-5.224 114.468-10.592 114.468-10.592l52 88h32l28 36.208-105.684 162.048z m3.664-631.204l85.42-2.844v48l-60.232 124-44-4-36.432-93.688a465.98 465.98 0 0 1 55.244-71.468z m801.072 328.056l-11.884-4.484h-83.088a11.676 11.676 0 0 1-8.344-3.508l-102.94-105.08a11.68 11.68 0 0 0-17.764 1.268l-22.232 30.316a11.68 11.68 0 0 0 9.42 18.588h27.364c3.532 0 6.876 1.6 9.092 4.348l91.472 113.424a11.68 11.68 0 0 1 1.028 13.164l-144.636 251.212a11.68 11.68 0 0 1-10.124 5.852h-29.764a11.68 11.68 0 0 1-10.612-6.796l-85.744-186.404a11.68 11.68 0 0 0-10.612-6.8h-50.352a11.672 11.672 0 0 1-9.64-5.084l-46.48-67.932a11.672 11.672 0 0 1-2.044-6.596v-45.632c0-2.8 1.008-5.508 2.836-7.628l33.672-39.072a11.684 11.684 0 0 1 8.848-4.056h111.812a11.692 11.692 0 0 0 10.184-5.952l22.856-40.64a11.676 11.676 0 0 0-10.18-17.408h-130.472a11.68 11.68 0 0 1-10.776-16.192l62.22-148.636a11.684 11.684 0 0 1 10.776-7.172h236.932a11.68 11.68 0 0 0 11.268-14.752l-3.952-14.492a11.692 11.692 0 0 1 11.272-14.756h12.028C926.6 274.856 975.584 387.752 975.584 512c0 3.504-0.036 7-0.116 10.484z m-175.884 273.1l32 4-56 48v-20l24-32z"
+          fill="#00E116"
+        />
+        <path
+          d="M802.936 151.164c105.272 85.012 172.648 215.12 172.648 360.836 0 255.86-207.724 463.584-463.584 463.584-142.388 0-269.868-64.332-354.936-165.488 79.572 64.256 180.796 102.748 290.936 102.748 255.86 0 463.584-207.724 463.584-463.584 0-113.472-40.856-217.48-108.648-298.096z"
+          fill-opacity=".2"
         />
       </svg>
     </div>
@@ -70,12 +78,37 @@
     </div>
     <div class="tool" style="height: 20px; font-size: 18px" title="更多">
       <!-- <i class="el-icon-more-outline"></i> -->
-      <el-dropdown trigger="click" placement="right" size="small">
+      <el-dropdown
+        trigger="click"
+        placement="right"
+        size="small"
+        :hide-on-click="false"
+      >
         <span class="el-dropdown-link">
           <i class="el-icon-more"></i>
         </span>
         <el-dropdown-menu slot="dropdown" class="re-el-dropdown-menu">
-          <el-dropdown-item icon="el-icon-s-management">书签</el-dropdown-item>
+          <el-dropdown-item
+            icon="el-icon-document-add"
+            @click.native="addBookmark"
+            >新建书签</el-dropdown-item
+          >
+          <el-dropdown-item icon="el-icon-document-copy">
+            <el-dropdown trigger="click" placement="right" size="small">
+              <span class="el-dropdown-link">
+                书签列表
+                <i class="el-icon-arrow-right el-icon--right"></i>
+              </span>
+              <el-dropdown-menu slot="dropdown" class="re-el-dropdown-menu">
+                <template v-for="(item, index) in bookmarks">
+                  <el-dropdown-item icon="el-icon-collection-tag" @click.native="setView(item)">
+                    {{
+                    item.name
+                  }}</el-dropdown-item>
+                </template>
+              </el-dropdown-menu>
+            </el-dropdown>
+          </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
@@ -96,16 +129,29 @@ export default {
   data() {
     return {
       mapTools: null,
+      bookmarks: [],
     };
   },
-
+  computed: {
+    getBookmarks() {
+      return this.$store.state.bookmarks;
+    },
+  },
+  watch: {
+    getBookmarks: {
+      handler(newVal) {
+        this.bookmarks = newVal;
+      },
+      deep: true,
+      immediate: true,
+    },
+  },
   mounted() {},
 
   methods: {
     resetView() {
       const mapTools = new MapTools(this.Map);
       mapTools.resetView();
-      console.log(mapTools);
     },
     measureDistance(v) {
       if (!this.mapTools) this.mapTools = new MapTools(this.Map);
@@ -119,6 +165,39 @@ export default {
         });
       this.mapTools.endDraw();
     },
+    addBookmark() {
+      const _this = this;
+      const bookmarks = this.$store.state.bookmarks;
+      const v = "书签" + (bookmarks.length + 1);
+      // 弹出对话框，让用户输入书签名称
+      this.$prompt("请输入书签名称", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        inputPattern: /^.{1,10}$/,
+        inputValue: v,
+        inputErrorMessage: "书签名称不能为空且不能超过10个字符",
+      })
+        .then(({ value }) => {
+          const bookmark = {
+            name: value,
+            view: {
+              center: this.Map.getView().getCenter(),
+              zoom: this.Map.getView().getZoom(),
+            },
+          };
+          bookmarks.push(bookmark);
+          this.$store.commit("setBookmarks", bookmarks);
+          this.$notify.success("添加成功");
+        })
+        .catch(() => {
+          this.$notify.info("取消添加");
+        });
+    },
+    setView(bookmark){
+      if(!bookmark) return;
+      const mapTools = new MapTools(this.Map);
+      mapTools.setView(bookmark.view.center, bookmark.view.zoom);
+    }
   },
 };
 </script>
@@ -152,6 +231,10 @@ export default {
     i {
       color: var(--t-color);
       font-size: 18px;
+    }
+    .ico {
+      width: 35px;
+      height: 35px;
     }
     .icon {
       width: 35px;

@@ -16,7 +16,8 @@ export default new Vuex.Store({
         // { "title": "中国境界矢量图层", "name": "geoJson", "uid": "7", "visible": true, "type": "line", "edit": false, "delete": false }
       ]
     },
-    selections: []
+    selections: [],
+    bookmarks: []
   },
   getters: {
     getPoint: state => state.point,
@@ -25,10 +26,8 @@ export default new Vuex.Store({
     getActiveMenu: state => state.activeMenu,
     getLayeres: state => state.layeres,
     getSelections: state => state.selections,
-    getSelectedId: state => state.selectedId
-    // getLayeres(){
-    //   return state.layeres
-    // }
+    getSelectedId: state => state.selectedId,
+    getBookmarks: state => state.bookmarks
   },
   mutations: {
     setPoint(state, val) {
@@ -51,6 +50,9 @@ export default new Vuex.Store({
     },
     setSelectedId(state, val) {
       state.selectedId = val
+    },
+    setBookmarks(state, val){
+      state.bookmarks = val
     }
   },
   actions: {
