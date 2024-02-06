@@ -36,6 +36,21 @@
                 <p>圆形</p>
               </div>
             </div>
+            <h3 class="title">测算工具</h3>
+            <div class="card">
+              <div class="card-item" @click="measureDistance('length')">
+                <img src="../../assets/icon/calculate/测距.png" class="image" />
+                <p>测距</p>
+              </div>
+              <div class="card-item" @click="measureDistance('area')">
+                <img src="../../assets/icon/calculate/测面积.png" class="image" />
+                <p>测面</p>
+              </div>
+              <div class="card-item" @click="endDraw1">
+                <img src="../../assets/icon/calculate/结束绘制.png" class="image" />
+                <p>结束测算</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -70,6 +85,7 @@ import Draw from "ol/interaction/Draw.js";
 import { Vector as VectorSource } from "ol/source";
 import VectorLayer from "ol/layer/Vector";
 import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
+import MapTools from '@/utils/mapTools.js'
 export default {
   name: "Test1LeftRow",
   data() {
@@ -94,6 +110,7 @@ export default {
         Circle: 0,
         Undefined: 0,
       },
+      mapTools: null,
     };
   },
   props: {
@@ -226,6 +243,19 @@ export default {
     endDraw() {
       this.dialogVisible = false;
       this.Map.removeInteraction(this.draw);
+    },
+    measureDistance(v) {
+      if (!this.mapTools) this.mapTools = new MapTools(this.Map);
+      this.mapTools.measureDistance(v);
+    },
+    endDraw1() {
+      if (!this.mapTools)
+        return this.$notify.warning({
+          title: "警告",
+          message: "没有绘制任务，请先开始绘制",
+        });
+      this.mapTools.endDraw();
+      this.mapTools = null;
     },
   },
 };
