@@ -53,7 +53,7 @@
         />
       </svg>
     </div>
-    <div class="tool" title="结束绘制" disabled="true" @click="endDraw">
+    <div class="tool no-click" id="drawStop" title="结束绘制" disabled="true" @click="endDraw">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="icon"
@@ -93,18 +93,23 @@
             @click.native="addBookmark"
             >新建书签</el-dropdown-item
           >
-          <el-dropdown-item icon="el-icon-document-copy">
+          <el-dropdown-item
+            icon="el-icon-document-copy"
+            :disabled="bookmarks.length == 0"
+          >
             <el-dropdown trigger="click" placement="right" size="small">
-              <span class="el-dropdown-link">
+              <span class="el-dropdown-link" style="color: var(--t-color)">
                 书签列表
                 <i class="el-icon-arrow-right el-icon--right"></i>
               </span>
               <el-dropdown-menu slot="dropdown" class="re-el-dropdown-menu">
                 <template v-for="(item, index) in bookmarks">
-                  <el-dropdown-item icon="el-icon-collection-tag" @click.native="setView(item)">
-                    {{
-                    item.name
-                  }}</el-dropdown-item>
+                  <el-dropdown-item
+                    icon="el-icon-collection-tag"
+                    @click.native="setView(item)"
+                  >
+                    {{ item.name }}</el-dropdown-item
+                  >
                 </template>
               </el-dropdown-menu>
             </el-dropdown>
@@ -130,6 +135,7 @@ export default {
     return {
       mapTools: null,
       bookmarks: [],
+      drawStopElement: null,
     };
   },
   computed: {
@@ -146,7 +152,9 @@ export default {
       immediate: true,
     },
   },
-  mounted() {},
+  mounted() {
+    this.drawStopElement = document.getElementById("drawStop");
+  },
 
   methods: {
     resetView() {
@@ -156,6 +164,7 @@ export default {
     measureDistance(v) {
       if (!this.mapTools) this.mapTools = new MapTools(this.Map);
       this.mapTools.measureDistance(v);
+      this.drawStopElement.classList.remove("no-click")
     },
     endDraw() {
       if (!this.mapTools)
@@ -164,6 +173,7 @@ export default {
           message: "没有绘制任务，请先开始绘制",
         });
       this.mapTools.endDraw();
+      this.drawStopElement.classList.add("no-click")
     },
     addBookmark() {
       const _this = this;
@@ -179,6 +189,7 @@ export default {
       })
         .then(({ value }) => {
           const bookmark = {
+            id: bookmarks.length + 1,
             name: value,
             view: {
               center: this.Map.getView().getCenter(),
@@ -193,11 +204,11 @@ export default {
           this.$notify.info("取消添加");
         });
     },
-    setView(bookmark){
-      if(!bookmark) return;
+    setView(bookmark) {
+      if (!bookmark) return;
       const mapTools = new MapTools(this.Map);
       mapTools.setView(bookmark.view.center, bookmark.view.zoom);
-    }
+    },
   },
 };
 </script>
@@ -243,6 +254,14 @@ export default {
         fill: var(--t-color);
       }
     }
+  }
+}
+</style>
+<style lang="less">
+.no-click {
+  cursor: not-allowed !important;
+  path {
+    fill: var(--t-color-no) !important;
   }
 }
 </style>

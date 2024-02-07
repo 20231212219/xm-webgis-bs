@@ -170,6 +170,7 @@ export default {
 <style>
 :root {
   --t-color: #1dc1f5;
+  --t-color-no: #9E9E9E;
   --b-color: #2f338a;
   --b-color-1: #303370;
 }

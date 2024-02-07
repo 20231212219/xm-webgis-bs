@@ -43,12 +43,28 @@
                 <p>测距</p>
               </div>
               <div class="card-item" @click="measureDistance('area')">
-                <img src="../../assets/icon/calculate/测面积.png" class="image" />
+                <img
+                  src="../../assets/icon/calculate/测面积.png"
+                  class="image"
+                />
                 <p>测面</p>
               </div>
               <div class="card-item" @click="endDraw1">
-                <img src="../../assets/icon/calculate/结束绘制.png" class="image" />
+                <img
+                  src="../../assets/icon/calculate/结束绘制.png"
+                  class="image"
+                />
                 <p>结束测算</p>
+              </div>
+            </div>
+            <h3 class="title">其它工具</h3>
+            <div class="card">
+              <div class="card-item" @click="dialogTableVisible = true">
+                <img
+                  src="../../assets/icon/calculate/书签管理.png"
+                  class="image"
+                />
+                <p>书签管理</p>
               </div>
             </div>
           </div>
@@ -77,6 +93,36 @@
         <input type="button" value="结束绘制" @click="endDraw" />
       </div>
     </dv-border-box-12>
+    <el-dialog
+      title="书签管理"
+      :visible.sync="dialogTableVisible"
+      :modal-append-to-body="false"
+    >
+      <el-table :data="bookmarks">
+        <el-table-column
+          property="name"
+          label="名称"
+          width="150"
+        ></el-table-column>
+        <el-table-column property="view.zoom" label="zoom" width="200">
+        </el-table-column>
+        <el-table-column property="view.center" label="center">
+          <template slot-scope="scope">
+            {{ scope.row.view.center[0] }}<br />{{ scope.row.view.center[1] }}
+          </template>
+        </el-table-column>
+        <el-table-column label="操作">
+          <template slot-scope="scope">
+            <el-button
+              size="mini"
+              type="danger"
+              @click="handleDelete(scope.row)"
+              >删除</el-button
+            >
+          </template>
+        </el-table-column>
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 
@@ -85,7 +131,7 @@ import Draw from "ol/interaction/Draw.js";
 import { Vector as VectorSource } from "ol/source";
 import VectorLayer from "ol/layer/Vector";
 import { Style, Stroke, Fill, Circle as CircleStyle } from "ol/style";
-import MapTools from '@/utils/mapTools.js'
+import MapTools from "@/utils/mapTools.js";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -111,6 +157,8 @@ export default {
         Undefined: 0,
       },
       mapTools: null,
+      dialogTableVisible: false,
+      bookmarks: [],
     };
   },
   props: {
@@ -124,6 +172,9 @@ export default {
     getMenuFlag() {
       return this.$store.state.activeMenu;
     },
+    getBookmarks() {
+      return this.$store.state.bookmarks;
+    },
   },
   watch: {
     getMenuFlag: {
@@ -133,6 +184,13 @@ export default {
         if (newValue === this.flag) {
           this.right = 0;
         }
+      },
+      deep: true,
+      immediate: true,
+    },
+    getBookmarks: {
+      handler(newVal) {
+        this.bookmarks = newVal;
       },
       deep: true,
       immediate: true,
@@ -184,10 +242,10 @@ export default {
             //   color: "orange",
             // }),
             fill: new Fill({
-              color: "red", 
+              color: "red",
             }),
             stroke: new Stroke({
-              color: 'blak',
+              color: "blak",
               width: 5,
             }),
           }),
@@ -256,6 +314,11 @@ export default {
         });
       this.mapTools.endDraw();
       this.mapTools = null;
+    },
+    handleDelete(v) {
+      if (!v) return;
+      this.bookmarks = this.bookmarks.filter((item) => item.id != v.id);
+      this.$store.commit("setBookmarks", this.bookmarks);
     },
   },
 };
@@ -423,4 +486,5 @@ export default {
     justify-content: space-evenly;
   }
 }
+
 </style>
