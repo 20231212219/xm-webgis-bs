@@ -46,6 +46,16 @@ public class Point1Controller {
 		return this.getDataList(startYear, endYear);
 	}
 
+
+	@GetMapping("/v1")
+	public List<Map<String, Object>> getAllV1() {
+
+
+
+
+		return null;
+	}
+
 	public List<Map<Integer, Object>> getDataList(int startYear, int endYear) {
 		List<Point1> point1s;
 		point1s = point1Mapper.getList();
