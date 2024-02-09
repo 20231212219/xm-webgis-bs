@@ -26,11 +26,11 @@
             <Timing text="3" />
             <Timing text="3" /> -->
       <XScroll>
-        <template v-for="item in list">
+        <template v-for="item in points">
           <Timing :year="item.year.toString()" size="big" />
-          <template v-for="i in item.month">
+          <template v-for="i in item.children">
             <Timing
-              :month="i.toString()"
+              :month="i.month.toString()"
               :year="item.year.toString()"
               :classString="cs"
             />
@@ -57,21 +57,40 @@ export default {
         { year: 2010, month: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
         { year: 2011, month: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
       ],
+      points: [],
       cs: { year: null, month: null },
       y: 0,
       m: 0,
     };
+  },
+  computed: {
+    getAllData() {
+      return this.$store.state.points;
+    },
+  },
+
+  watch: {
+    getAllData: {
+      handler(newVal) {
+        if (newVal.length > 0) {
+          this.points = newVal;
+        }
+      },
+      deep: true,
+      immediate: true,
+    },
   },
 
   mounted() {
     let y = 0,
       m = 0;
     setInterval(() => {
-      if (y == this.list.length) y = 0;
-      if (m == this.list[y].month.length) (m = 0), y++;
-
-      // this.cs = `${this.list[y].year}-${this.list[y].month[m]}`
-      this.cs = { year: this.list[y].year, month: this.list[y].month[m] };
+      if (y == this.points.length) y = 0;
+      if (m == this.points[y].children.length) (m = 0), y++;
+      this.cs = {
+        year: this.points[y].year,
+        month: this.points[y].children[m].month,
+      };
 
       m++;
     }, 4000);

@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import { getLevel } from "@/utils";
+import { getLevel_ } from "@/utils";
 import { getDataAll } from "@/api/index";
 export default {
   name: "Test1LeftCenter",
@@ -103,8 +103,6 @@ export default {
     // this.getDataAll();
     let pie = document.getElementById("pie");
     let st = setInterval(() => {
-      console.log(this.points);
-      console.log(this.levalInfo);
       if (pie && this.levalInfo.length > 0) {
         this.initPie();
         // this.initBar()
@@ -305,7 +303,7 @@ export default {
     getLevalInfo(d) {
       for (let i = 0; i < d.length; i++) {
         const element = d[i];
-        this.levalInfo.push(getLevel(element));
+        this.levalInfo.push(getLevel_(element));
       }
     },
     setPieOption(option, index) {
