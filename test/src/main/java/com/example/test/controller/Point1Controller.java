@@ -37,23 +37,21 @@ public class Point1Controller {
 	int startMonth = 1;
 	int endMonth = 12;
 
+//	@GetMapping
+//	public List<Map<Integer, Object>> getAll() {
+//		int startYear = 2009;
+//		int endYear = 2023;
+//
+//
+//		return this.getDataList(startYear, endYear);
+//	}
+
+
 	@GetMapping
-	public List<Map<Integer, Object>> getAll() {
-		int startYear = 2009;
-		int endYear = 2023;
-
-
-		return this.getDataList(startYear, endYear);
-	}
-
-
-	@GetMapping("/v1")
 	public List<Map<String, Object>> getAllV1() {
 
 
-
-
-		return null;
+		return getDataList1(2009, 2023);
 	}
 
 	public List<Map<Integer, Object>> getDataList(int startYear, int endYear) {
@@ -82,6 +80,42 @@ public class Point1Controller {
 
 		return mapList;
 	}
+
+	public List<Map<String, Object>> getDataList1(int startYear, int endYear) {
+		List<Point1> point1s;
+		point1s = point1Mapper.getList();
+
+		List<Map<String, Object>> mapList = new ArrayList<>();
+
+		for (; startYear <= endYear; startYear++) {
+			Map<String, Object> m = new HashMap<>();
+			List<Map<String, Object>> children = new ArrayList<>();
+
+			List<Point1> byYear = Utils.byYear(startYear, point1s);
+
+			m.put("year", startYear);
+			m.put("length", (long) byYear.size());
+
+			for (startMonth = 1; startMonth <= endMonth; startMonth++) {
+				Map<String, Object> monthPoints = new HashMap<>();
+				List<Point1> byMonth = Utils.byMonth(startMonth, byYear);
+
+				monthPoints.put("month", startMonth);
+				monthPoints.put("length", (long) byMonth.size());
+				monthPoints.put("points", byMonth);
+
+				children.add(monthPoints);
+			}
+			m.put("children", children);
+
+			mapList.add(m);
+
+		}
+
+
+		return mapList;
+	}
+
 
 	@GetMapping("/xy")
 	public List<Point1> getOne() {
@@ -143,7 +177,7 @@ public class Point1Controller {
 		String fileName = new String(f.getBytes(), StandardCharsets.ISO_8859_1);
 		response.setContentType("application/vnd.ms-excel");
 		response.setCharacterEncoding("utf8");
-		response.setHeader("Content-disposition", "attachment;filename=" + fileName );
+		response.setHeader("Content-disposition", "attachment;filename=" + fileName);
 		EasyExcel.write(response.getOutputStream())
 				.head(Point1.class)
 				.excelType(ExcelTypeEnum.XLSX)
@@ -154,14 +188,14 @@ public class Point1Controller {
 
 	@GetMapping("/id/{id}")
 	public Point1 getById(@PathVariable("id") Integer id) {
-	    return point1Mapper.getByID(id);
+		return point1Mapper.getByID(id);
 	}
 
 
 	@GetMapping("/byBuffer")
-	public List<Point1> getByBuffer(@RequestParam Double lon, @RequestParam Double lat, @RequestParam Integer distance){
+	public List<Point1> getByBuffer(@RequestParam Double lon, @RequestParam Double lat, @RequestParam Integer distance) {
 
-		return point1Mapper.getByBuffer(lon,lat,distance);
+		return point1Mapper.getByBuffer(lon, lat, distance);
 	}
 
 }
