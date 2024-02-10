@@ -1,18 +1,19 @@
 
 import { fromLonLat } from 'ol/proj'
 import Draw from 'ol/interaction/Draw.js';
-import Map from 'ol/Map.js';
 import Overlay from 'ol/Overlay.js';
-import View from 'ol/View.js';
 import { Circle as CircleStyle, Fill, Stroke, Style } from 'ol/style.js';
-import { LineString, Polygon } from 'ol/geom.js';
+import { LineString, Point, Polygon } from 'ol/geom.js';
 import { OSM, Vector as VectorSource } from 'ol/source.js';
 import { Tile as TileLayer, Vector as VectorLayer } from 'ol/layer.js';
 import { getArea, getLength } from 'ol/sphere.js';
 import { unByKey } from 'ol/Observable.js';
+import { Feature } from 'ol';
+
 
 
 import store from '@/store';
+import { time } from 'echarts';
 
 export default class MapTools {
     // 地图工具类
@@ -22,6 +23,7 @@ export default class MapTools {
         this.draw = null
         this.helpTooltipElement = null
         this.measureTooltipElement = null
+        this.MAX_POINTS = 500
     }
 
     // 返回原视角
@@ -335,6 +337,39 @@ export default class MapTools {
 
         this.map.removeInteraction(this.draw);
         this.helpTooltipElement.parentNode.removeChild(this.helpTooltipElement);
+    }
+
+    // 批量添加点
+    addPoint(points) {
+        if (!this.map) return;
+        if (points.length === 0) return;
+
+        const TLPL = store.state.layeres.al[1]
+        let featuresArr = []
+
+        let L_Source = TLPL.layer.getSource()
+        let L_Features = TLPL.layer.getSource().getFeatures()
+
+        let total = L_Features.length + points.length
+
+        // 删除最前面的
+        if (total > this.MAX_POINTS) {
+            let overplus = total - this.MAX_POINTS
+            for (let i = 0; i < overplus; i++) {
+                L_Source.removeFeature(L_Features[i])
+            }
+
+        }
+
+        points.forEach(point => {
+            const feature = new Feature({
+                geometry: new Point(fromLonLat([point.lon, point.lat])),
+            })
+            featuresArr.push(feature)
+        })
+
+        TLPL.layer.getSource().addFeatures(featuresArr)
+
     }
 }
 

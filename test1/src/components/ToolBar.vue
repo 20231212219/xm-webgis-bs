@@ -224,8 +224,6 @@ export default {
   margin: 10px;
   border-radius: 4px;
   background-color: var(--b-color-1);
-  backdrop-filter: saturate(150%) blur(8px);
-  box-shadow: rgb(71, 137, 227) 0px 0px 1px 1px;
   padding-bottom: 5px;
 
   .tool {

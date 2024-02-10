@@ -34,6 +34,14 @@
                       v-else-if="item.type == 'Polygon'"
                       src="../../assets/icon/mian.png"
                     />
+                    <img
+                      v-else-if="item.type == 'Circle'"
+                      src="../../assets/icon/circle1.png"
+                    />
+                    <img
+                      v-else-if="item.type == 'PointCollection'"
+                      src="../../assets/icon/PointCollection.png"
+                    />
                   </template>
                   <span class="tmp" :title="item.title">{{ item.title }}</span>
                 </div>

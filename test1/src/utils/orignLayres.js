@@ -1,11 +1,11 @@
 import XYZ from "ol/source/XYZ";
 import TileLayer from "ol/layer/Tile";
 import LayerTile from "ol/layer/Tile";
-import { Style, Stroke} from "ol/style";
+import { Style, Stroke, Circle as CircleStyle, Fill } from "ol/style";
 import Vector from "ol/source/Vector";
 import VectorLayer from "ol/layer/Vector";
 import GeoJSON from "ol/format/GeoJSON";
-// import g from 'static/geoJson/China_line_.json'
+import { Feature } from "ol"
 
 const token = "b9031f80391e6b65bd1dd80dcde1b097";
 // const token = "bffd0ce8bba01c741131af47c414eafc";
@@ -36,7 +36,7 @@ export const GMapLayer_1_s = new TileLayer({
 });
 
 
-let g =  new Vector({
+let g = new Vector({
     url: "./geoJson/China_line_.json",
     format: new GeoJSON(),
     wrapX: false
@@ -46,10 +46,10 @@ let g =  new Vector({
  */
 export const UMapVector_1 = new VectorLayer({
     name: "geoJson",
-    title:"中国境界矢量图层",
+    title: "中国境界矢量图层",
     type: "LineString",
     className: "geoJsonLine",
-    source:g,
+    source: g,
     zIndex: 990,
     style: new Style({
         stroke: new Stroke({
@@ -58,6 +58,33 @@ export const UMapVector_1 = new VectorLayer({
         }),
     }),
 });
+
+/**
+ * 时间线点图层
+ */
+export const UMapVector_2 = new VectorLayer({
+    source: new Vector({
+        wrapX: false,
+        // features: new Feature()
+    }),
+    zIndex: 999,
+    title: "时间线点图层",
+    name: "timelinePointLayer",
+    type: "PointCollection",
+    style: new Style({
+        image: new CircleStyle({
+            radius: 4,
+            fill: new Fill({
+                color: "yellow",
+            }),
+            stroke: new Stroke({
+                color: "black",
+                width: 1,
+            }),
+        }),
+    }),
+});
+
 
 
 /**

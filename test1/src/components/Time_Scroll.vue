@@ -43,6 +43,7 @@
 <script>
 import Timing from "@/components/bottom-components/Timing.vue";
 import XScroll from "@/components/bottom-components/X-Scroll.vue";
+import MapTools from "@/utils/mapTools";
 
 export default {
   name: "Test1TimeScroll",
@@ -91,6 +92,11 @@ export default {
         year: this.points[y].year,
         month: this.points[y].children[m].month,
       };
+
+      let currentPoints = this.points[y].children[m].points;
+      
+      let mapTools = new MapTools(Map);
+      mapTools.addPoint(currentPoints);
 
       m++;
     }, 4000);

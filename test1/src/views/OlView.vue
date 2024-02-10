@@ -23,14 +23,14 @@
     <span class="right-menu-list">
       <M0 />
       <M1 :Map="openMap" />
-      <M2 :Map="openMap"/>
-      <M3 :Map="openMap"/>
-      <M4 :Map="openMap"/>
+      <M2 :Map="openMap" />
+      <M3 :Map="openMap" />
+      <M4 :Map="openMap" />
       <M5 />
-      <M6 :Map="openMap"/>
+      <M6 :Map="openMap" />
     </span>
 
-    <Tool-Bar :Map="openMap"/>
+    <Tool-Bar :Map="openMap" />
 
     <div class="bottom-components">
       <dv-border-box-10
@@ -68,6 +68,7 @@ import {
   TMapTitle_1,
   TMapTitle_1_s,
   UMapVector_1,
+  UMapVector_2
 } from "@/utils/orignLayres";
 export default {
   name: "Test1OlView",
@@ -81,7 +82,7 @@ export default {
     M3: M_3,
     M4: M_4,
     M5: M_5,
-    M6: M_6
+    M6: M_6,
   },
   data() {
     return {
@@ -153,20 +154,41 @@ export default {
       });
 
       this.openMap.addLayer(UMapVector_1);
+      this.openMap.addLayer(UMapVector_2);
       let l = {
         title: UMapVector_1.get("title"),
         name: UMapVector_1.get("name"),
         uid: UMapVector_1.ol_uid,
+        id: new Date().getTime(),
         visible: UMapVector_1.get("visible"),
         type: UMapVector_1.get("type"),
         edit: false,
         delete: false,
         layer: UMapVector_1,
+        children: [],
       };
-      let layeres = this.$store.getters.getLayeres;
-      layeres.al.push(l);
 
-      this.$store.commit('setLayeres', layeres)
+
+
+      let l1 = {
+        title: UMapVector_2.get("title"),
+        name: UMapVector_2.get("name"),
+        uid: UMapVector_2.ol_uid,
+        id: new Date().getTime(),
+        visible: UMapVector_2.get("visible"),
+        type: UMapVector_2.get("type"),
+        edit: false,
+        delete: false,
+        layer: UMapVector_2,
+        children: [],
+      };
+
+      let layeres = this.$store.getters.getLayeres;
+
+      layeres.al.push(l);
+      layeres.al.push(l1);
+
+      this.$store.commit("setLayeres", layeres);
     },
 
     async getDataAll() {
@@ -260,9 +282,10 @@ export default {
         this.$store.commit("setSelectedId", id);
         element.addEventListener(event, function (e) {
           // console.log("click", e.target.getAttribute("d_id"));
-         _this.$store.commit("setActiveMenu", "M0");
+          _this.$store.commit("setActiveMenu", "M0");
           // 判断是否获取到唯一值
-          if(!e.target.getAttribute("d_id")) return _this.$message.error("无法获取唯一值")
+          if (!e.target.getAttribute("d_id"))
+            return _this.$message.error("无法获取唯一值");
           // 设置选中的id
           _this.$store.commit("setSelectedId", e.target.getAttribute("d_id"));
         });
