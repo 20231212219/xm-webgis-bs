@@ -17,7 +17,9 @@ export default new Vuex.Store({
       ]
     },
     selections: [],
-    bookmarks: []
+    bookmarks: [],
+    isPaused: true,
+    XScrollElement: null,
   },
   getters: {
     getPoint: state => state.point,
@@ -27,7 +29,9 @@ export default new Vuex.Store({
     getLayeres: state => state.layeres,
     getSelections: state => state.selections,
     getSelectedId: state => state.selectedId,
-    getBookmarks: state => state.bookmarks
+    getBookmarks: state => state.bookmarks,
+    getIsPaused: state => state.isPaused,
+    getXScrollElement: state => state.XScrollElement,
   },
   mutations: {
     setPoint(state, val) {
@@ -51,8 +55,14 @@ export default new Vuex.Store({
     setSelectedId(state, val) {
       state.selectedId = val
     },
-    setBookmarks(state, val){
+    setBookmarks(state, val) {
       state.bookmarks = val
+    },
+    setIsPaused(state, val) {
+      state.isPaused = val
+    },
+    setXScrollElement(state, val) {
+      state.XScrollElement = val
     }
   },
   actions: {

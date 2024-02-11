@@ -31,7 +31,7 @@
     </span>
 
     <Tool-Bar :Map="openMap" />
-
+    <Player />
     <div class="bottom-components">
       <dv-border-box-10
         backgroundColor="#00003bc1"
@@ -59,6 +59,7 @@ import M_5 from "@/components/right-components/M_5.vue";
 import M_6 from "@/components/right-components/M_6.vue";
 
 import ToolBar from "@/components/ToolBar.vue";
+import Player from "@/components/Player.vue";
 
 import { getDataAll } from "@/api/index";
 import {
@@ -68,7 +69,7 @@ import {
   TMapTitle_1,
   TMapTitle_1_s,
   UMapVector_1,
-  UMapVector_2
+  UMapVector_2,
 } from "@/utils/orignLayres";
 export default {
   name: "Test1OlView",
@@ -76,6 +77,7 @@ export default {
     "left-row": LeftRow,
     "Time-Scroll": Time_Scroll,
     "Tool-Bar": ToolBar,
+    Player: Player,
     M0: M_0,
     M1: M_1,
     M2: M_2,
@@ -167,8 +169,6 @@ export default {
         layer: UMapVector_1,
         children: [],
       };
-
-
 
       let l1 = {
         title: UMapVector_2.get("title"),

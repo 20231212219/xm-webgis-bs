@@ -1,30 +1,6 @@
 <template>
   <div class="time">
     <div class="time-scroll">
-      <!-- <Timing text="2066" size="big" />
-            <Timing text="1" />
-            <Timing text="2" size="mini" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="2066" size="big" />
-            <Timing text="1" />
-            <Timing text="2" size="mini" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="2066" size="big" />
-            <Timing text="1" />
-            <Timing text="2" size="mini" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" />
-            <Timing text="3" /> -->
       <XScroll>
         <template v-for="item in points">
           <Timing :year="item.year.toString()" size="big" />
@@ -62,12 +38,20 @@ export default {
       cs: { year: null, month: null },
       y: 0,
       m: 0,
+      isPaused: false,
+      XScrollEl: null,
     };
   },
   computed: {
     getAllData() {
       return this.$store.state.points;
     },
+    getISPaused() {
+      return this.$store.state.isPaused;
+    },
+    getXScrollEl(){
+      return this.$store.state.XScrollElement;
+    }
   },
 
   watch: {
@@ -80,26 +64,75 @@ export default {
       deep: true,
       immediate: true,
     },
+    getISPaused: {
+      handler(newVal) {
+        this.isPaused = newVal;
+      },
+      deep: true,
+      immediate: true,
+    },
+    getXScrollEl:{
+     handler(newVal){
+      this.XScrollEl = newVal;
+     },
+     deep: true,
+     immediate: true,
+    }
   },
 
   mounted() {
     let y = 0,
-      m = 0;
+      m = 0,
+      index = 0;
     setInterval(() => {
-      if (y == this.points.length) y = 0;
-      if (m == this.points[y].children.length) (m = 0), y++;
-      this.cs = {
-        year: this.points[y].year,
-        month: this.points[y].children[m].month,
-      };
+      if (this.isPaused) {
+        this.cs = {
+          year: this.points[y].year,
+          month: this.points[y].children[m].month,
+        };
 
-      let currentPoints = this.points[y].children[m].points;
-      
-      let mapTools = new MapTools(Map);
-      mapTools.addPoint(currentPoints);
+        let currentPoints = this.points[y].children[m].points;
 
-      m++;
-    }, 4000);
+        let mapTools = new MapTools(Map);
+        mapTools.addPoint(currentPoints);
+
+        m++;
+        index ++;
+
+        if(index >= 9){
+          console.log('index >= 9');
+          if(this.XScrollEl){
+            this.XScrollEl.scrollTop = 1000;
+          }
+        }
+
+        if (m == this.points[y].children.length) {
+          m = 0;
+          y++;
+
+          // 判断是否已经遍历完所有数据。
+          // 如果是遍历完所有数据，则清空样式和图层
+          if (y == this.points.length) {
+            y = 0;
+            index = 0;
+            this.XScrollEl.scrollTop = 0;
+            // 清空图层
+            const TLPL = this.$store.state.layeres.al[1];
+            let L_Source = TLPL.layer.getSource();
+            L_Source.refresh();
+
+            // 清除样式
+            var elements = window.document.querySelectorAll(".circle-active");
+            elements.forEach((element) => {
+              element.classList.remove("circle-active");
+            });
+
+            this.isPaused = false;
+            this.$store.commit("setIsPaused", this.isPaused);
+          }
+        }
+      }
+    }, 500);
   },
 
   methods: {
