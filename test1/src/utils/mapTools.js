@@ -5,7 +5,7 @@ import Overlay from 'ol/Overlay.js';
 import { Circle as CircleStyle, Fill, Stroke, Style } from 'ol/style.js';
 import { LineString, Point, Polygon } from 'ol/geom.js';
 import { OSM, Vector as VectorSource } from 'ol/source.js';
-import { Tile as TileLayer, Vector as VectorLayer } from 'ol/layer.js';
+import { Heatmap, Tile as TileLayer, Vector as VectorLayer } from 'ol/layer.js';
 import { getArea, getLength } from 'ol/sphere.js';
 import { unByKey } from 'ol/Observable.js';
 import { Feature } from 'ol';
@@ -13,7 +13,6 @@ import { Feature } from 'ol';
 
 
 import store from '@/store';
-import { time } from 'echarts';
 
 export default class MapTools {
     // 地图工具类
@@ -370,6 +369,45 @@ export default class MapTools {
 
         TLPL.layer.getSource().addFeatures(featuresArr)
 
+    }
+
+
+    // 创建热力图
+    createHeatmap(points) {
+        if (!this.map) return;
+
+        var featuresArr = []
+        points.forEach(point => {
+            point.children.forEach(child => {
+              child.points.forEach(p => {
+                console.log("point",p)
+                const feature = new Feature({
+                    geometry: new Point(fromLonLat([p.lon, p.lat])),
+                })
+    
+                featuresArr.push(feature)
+              })
+            })
+            
+        })
+
+        var source = new VectorSource({
+            features: featuresArr,
+            wrapX: false
+        })
+        console.log(source)
+        var heatMap = new Heatmap({
+            source: source,//热力图资源
+            opacity: 1,//透明度，默认1
+            visible: true,//是否显示，默认trur
+            zIndex: 995,//图层渲染的Z索引,默认按图层加载顺序叠加
+            gradient: ['#00f', '#0ff', '#0f0', '#ff0', '#f00'],//热图的颜色渐变
+            blur: 15,//模糊大小(像素为单位)
+            radius: 4,//半径大小默认为8(像素为单位)
+            // extent: [100, 30, 104, 40],//渲染范围，可选值，默认渲染全部
+        })
+
+        this.map.addLayer(heatMap)
     }
 }
 
