@@ -20,36 +20,18 @@
           </div>
         </div>
         <div class="box-content">
-          <h3>简介</h3>
-          <p>
-            地震数据可视化平台旨在提供我国境内的地震活动数据，并以可视化方式呈现给用户，帮助更好地理解和分析地震现象。
-          </p>
-
-          <h3>数据来源</h3>
-          <p>我们的数据来自公开的地震监测机构、科研团队以及其他相关机构。</p>
-
-          <h3>可视化功能</h3>
-          <p>
-            我们提供多种可视化功能，包括地震热点图、地震分布图、时间序列图等，用户可以根据需求选择合适的方式进行地震数据探索。
-          </p>
-
-          <h3>数据分析</h3>
-          <p>
-            平台还提供基本的数据分析工具，帮助用户进行统计分析、趋势分析、空间分析等，以发现地震活动规律和趋势。
-          </p>
-
-          <h3>隐私与安全</h3>
-          <p>
-            我们高度重视用户隐私和数据安全，并采取各种措施保护用户的个人信息和数据安全。
-          </p>
-
-          <h3>联系方式</h3>
-          <p>
-            如果您有任何问题或意见，请联系我们：<a
-              href="mailto:giser_km@outlook.com"
-              >giser_km@outlook.com</a
-            >
-          </p>
+          <h3 class="title">基础分析</h3>
+          <div class="card">
+            <div class="card-item" @click="heatMap">
+              <img src="../../assets/analysis/relitu.jpg" class="image" />
+              <div>
+                <p class="t">热力图</p>
+                <p class="content">
+                  热力图是一种通过对色块着色来显示数据的统计图表，可以用于查看总体的情况、发现异常值、显示多个变量之间的差异，以及检测它们之间是否存在任何相关性。
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -57,6 +39,7 @@
 </template>
 
 <script>
+import MapTools from "@/utils/mapTools";
 export default {
   name: "Test1LeftRow",
   data() {
@@ -95,6 +78,13 @@ export default {
     removeFn() {
       console.log("removeFn");
       this.right = -500;
+    },
+    heatMap() {
+      let points = this.$store.state.points;
+
+      let mapTools = new MapTools(this.Map);
+      mapTools.createHeatmap(points);
+      console.log("已创建");
     },
   },
 };
@@ -157,6 +147,60 @@ export default {
   .box-content {
     text-align: left;
     padding: 5px 10px;
+  }
+
+  .box-content {
+    .title {
+      text-align: left;
+      margin: 10px 5px;
+      padding-left: 5px;
+      border-left: 5px #139fc0 solid;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+
+      .card-item {
+        height: 100px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        margin-left: 8px;
+        background-color: #2f338a;
+        transition: 0.3s linear;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        cursor: pointer;
+
+        &:hover {
+          scale: 1.05;
+        }
+        p {
+          margin: 0;
+          text-align: left;
+          display: block;
+        }
+        .t {
+          font-size: 20px;
+          font-weight: bold;
+        }
+        .content {
+          width: 100%;
+          word-break: break-all;
+          text-overflow: ellipsis;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2; /* 这里是超出几行省略 */
+          overflow: hidden;
+        }
+        .image {
+          height: 80%;
+          padding: 10px;
+        }
+      }
+    }
   }
   .box-content:nth-child(1n) {
     flex: 2;

@@ -402,7 +402,7 @@ export default class MapTools {
             visible: true,//是否显示，默认trur
             zIndex: 995,//图层渲染的Z索引,默认按图层加载顺序叠加
             gradient: ['#00f', '#0ff', '#0f0', '#ff0', '#f00'],//热图的颜色渐变
-            blur: 15,//模糊大小(像素为单位)
+            blur: 10,//模糊大小(像素为单位)
             radius: 4,//半径大小默认为8(像素为单位)
             // extent: [100, 30, 104, 40],//渲染范围，可选值，默认渲染全部
         })

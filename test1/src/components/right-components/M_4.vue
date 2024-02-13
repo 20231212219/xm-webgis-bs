@@ -66,13 +66,6 @@
                 />
                 <p>书签管理</p>
               </div>
-              <div class="card-item" @click="showHeatMap">
-                <img
-                  src="../../assets/icon/calculate/书签管理.png"
-                  class="image"
-                />
-                <p>热力图</p>
-              </div>
             </div>
           </div>
         </div>
@@ -327,13 +320,6 @@ export default {
       this.bookmarks = this.bookmarks.filter((item) => item.id != v.id);
       this.$store.commit("setBookmarks", this.bookmarks);
     },
-    showHeatMap(){
-      let points = this.$store.state.points
-
-      let mapTools = new MapTools(this.Map);
-      mapTools.createHeatmap(points)
-      console.log("已创建")
-    }
   },
 };
 </script>
@@ -500,5 +486,4 @@ export default {
     justify-content: space-evenly;
   }
 }
-
 </style>
