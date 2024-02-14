@@ -18,12 +18,12 @@ export default {
 
   mounted() {
     var s = setInterval(() => {
-     var el = document.querySelector(".s-box")
-     if (el.length > 0) {
-        el.scrollTop = 1000
-         this.$store.commit("setXScrollElement", el)
-         clearInterval(s)
-     }
+      var el = document.getElementsByClassName("s-box");
+      if (el.length > 0) {
+        el[0].scrollTop += 1000;
+        this.$store.commit("setXScrollElement", el[0]);
+        clearInterval(s);
+      }
     }, 1000);
   },
 

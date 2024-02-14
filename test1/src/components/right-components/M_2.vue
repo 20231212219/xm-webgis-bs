@@ -22,26 +22,7 @@
               <div v-for="item in mLayers.al" :key="item.uid" class="card-item">
                 <div class="content">
                   <template>
-                    <img
-                      v-if="item.type == 'LineString'"
-                      src="../../assets/icon/line.png"
-                    />
-                    <img
-                      v-else-if="item.type == 'Point'"
-                      src="../../assets/icon/point-01.png"
-                    />
-                    <img
-                      v-else-if="item.type == 'Polygon'"
-                      src="../../assets/icon/mian.png"
-                    />
-                    <img
-                      v-else-if="item.type == 'Circle'"
-                      src="../../assets/icon/circle1.png"
-                    />
-                    <img
-                      v-else-if="item.type == 'PointCollection'"
-                      src="../../assets/icon/PointCollection.png"
-                    />
+                    <img :src="imageMap[item.type]" />
                   </template>
                   <span class="tmp" :title="item.title">{{ item.title }}</span>
                 </div>
@@ -76,26 +57,7 @@
                 <template v-if="item.uid">
                   <div class="content">
                     <template>
-                      <img
-                        v-if="item.type == 'LineString'"
-                        src="../../assets/icon/line.png"
-                      />
-                      <img
-                        v-else-if="item.type == 'Point'"
-                        src="../../assets/icon/point-01.png"
-                      />
-                      <img
-                        v-else-if="item.type == 'Polygon'"
-                        src="../../assets/icon/mian.png"
-                      />
-                      <img
-                        v-else-if="item.type == 'Circle'"
-                        src="../../assets/icon/circle1.png"
-                      />
-                      <img
-                        v-else-if="item.type == 'PointCollection'"
-                        src="../../assets/icon/PointCollection.png"
-                      />
+                      <img :src="imageMap[item.type]" />
                     </template>
                     <span class="tmp" :title="item.title">{{
                       item.title
@@ -182,6 +144,16 @@ export default {
     },
     getLayeres() {
       return this.$store.getters.getLayeres;
+    },
+    imageMap() {
+      return {
+        LineString: require("../../assets/icon/line.png"),
+        Point: require("../../assets/icon/point-01.png"),
+        Polygon: require("../../assets/icon/mian.png"),
+        Layer: require("../../assets/icon/layers-fill.png"),
+        Circle: require("../../assets/icon/circle1.png"),
+        PointCollection: require("../../assets/icon/PointCollection.png"),
+      };
     },
   },
   watch: {

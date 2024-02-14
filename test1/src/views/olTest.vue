@@ -107,7 +107,7 @@ export default {
           },
         }),
       });
-      // this.olMap.addLayer(imageLayer);
+      this.olMap.addLayer(imageLayer);
 
       let style = {
         symbol: {
@@ -136,7 +136,7 @@ export default {
         });
         point_overlay2.setPosition(olProj.fromLonLat([lon, lat]));
 
-        this.olMap.addOverlay(point_overlay2);
+        // this.olMap.addOverlay(point_overlay2);
       }
       // let vectorSource = new Vector({
       //   features: features,

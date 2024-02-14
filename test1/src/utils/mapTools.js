@@ -4,8 +4,8 @@ import Draw from 'ol/interaction/Draw.js';
 import Overlay from 'ol/Overlay.js';
 import { Circle as CircleStyle, Fill, Stroke, Style } from 'ol/style.js';
 import { LineString, Point, Polygon } from 'ol/geom.js';
-import { OSM, Vector as VectorSource } from 'ol/source.js';
-import { Heatmap, Tile as TileLayer, Vector as VectorLayer } from 'ol/layer.js';
+import { OSM, Vector as VectorSource, ImageWMS } from 'ol/source.js';
+import { Heatmap, Tile as TileLayer, Vector as VectorLayer, Image as ImageLayer } from 'ol/layer.js';
 import { getArea, getLength } from 'ol/sphere.js';
 import { unByKey } from 'ol/Observable.js';
 import { Feature } from 'ol';
@@ -378,26 +378,22 @@ export default class MapTools {
 
         var featuresArr = []
         points.forEach(point => {
-            point.children.forEach(child => {
-              child.points.forEach(p => {
-                console.log("point",p)
-                const feature = new Feature({
-                    geometry: new Point(fromLonLat([p.lon, p.lat])),
-                })
-    
-                featuresArr.push(feature)
-              })
+            const feature = new Feature({
+                geometry: new Point(fromLonLat([point.lon, point.lat])),
             })
-            
+
+            featuresArr.push(feature)
         })
 
         var source = new VectorSource({
             features: featuresArr,
             wrapX: false
         })
-        console.log(source)
         var heatMap = new Heatmap({
             source: source,//热力图资源
+            isRemove: false,
+            name:"openlayers 热力图",
+            type:"Layer",
             opacity: 1,//透明度，默认1
             visible: true,//是否显示，默认trur
             zIndex: 995,//图层渲染的Z索引,默认按图层加载顺序叠加
@@ -408,6 +404,64 @@ export default class MapTools {
         })
 
         this.map.addLayer(heatMap)
+        this.submit(heatMap)
+    }
+
+
+    /**
+     * 创建 geoserver 热力图
+     */
+    createGSSHeatmap() {
+        var imageLayer = new ImageLayer({
+            source: new ImageWMS({
+                ratio: 1,
+                url: "http://localhost:8084/geoserver/ne/wms",
+                crossOrigin: "anonymous", //跨域声明
+                params: {
+                    SERVICE: "WMS",
+                    VERSION: "1.1.1",
+                    REQUEST: "GetMap",
+                    FORMAT: "image/png",
+                    TRANSPARENT: true,
+                    STYLES: null,
+                    LAYERS: "ne:point1",
+                    exceptions: "application/vnd.ogc.se_inimage",
+                    SRS: "EPSG:4326",
+                    WIDTH: 769,
+                    HEIGHT: 488,
+                    BBOX: "69.50390625,12.1552734375,137.0390625,54.9931640625",
+                },
+            }),
+            isRemove: false,
+            name:"geoserver 热力图",
+            type:"Layer",
+            wrapX: false,
+        });
+
+        this.map.addLayer(imageLayer);
+        this.submit(imageLayer)
+    }
+
+
+    submit(layer) {
+        let l = {
+            title: layer.get("name"),
+            name: layer.get("name"),
+            uid: layer.ol_uid,
+            id: new Date().getTime(),
+            visible: layer.get("visible"),
+            type: layer.get("type"),
+            edit: false,
+            delete: true,
+            layer: layer,
+            children: [],
+          };
+    
+          let layeres = store.getters.getLayeres;
+    
+          layeres.ul.push(l);
+    
+          store.commit("setLayeres", layeres);
     }
 }
 

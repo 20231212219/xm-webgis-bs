@@ -159,11 +159,16 @@ export default {
     changeFn(p) {
       // 获取所有图层
       let layers = this.Map.getLayers().getArray();
+      
 
       for (let i = 0; i < layers.length; i++) {
         const layer = layers[i];
-        if (layer instanceof VectorLayer) {
-          continue;
+        console.log(layer.get("isRemove"))
+        // if (layer instanceof VectorLayer) {
+        //   continue;
+        // }
+        if (!layer.get("isRemove")) {
+          continue; 
         }
         layer.getSource().clear();
         this.Map.removeLayer(layer);

@@ -495,6 +495,7 @@ export default {
       var color = ColorUtils.getColor();
       let pointLayer = new VectorLayer({
         source: vectorSource,
+        isRemove: false,
         style: function (feature) {
           let c = feature.get("scale");
           return new Style({

@@ -29,6 +29,17 @@
                 <p class="content">
                   热力图是一种通过对色块着色来显示数据的统计图表，可以用于查看总体的情况、发现异常值、显示多个变量之间的差异，以及检测它们之间是否存在任何相关性。
                 </p>
+                <p class="tips">openlayres 矢量热力图</p>
+              </div>
+            </div>
+            <div class="card-item" @click="gssHeatMap">
+              <img src="../../assets/analysis/relitu.jpg" class="image" />
+              <div>
+                <p class="t">热力图</p>
+                <p class="content">
+                  热力图是一种通过对色块着色来显示数据的统计图表，可以用于查看总体的情况、发现异常值、显示多个变量之间的差异，以及检测它们之间是否存在任何相关性。
+                </p>
+                <p class="tips">geoserver 栅格热力图</p>
               </div>
             </div>
           </div>
@@ -81,11 +92,24 @@ export default {
     },
     heatMap() {
       let points = this.$store.state.points;
+      let pointsArr = []
+      points.forEach(point => {
+            point.children.forEach(child => {
+                child.points.forEach(p => {
+                  pointsArr.push(p)
+                })
+            })
+
+        })
 
       let mapTools = new MapTools(this.Map);
-      mapTools.createHeatmap(points);
+      mapTools.createHeatmap(pointsArr);
       console.log("已创建");
     },
+    gssHeatMap(){
+      const mapTools = new MapTools(this.Map);
+      mapTools.createGSSHeatmap();
+    }
   },
 };
 </script>
@@ -193,6 +217,20 @@ export default {
           display: -webkit-box;
           -webkit-box-orient: vertical;
           -webkit-line-clamp: 2; /* 这里是超出几行省略 */
+          overflow: hidden;
+        }
+        .tips{
+          font-size: 12px;
+          color: #999;
+        }
+        .time {
+          font-size: 12px;
+          color: #999;
+        }
+        .img {
+          width: 100px;
+          height: 100px;
+          border-radius: 8px;
           overflow: hidden;
         }
         .image {

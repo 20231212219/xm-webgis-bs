@@ -232,6 +232,7 @@ export default {
       var point_overlay2 = new Overlay({
         element: ele,
         positioning: "center-center",
+        zIndex: 1000,
       });
       this.openMap.addOverlay(point_overlay2);
       point_overlay2.setPosition(fromLonLat(lon, lat));

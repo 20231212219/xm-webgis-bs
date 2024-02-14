@@ -16,6 +16,7 @@ const token = "b9031f80391e6b65bd1dd80dcde1b097";
 */
 export const GMapLayer_1 = new TileLayer({
     title: "高德地图",
+    isRemove: true,
     source: new XYZ({
         url: "http://wprd0{1-4}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&x={x}&y={y}&z={z}",
         wrapX: false,
@@ -27,6 +28,7 @@ export const GMapLayer_1 = new TileLayer({
 */
 export const GMapLayer_1_s = new TileLayer({
     title: "高德地图",
+    isRemove: true,
     className: "baseLayerClass",
     source: new XYZ({
         url: "http://wprd0{1-4}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&style=7&x={x}&y={y}&z={z}",
@@ -46,6 +48,7 @@ let g = new Vector({
  */
 export const UMapVector_1 = new VectorLayer({
     name: "geoJson",
+    isRemove: false,
     title: "中国境界矢量图层",
     type: "LineString",
     className: "geoJsonLine",
@@ -71,6 +74,7 @@ export const UMapVector_2 = new VectorLayer({
     title: "时间线点图层",
     name: "timelinePointLayer",
     type: "PointCollection",
+    isRemove: false,
     style: new Style({
         image: new CircleStyle({
             radius: 4,
@@ -92,6 +96,7 @@ export const UMapVector_2 = new VectorLayer({
  */
 export const TMapLayer_1 = new LayerTile({
     name: "天地图矢量图层",
+    isRemove: true,
     source: new XYZ({
         url: `http://t4.tianditu.com/DataServer?T=vec_w&tk=${token}&x={x}&y={y}&l={z}`,
         // wrapX: false,
@@ -103,6 +108,7 @@ export const TMapLayer_1 = new LayerTile({
  */
 export const TMapLayer_1_s = new LayerTile({
     name: "天地图矢量图层",
+    isRemove: true,
     className: "baseLayerClass",
     source: new XYZ({
         url: `http://t4.tianditu.com/DataServer?T=vec_w&tk=${token}&x={x}&y={y}&l={z}`,
@@ -115,6 +121,7 @@ export const TMapLayer_1_s = new LayerTile({
  */
 export const TMapTitle_1 = new TileLayer({
     name: "标注图层",
+    isRemove: true,
     source: new XYZ({
         // wrapX: false,
         url: `http://t4.tianditu.com/DataServer?T=cva_w&tk=${token}&x={x}&y={y}&l={z}`,
@@ -126,6 +133,7 @@ export const TMapTitle_1 = new TileLayer({
  */
 export const TMapTitle_1_s = new TileLayer({
     name: "标注图层",
+    isRemove: true,
     className: "baseLayerClass",
     source: new XYZ({
         // wrapX: false,
@@ -139,6 +147,7 @@ export const TMapTitle_1_s = new TileLayer({
  */
 export const TMapLayer_2 = new LayerTile({
     name: "天地图影像图层",
+    isRemove: true,
     source: new XYZ({
         url: `http://t4.tianditu.com/DataServer?T=img_w&tk=${token}&x={x}&y={y}&l={z}`,
         // wrapX: false,
@@ -151,6 +160,7 @@ export const TMapLayer_2 = new LayerTile({
  */
 export const TMapLayer_3 = new LayerTile({
     name: "天地图地形图层",
+    isRemove: true,
     source: new XYZ({
         url: `http://t4.tianditu.com/DataServer?T=ter_w&tk=${token}&x={x}&y={y}&l={z}`,
         // wrapX: false,
@@ -163,6 +173,7 @@ export const TMapLayer_3 = new LayerTile({
  */
 export const TMapLayer_4 = new LayerTile({
     name: "天地图全球境界图层",
+    isRemove: true,
     source: new XYZ({
         url: `http://t4.tianditu.com/DataServer?T=ibo_w&tk=${token}&x={x}&y={y}&l={z}`,
         // wrapX: false,

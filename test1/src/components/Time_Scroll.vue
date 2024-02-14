@@ -49,9 +49,9 @@ export default {
     getISPaused() {
       return this.$store.state.isPaused;
     },
-    getXScrollEl(){
+    getXScrollEl() {
       return this.$store.state.XScrollElement;
-    }
+    },
   },
 
   watch: {
@@ -59,6 +59,7 @@ export default {
       handler(newVal) {
         if (newVal.length > 0) {
           this.points = newVal;
+          this.getcs()
         }
       },
       deep: true,
@@ -71,72 +72,84 @@ export default {
       deep: true,
       immediate: true,
     },
-    getXScrollEl:{
-     handler(newVal){
-      this.XScrollEl = newVal;
-     },
-     deep: true,
-     immediate: true,
-    }
+    getXScrollEl: {
+      handler(newVal) {
+        if(!newVal) return;
+        this.XScrollEl = newVal;
+        console.log(newVal);
+      },
+      deep: true,
+      immediate: true,
+    },
   },
 
   mounted() {
-    let y = 0,
-      m = 0,
-      index = 0;
-    setInterval(() => {
-      if (this.isPaused) {
-        this.cs = {
-          year: this.points[y].year,
-          month: this.points[y].children[m].month,
-        };
-
-        let currentPoints = this.points[y].children[m].points;
-
-        let mapTools = new MapTools(Map);
-        mapTools.addPoint(currentPoints);
-
-        m++;
-        index ++;
-
-        if(index >= 9){
-          console.log('index >= 9');
-          if(this.XScrollEl){
-            this.XScrollEl.scrollTop = 1000;
-          }
-        }
-
-        if (m == this.points[y].children.length) {
-          m = 0;
-          y++;
-
-          // 判断是否已经遍历完所有数据。
-          // 如果是遍历完所有数据，则清空样式和图层
-          if (y == this.points.length) {
-            y = 0;
-            index = 0;
-            this.XScrollEl.scrollTop = 0;
-            // 清空图层
-            const TLPL = this.$store.state.layeres.al[1];
-            let L_Source = TLPL.layer.getSource();
-            L_Source.refresh();
-
-            // 清除样式
-            var elements = window.document.querySelectorAll(".circle-active");
-            elements.forEach((element) => {
-              element.classList.remove("circle-active");
-            });
-
-            this.isPaused = false;
-            this.$store.commit("setIsPaused", this.isPaused);
-          }
-        }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        // 当前标签页被切换到后台
+        this.isPaused = false;
+      } else {
+        // 当前标签页被切换到前台
+        this.isPaused = true;
       }
-    }, 500);
+    });
   },
 
   methods: {
-    getcs(y, m) {},
+    getcs() {
+      let y = 0,
+        m = 0,
+        index = 0;
+      setInterval(() => {
+        if (this.isPaused) {
+          this.cs = {
+            year: this.points[y].year,
+            month: this.points[y].children[m].month,
+          };
+
+          let currentPoints = this.points[y].children[m].points;
+
+          let mapTools = new MapTools(Map);
+          mapTools.addPoint(currentPoints);
+
+          m++;
+          index++;
+
+          if (index >= 9) {
+            console.log("index >= 9");
+            if (this.XScrollEl) {
+              this.XScrollEl.scrollTop = 1000;
+            }
+          }
+
+          if (m == this.points[y].children.length) {
+            m = 0;
+            y++;
+
+            // 判断是否已经遍历完所有数据。
+            // 如果是遍历完所有数据，则清空样式和图层
+            if (y == this.points.length) {
+              y = 0;
+              index = 0;
+              this.XScrollEl.scrollTop = 0;
+              // 清空图层
+              const TLPL = this.$store.state.layeres.al[1];
+              let L_Source = TLPL.layer.getSource();
+              L_Source.refresh();
+
+              // 清除样式
+              var elements = window.document.querySelectorAll(".circle-active");
+              elements.forEach((element) => {
+                element.classList.remove("circle-active");
+              });
+
+              this.isPaused = false;
+              this.$store.commit("setIsPaused", this.isPaused);
+            }
+          }
+        }
+      }, 400);
+    },
   },
 };
 </script>

@@ -224,6 +224,7 @@ export default {
 
       const vector = new VectorLayer({
         source: source,
+        isRemove: false,
         zIndex: 999,
         title: this.options.title,
         name: "draw feacture",
