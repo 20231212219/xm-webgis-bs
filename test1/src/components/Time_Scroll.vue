@@ -76,7 +76,6 @@ export default {
       handler(newVal) {
         if(!newVal) return;
         this.XScrollEl = newVal;
-        console.log(newVal);
       },
       deep: true,
       immediate: true,
@@ -115,10 +114,9 @@ export default {
           m++;
           index++;
 
-          if (index >= 9) {
-            console.log("index >= 9");
+          if (index >= 7) {
             if (this.XScrollEl) {
-              this.XScrollEl.scrollTop = 1000;
+              this.XScrollEl.scrollTop += 50;
             }
           }
 
@@ -148,7 +146,7 @@ export default {
             }
           }
         }
-      }, 400);
+      }, 2000);
     },
   },
 };

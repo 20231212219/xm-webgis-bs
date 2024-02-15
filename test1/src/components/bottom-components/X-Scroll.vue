@@ -18,10 +18,10 @@ export default {
 
   mounted() {
     var s = setInterval(() => {
-      var el = document.getElementsByClassName("s-box");
-      if (el.length > 0) {
-        el[0].scrollTop += 1000;
-        this.$store.commit("setXScrollElement", el[0]);
+      // var el = document.getElementsByClassName("s-box");
+      var el =document.querySelector(".scroll-box")
+      if (el) {
+        this.$store.commit("setXScrollElement", el);
         clearInterval(s);
       }
     }, 1000);
@@ -58,7 +58,9 @@ export default {
   flex-wrap: nowrap;
   overflow: auto;
 }
-
+.s-box{
+  transition: all 0.5s linear;
+}
 ::-webkit-scrollbar {
   display: none;
 }
