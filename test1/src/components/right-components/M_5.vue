@@ -50,6 +50,7 @@
               >giser_km@outlook.com</a
             >
           </p>
+          <p style="text-align: center;" class="version">V {{ version }}</p>
         </div>
       </div>
     </div>
@@ -63,6 +64,8 @@ export default {
     return {
       right: -500,
       flag: "M5",
+      // version
+      version: process.env.VUE_APP_VERSION,
     };
   },
 

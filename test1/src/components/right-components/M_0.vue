@@ -184,7 +184,7 @@ export default {
 
       this.option = {
         title: {
-          text: "距离统计",
+          // text: "距离统计",
           textStyle: {
             textAlign: "center",
             color: "#1dc1f5",

@@ -163,7 +163,6 @@ export default {
 
       for (let i = 0; i < layers.length; i++) {
         const layer = layers[i];
-        console.log(layer.get("isRemove"))
         // if (layer instanceof VectorLayer) {
         //   continue;
         // }
@@ -205,7 +204,7 @@ export default {
       }, 250);
 
       // this.Map.addLayer(TMapTitle_1);
-      console.log(layers);
+      // console.log(layers);
     },
     getAreaLayer() {
       // let geoJson = new VectorLayer({

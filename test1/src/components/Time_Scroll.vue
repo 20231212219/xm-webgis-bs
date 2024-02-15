@@ -59,7 +59,7 @@ export default {
       handler(newVal) {
         if (newVal.length > 0) {
           this.points = newVal;
-          this.getcs()
+          this.getcs();
         }
       },
       deep: true,
@@ -74,7 +74,7 @@ export default {
     },
     getXScrollEl: {
       handler(newVal) {
-        if(!newVal) return;
+        if (!newVal) return;
         this.XScrollEl = newVal;
       },
       deep: true,
@@ -83,17 +83,11 @@ export default {
   },
 
   mounted() {
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) {
-        // 当前标签页被切换到后台
-        this.isPaused = false;
-      } else {
-        // 当前标签页被切换到前台
-        this.isPaused = true;
-      }
-    });
+    document.addEventListener("visibilitychange", this.handleVisiable);
   },
-
+  beforeDestroy() {
+    document.addEventListener("visibilitychange", this.handleVisiable);
+  },
   methods: {
     getcs() {
       let y = 0,
@@ -124,6 +118,10 @@ export default {
             m = 0;
             y++;
 
+            if (this.XScrollEl) {
+              this.XScrollEl.scrollTop += 50;
+            }
+
             // 判断是否已经遍历完所有数据。
             // 如果是遍历完所有数据，则清空样式和图层
             if (y == this.points.length) {
@@ -147,6 +145,18 @@ export default {
           }
         }
       }, 2000);
+    },
+    handleVisiable(e) {
+      let _this = this;
+      switch (e.target.visibilityState) {
+        case "hidden":
+          _this.isPaused = false;
+        case "visible":
+          _this.isPaused = true;
+          break;
+      }
+
+      this.$store.commit("setIsPaused", this.isPaused);
     },
   },
 };

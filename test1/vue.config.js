@@ -7,6 +7,8 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const path = require('path');
 const webpack = require('webpack');
 
+process.env.VUE_APP_VERSION = require('./package.json').version;
+
 module.exports = defineConfig({
   transpileDependencies: true,
   configureWebpack: {

@@ -221,7 +221,7 @@
                           <i
                             class="el-icon-map-location"
                             title="定位到地图上"
-                            @click="location(i)"
+                            @click="location(i, item)"
                           ></i>
                         </div>
                       </div>
@@ -536,6 +536,7 @@ export default {
       this.$store.commit("setLayeres", layeres);
 
       i.load = true;
+      this.featuresArr = [];
     },
     async downloadFile(i) {
       let d = {
@@ -562,7 +563,10 @@ export default {
       selections = this.resultes;
       this.$store.commit("setSelections", selections);
     },
-    location(point) {
+    location(point, item) {
+      if(item.load === false){
+        return this.$notify.warning({title: '提示',message: '请先数据加载到地图中'})
+      }
       var center = fromLonLat(point.lon, point.lat);
       this.Map.getView().animate({
         // 只设置需要的属性即可
