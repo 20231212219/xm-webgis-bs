@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.locationtech.jts.geom.*;
 import org.locationtech.jts.io.ParseException;
 import org.locationtech.jts.io.WKBWriter;
+import org.locationtech.jts.io.WKTReader;
 import org.locationtech.jts.operation.buffer.BufferOp;
 import org.opengis.feature.Feature;
 import org.opengis.feature.Property;
@@ -35,6 +36,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 
@@ -149,6 +151,26 @@ class TestApplicationTests {
 		System.out.println("workspace是否存在：" + workspaceNull);
 	}
 
+	@Test
+	void wkt2Geometry() throws ParseException{
+		String wkt = "MULTILINESTRING((121.938882 38.005506,121.988748 38.008121,122.029249 38.012961,122.06857 38.024193,122.099825 38.035517,122.152606 38.045483,122.206662 38.052213,122.249838 38.05481,122.307741 38.053982,122.361388 38.045731,122.405285 38.026951,122.448967 38.001765,122.496623 37.975432,122.547235 37.95862,122.613682 37.932989,122.64701 37.923887,122.682912 37.911533))";
 
+		WKTReader wktReader = new WKTReader();
+		WKBReader wkbReader = new WKBReader();
+		byte[] bytes = WKBReader.hexToBytes("0101000020E610000085EB51B81E555840EC51B81E85AB4340");
+		Geometry read = wkbReader.read(bytes);
+		Geometry geometry = wktReader.read(wkt);
+		geometry.setSRID(4326);
+		System.out.println(Arrays.toString(geometry.getCoordinates()));
+		System.out.println(geometry.getSRID());
+
+		System.out.println(Arrays.toString(read.getCoordinates()));
+		System.out.println(read.getSRID());
+
+		GeometryJSON geometryJSON = new GeometryJSON(6);
+
+		System.out.println(geometryJSON.toString(geometry));
+
+	}
 
 }

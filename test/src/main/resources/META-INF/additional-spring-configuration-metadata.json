@@ -9,5 +9,5 @@
       "name": "geoserver.workspacename",
       "type": "java.lang.String",
       "description": "Description for geoserver.workspacename."
-    }
+    },
   ] }
