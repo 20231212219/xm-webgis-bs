@@ -18,8 +18,8 @@ import java.sql.SQLException;
 public class GeometryTypeHandler extends BaseTypeHandler<String> {
 	@Override
 	public void setNonNullParameter(PreparedStatement ps, int i, String parameter, JdbcType jdbcType) throws SQLException {
-		PGgeometry pGgeometry = new PGgeometry(parameter);
-		ps.setObject(i, pGgeometry);
+//		PGgeometry pGgeometry = new PGgeometry(parameter);
+//		ps.setObject(i, pGgeometry);
 	}
 
 	@Override

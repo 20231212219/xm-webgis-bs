@@ -8,11 +8,10 @@ spring:
     password: admin
     driver-class-name: org.postgresql.Driver
 mybatis-plus:
+#  type-handlers-package: com.example.test.handler
   configuration:
-
     default-enum-type-handler: com.example.test.handler.GeometryTypeHandler
-  type-handlers-package: com.example.test.handler
-#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 geoserver:
   url: http://localhost:8084/geoserver

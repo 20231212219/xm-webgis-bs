@@ -83,10 +83,10 @@ export default {
   },
 
   mounted() {
-    document.addEventListener("visibilitychange", this.handleVisiable);
+    // document.addEventListener("visibilitychange", this.handleVisiable);
   },
   beforeDestroy() {
-    document.addEventListener("visibilitychange", this.handleVisiable);
+    // document.addEventListener("visibilitychange", this.handleVisiable);
   },
   methods: {
     getcs() {

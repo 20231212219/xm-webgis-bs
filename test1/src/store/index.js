@@ -18,7 +18,7 @@ export default new Vuex.Store({
     },
     selections: [],
     bookmarks: [],
-    isPaused: true,
+    isPaused: false,
     XScrollElement: null,
   },
   getters: {

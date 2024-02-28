@@ -13,7 +13,7 @@
       <div class="content">
         <div class="tools">
           <dv-decoration-7 :dur="2" class="title"
-            >&nbsp;M_5&nbsp;</dv-decoration-7
+            >&nbsp;<font size="5">关于</font>&nbsp;</dv-decoration-7
           >
           <div class="tool">
             <i class="el-icon-close" @click="removeFn"></i>

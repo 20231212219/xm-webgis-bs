@@ -104,3 +104,19 @@ export const getByBuffer = (lon, lat, r) => {
         }
     })
 }
+
+
+// 断层数据获取
+export const getFaultLines = () => {
+    return request({
+      url: '/fault_line',
+      method: 'get'
+    })
+}
+
+export const getFLone = (id) =>{
+    return request({
+      url: '/fault_line/id/' + id,
+      method: 'get'
+    })
+}
