@@ -1,0 +1,3 @@
+INSERT INTO "geometry_columns" ("f_table_catalog", "f_table_schema", "f_table_name", "f_geometry_column", "coord_dimension", "srid", "type") VALUES ('test1', 'public', 'point1', 'geom', 2, 0, 'POINT');
+INSERT INTO "geometry_columns" ("f_table_catalog", "f_table_schema", "f_table_name", "f_geometry_column", "coord_dimension", "srid", "type") VALUES ('test1', 'public', 'global_point', 'geom', 2, 4326, 'POINT');
+INSERT INTO "geometry_columns" ("f_table_catalog", "f_table_schema", "f_table_name", "f_geometry_column", "coord_dimension", "srid", "type") VALUES ('test1', 'public', 'fault_lines', 'geom', 2, 4326, 'MULTILINESTRING');
