@@ -42,6 +42,16 @@
                 <p class="tips">geoserver 栅格热力图</p>
               </div>
             </div>
+            <div class="card-item" @click="loadFaultLines">
+              <img src="../../assets/analysis/duancengxian.jpg" class="image" />
+              <div>
+                <p class="t">断层线</p>
+                <p class="content">
+                  地震断层,沿控制地震的先存断层上产生错动,其展布、产状和位移性质与活动断裂带相一致,成为活动断裂带的直接表现,一般7级以上地震都伴有明显的地震断层,个别6级以上(或震源较浅)的地震也出现有地震断层。
+                </p>
+                <p class="tips">openlayers 断层线</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -51,6 +61,12 @@
 
 <script>
 import MapTools from "@/utils/mapTools";
+import { WKT } from "ol/format";
+import { Vector as VectorLayer } from "ol/layer";
+import { Vector as VectorSource } from "ol/source";
+import { Style, Stroke } from "ol/style";
+
+import {getFaultLines} from '@/api'
 export default {
   name: "Test1LeftRow",
   data() {
@@ -92,24 +108,80 @@ export default {
     },
     heatMap() {
       let points = this.$store.state.points;
-      let pointsArr = []
-      points.forEach(point => {
-            point.children.forEach(child => {
-                child.points.forEach(p => {
-                  pointsArr.push(p)
-                })
-            })
-
-        })
+      let pointsArr = [];
+      points.forEach((point) => {
+        point.children.forEach((child) => {
+          child.points.forEach((p) => {
+            pointsArr.push(p);
+          });
+        });
+      });
 
       let mapTools = new MapTools(this.Map);
       mapTools.createHeatmap(pointsArr);
       console.log("已创建");
     },
-    gssHeatMap(){
+    gssHeatMap() {
       const mapTools = new MapTools(this.Map);
       mapTools.createGSSHeatmap();
-    }
+    },
+    async loadFaultLines() {
+      const { data: res } = await getFaultLines();
+      if (res.length == 0) return this.$message.error("断层线数据加载失败");
+
+      let features = [];
+      var format = new WKT();
+      res.forEach((item) => {
+        var ewkt = item.wkt.split(";");
+        var wkt = ewkt[1];
+
+        var feature = format.readFeature(wkt, {
+          dataProjection: "EPSG:4326",
+          featureProjection: "EPSG:3857",
+        });
+
+        feature.set("g_id", item.id)
+        feature.set("g_type", "line")
+
+        features.push(feature);
+      });
+
+      var layer = new VectorLayer({
+        source: new VectorSource({
+          features: features,
+        }),
+        style: new Style({
+          stroke: new Stroke({
+            color: "#c0c8cb",
+            width: 2,
+          }),
+        }),
+        isRemove: false,
+        name: "断层线",
+        type: "Layer",
+        zIndex: 999,
+        wrapX: false,
+      });
+
+      this.Map.addLayer(layer);
+
+      let l = {
+        title: layer.get("name"),
+        name: layer.get("name"),
+        uid: layer.ol_uid,
+        id: new Date().getTime(),
+        visible: layer.get("visible"),
+        type: layer.get("type"),
+        edit: false,
+        delete: true,
+        layer: layer,
+        children: [],
+      };
+
+      let layeres = this.$store.getters.getLayeres;
+      layeres.ul.push(l);
+      this.$store.commit("setLayeres", layeres);
+    },
   },
 };
 </script>
@@ -219,7 +291,7 @@ export default {
           -webkit-line-clamp: 2; /* 这里是超出几行省略 */
           overflow: hidden;
         }
-        .tips{
+        .tips {
           font-size: 12px;
           color: #999;
         }

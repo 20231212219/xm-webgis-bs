@@ -41,14 +41,27 @@
         <Time-Scroll></Time-Scroll>
       </dv-border-box-10>
     </div>
+    <!-- 弹窗 -->
+    <div id="popup" class="ol-popup">
+      <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+      <div id="popup-content" class="ol-popup-content"></div>
+    </div>
   </div>
 </template>
 
 <script>
 import { Map, Overlay, View } from "ol";
+import { Vector as VectorLayer } from "ol/layer";
+import { Vector as VectorSource } from "ol/source";
+import { Circle as CircleStyle, Fill, Stroke, Style } from "ol/style.js";
+import { toStringHDMS } from "ol/coordinate.js";
+import { toLonLat } from "ol/proj";
+
 import { fromLonLat } from "@/utils";
 import LeftRow from "@/components/LeftRow";
 import Time_Scroll from "@/components/Time_Scroll.vue";
+import ToolBar from "@/components/ToolBar.vue";
+import Player from "@/components/Player.vue";
 
 import M_0 from "@/components/right-components/M_0.vue";
 import M_2 from "@/components/right-components/M_2";
@@ -58,10 +71,7 @@ import M_4 from "@/components/right-components/M_4.vue";
 import M_5 from "@/components/right-components/M_5.vue";
 import M_6 from "@/components/right-components/M_6.vue";
 
-import ToolBar from "@/components/ToolBar.vue";
-import Player from "@/components/Player.vue";
-
-import { getDataAll } from "@/api/index";
+import { getDataAll, getById, getFLone } from "@/api/index";
 import {
   GMapLayer_1,
   TMapLayer_1,
@@ -71,6 +81,7 @@ import {
   UMapVector_1,
   UMapVector_2,
 } from "@/utils/orignLayres";
+import MapTools from "@/utils/mapTools";
 export default {
   name: "Test1OlView",
   components: {
@@ -97,6 +108,7 @@ export default {
       // 西宁的坐标
       center: [104, 36],
       z: 4.5,
+      highlight: null,
     };
   },
   computed: {
@@ -134,6 +146,11 @@ export default {
     }, 1000);
 
     this.getDataAll();
+
+    // 延期运行任务
+    setTimeout(() => {
+      // this.loadFaultLines()
+    }, 4000);
   },
 
   methods: {
@@ -189,6 +206,85 @@ export default {
       layeres.al.push(l1);
 
       this.$store.commit("setLayeres", layeres);
+
+      // 选中要素高亮显示
+      // // 选中要素
+      var featureOverlay = new VectorLayer({
+        source: new VectorSource(),
+        zIndex: 1000,
+        style: new Style({
+          fill: new Fill({
+            color: "red",
+          }),
+          stroke: new Stroke({
+            color: "red",
+            width: 4,
+          }),
+          image: new CircleStyle({
+            radius: 6,
+            fill: new Fill({
+              color: "red",
+            }),
+            stroke: new Stroke({
+              color: "black",
+              width: 1,
+            }),
+          }),
+        }),
+      });
+
+      // // 弹窗
+      const container = document.getElementById("popup");
+      const content = document.getElementById("popup-content");
+      const closer = document.getElementById("popup-closer");
+
+      const overlay = new Overlay({
+        element: container,
+        autoPan: {
+          animation: {
+            duration: 250,
+          },
+        },
+      });
+
+      _this.openMap.addOverlay(overlay);
+
+      // // 关闭按钮
+      closer.onclick = function () {
+        overlay.setPosition(undefined);
+        closer.blur();
+        return false;
+      };
+
+      this.openMap.addLayer(featureOverlay);
+
+      // // 获取要素
+      this.openMap.on("click", function (evt) {
+        var feature = _this.openMap.forEachFeatureAtPixel(
+          evt.pixel,
+          function (feature) {
+            return feature;
+          }
+        );
+        const coordinate = evt.coordinate;
+        const hdms = toStringHDMS(toLonLat(coordinate));
+        if (feature !== _this.highlight) {
+          if (_this.highlight) {
+            featureOverlay.getSource().removeFeature(_this.highlight);
+          }
+          if (feature) {
+            featureOverlay.getSource().addFeature(feature);
+            let id = feature.get("g_id");
+            let type = feature.get("g_type");
+
+            let h = _this.getOne(id, type).then((res) => {
+              content.innerHTML = res;
+              overlay.setPosition(coordinate);
+            });
+          }
+          _this.highlight = feature;
+        }
+      });
     },
 
     async getDataAll() {
@@ -294,6 +390,81 @@ export default {
     },
     showMenuFn(m) {
       this.$store.commit("setActiveMenu", m);
+    },
+
+    // 断层线数据加载
+
+    loadFaultLines1() {
+      var mapTools = new MapTools(this.openMap);
+      mapTools.loadGSFaultLine();
+    },
+    async getOne(id, type) {
+      if (type == "point") {
+        const { data: res } = await getById(id);
+        if (!res) return "";
+        var template = `<p>详细信息</p></p>
+                        <table id="#table-3" cellpadding="5">
+                          <tbody>
+                            <tr align="left">
+                              <td>id：</td>
+                              <td colspan="3">${res.id}</td>
+                            </tr>
+                            <tr align="left">
+                              <td>经度</td>
+                              <td>${res.lon}</td>
+                              <td>维度</td>
+                              <td>${res.lat}</td>
+                            </tr>
+                            <tr align="left">
+                              <td>震级</td>
+                              <td>${res.scale}</td>
+                              <td>深度</td>
+                              <td>${res.depth}km</td>
+                            </tr>
+                            <tr align="left">
+                              <td>时间</td>
+                              <td colspan="3">${res.time}</td>
+                            </tr>
+                            <tr align="left">
+                              <td>发生地</td>
+                              <td colspan="3">${res.location}</td>
+                            </tr>
+                            <tr align="left">
+                              <td>d_id</td>
+                              <td colspan="3">${res.did}</td>
+                            </tr>
+                          </tbody>
+                        </table>`;
+
+        return template;
+      } else {
+        const { data: res } = await getFLone(id);
+        if (!res) return "";
+        var template = `<p>详细信息</p></p>
+                        <table id="#table-3" cellpadding="5">
+                          <tbody>
+                            <tr align="left">
+                              <td>id：</td>
+                              <td colspan="3">${res.id}</td>
+                            </tr>
+                            <tr align="left">
+                            <tr align="left">
+                              <td>时间</td>
+                              <td colspan="3">${res.time}</td>
+                            </tr>
+                            <tr align="left">
+                              <td>名称</td>
+                              <td colspan="3">${res.name}
+                            </tr>
+                            <tr align="left">
+                              <td>长度</td>
+                              <td colspan="3">${res.length}km</td>
+                            </tr>
+                          </tbody>
+                        </table>`;
+
+        return template;
+      }
     },
   },
 };
@@ -434,5 +605,49 @@ export default {
       -webkit-clip-path: polygon(25% 0%, 100% 0%, 73% 100%, 0% 100%);
     }
   }
+}
+
+/// 弹窗样式
+.ol-popup {
+  position: absolute;
+  background-color: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #cccccc;
+  bottom: 12px;
+  left: -50px;
+  min-width: 280px;
+}
+.ol-popup:after,
+.ol-popup:before {
+  top: 100%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.ol-popup:after {
+  border-top-color: white;
+  border-width: 10px;
+  left: 48px;
+  margin-left: -10px;
+}
+.ol-popup:before {
+  border-top-color: #cccccc;
+  border-width: 11px;
+  left: 48px;
+  margin-left: -11px;
+}
+.ol-popup-closer {
+  text-decoration: none;
+  position: absolute;
+  top: 2px;
+  right: 8px;
+}
+.ol-popup-closer:after {
+  content: "✖";
 }
 </style>

@@ -23,6 +23,22 @@ export default class MapTools {
         this.helpTooltipElement = null
         this.measureTooltipElement = null
         this.MAX_POINTS = 500
+
+        this.highlight = null
+
+        //实现高亮显示
+        // this.featureOverlay = new VectorLayer({
+        //     source: new VectorSource(),
+        //     map: map,
+        //     style: new Style({
+        //         image: new CircleStyle({
+        //             radius: 5,
+        //             fill: null,
+        //             stroke: new Stroke({ color: 'red', width: 1 })
+        //         })
+        //     })
+        // }
+        // )
     }
 
     // 返回原视角
@@ -363,6 +379,8 @@ export default class MapTools {
         points.forEach(point => {
             const feature = new Feature({
                 geometry: new Point(fromLonLat([point.lon, point.lat])),
+                g_id: point.id,
+                g_type: "point",
             })
             featuresArr.push(feature)
         })
@@ -392,8 +410,8 @@ export default class MapTools {
         var heatMap = new Heatmap({
             source: source,//热力图资源
             isRemove: false,
-            name:"openlayers 热力图",
-            type:"Layer",
+            name: "openlayers 热力图",
+            type: "Layer",
             opacity: 1,//透明度，默认1
             visible: true,//是否显示，默认trur
             zIndex: 995,//图层渲染的Z索引,默认按图层加载顺序叠加
@@ -402,7 +420,6 @@ export default class MapTools {
             radius: 4,//半径大小默认为8(像素为单位)
             // extent: [100, 30, 104, 40],//渲染范围，可选值，默认渲染全部
         })
-
         this.map.addLayer(heatMap)
         this.submit(heatMap)
     }
@@ -433,8 +450,9 @@ export default class MapTools {
                 },
             }),
             isRemove: false,
-            name:"geoserver 热力图",
-            type:"Layer",
+            name: "geoserver 热力图",
+            type: "Layer",
+            zIndex: 999,
             wrapX: false,
         });
 
@@ -442,6 +460,43 @@ export default class MapTools {
         this.submit(imageLayer)
     }
 
+    loadGSFaultLine() {
+        var imageLayer = new ImageLayer({
+            source: new ImageWMS({
+                ratio: 1,
+                url: "http://localhost:8084/geoserver/ne/wms",
+                crossOrigin: "anonymous", //跨域声明
+                params: {
+                    SERVICE: "WMS",
+                    VERSION: "1.1.1",
+                    REQUEST: "GetMap",
+                    FORMAT: "image/png",
+                    TRANSPARENT: true,
+                    STYLES: null,
+                    LAYERS: "ne:fault_lines",
+                    exceptions: "application/vnd.ogc.se_inimage",
+                    SRS: "EPSG:4326",
+                    WIDTH: 769,
+                    HEIGHT: 488,
+                    BBOX: "69.50390625,12.1552734375,137.0390625,54.9931640625",
+                },
+            }),
+            isRemove: false,
+            name: "geoserver 断层线",
+            type: "Layer",
+            zIndex: 999,
+            wrapX: false,
+        });
+
+        this.map.addLayer(imageLayer);
+        let _this = this;
+        this.map.on('click', function (evt) {
+            _this.displayFeatureInfo(evt.pixel);
+        });
+
+
+        this.submit(imageLayer)
+    }
 
     submit(layer) {
         let l = {
@@ -455,13 +510,13 @@ export default class MapTools {
             delete: true,
             layer: layer,
             children: [],
-          };
-    
-          let layeres = store.getters.getLayeres;
-    
-          layeres.ul.push(l);
-    
-          store.commit("setLayeres", layeres);
+        };
+
+        let layeres = store.getters.getLayeres;
+
+        layeres.ul.push(l);
+
+        store.commit("setLayeres", layeres);
     }
 }
 

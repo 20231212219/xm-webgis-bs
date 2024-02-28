@@ -20,6 +20,6 @@ public class FaultLines {
 
 //	private double
 
-	@TableField(value = "geom", typeHandler = GeometryTypeHandler.class)
-	private String geometry;
+	@TableField(exist = false)
+	private String wkt;
 }
