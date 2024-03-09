@@ -308,40 +308,46 @@ export default {
     },
     setPieOption(option, index) {
       option.series[0].data = [
-        { value: this.levalInfo[index][3].length, name: "≤3" },
-        { value: this.levalInfo[index][4.5].length, name: "≤4.5" },
-        { value: this.levalInfo[index][6].length, name: "≤6" },
-        { value: this.levalInfo[index][7].length, name: "≤7" },
-        { value: this.levalInfo[index][8].length, name: "≤8" },
-        { value: this.levalInfo[index][8.1].length, name: "8≥" },
+        // { value: this.levalInfo[index][3].length, name: "≤3" },
+        // { value: this.levalInfo[index][4.5].length, name: "≤4.5" },
+        // { value: this.levalInfo[index][6].length, name: "≤6" },
+        // { value: this.levalInfo[index][7].length, name: "≤7" },
+        // { value: this.levalInfo[index][8].length, name: "≤8" },
+        // { value: this.levalInfo[index][8.1].length, name: "8≥" },
+        { value: this.levalInfo[index]["m1"].length, name: "弱震" },
+        { value: this.levalInfo[index]["m2"].length, name: "有感地震" },
+        { value: this.levalInfo[index]["m3"].length, name: "中强震" },
+        { value: this.levalInfo[index]["m4"].length, name: "强震" },
       ];
       this.length =
-        this.levalInfo[index][3].length +
-        this.levalInfo[index][4.5].length +
-        this.levalInfo[index][6].length +
-        this.levalInfo[index][7].length +
-        this.levalInfo[index][8].length +
-        this.levalInfo[index][8.1].length;
-      this.year = Object.values(this.levalInfo[index])[6];
-      this.l6_1 =
-        this.levalInfo[index][7].length +
-        this.levalInfo[index][8].length +
-        this.levalInfo[index][8.1].length;
+        // this.levalInfo[index][3].length +
+        // this.levalInfo[index][4.5].length +
+        // this.levalInfo[index][6].length +
+        // this.levalInfo[index][7].length +
+        // this.levalInfo[index][8].length +
+        // this.levalInfo[index][8.1].length;
+        this.levalInfo[index]["m1"].length +
+        this.levalInfo[index]["m2"].length +
+        this.levalInfo[index]["m3"].length +
+        this.levalInfo[index]["m4"].length;
+      this.year = Object.values(this.levalInfo[index])[4];
+      this.l6_1 = this.levalInfo[index]["m4"].length;
+      // this.levalInfo[index][7].length +
+      // this.levalInfo[index][8].length +
+      // this.levalInfo[index][8.1].length;
 
       option.graphic[0].style.text =
-        Object.values(this.levalInfo[index])[6] + "年";
+        Object.values(this.levalInfo[index])[4] + "年";
       option && this.pieChart.setOption(option);
     },
     setBarOption(option, index) {
       option.series[0].data = [
-        this.levalInfo[index][3].length,
-        this.levalInfo[index][4.5].length,
-        this.levalInfo[index][6].length,
-        this.levalInfo[index][7].length,
-        this.levalInfo[index][8].length,
-        this.levalInfo[index][8.1].length,
+        this.levalInfo[index]["m1"].length,
+        this.levalInfo[index]["m2"].length,
+        this.levalInfo[index]["m3"].length,
+        this.levalInfo[index]["m4"].length,
       ];
-      option.title.text = Object.values(this.levalInfo[index])[6] + "年";
+      option.title.text = Object.values(this.levalInfo[index])[4] + "年";
 
       option && this.barChart.setOption(option);
     },

@@ -27,27 +27,23 @@ const lev = { 3: [], 4.5: [], 6: [], 7: [], 8: [], }
 
 
 export function getLevel_(v, level = lev) {
-    let obj = { 3: [], 4.5: [], 6: [], 7: [], 8: [], 8.1: [] }
+    // let obj = { 3: [], 4.5: [], 6: [], 7: [], 8: [], 8.1: [] }
+    let obj = { 'm1': [], 'm2': [], 'm3': [], 'm4': [] }
     let yaer = v.year
     obj.yaer = yaer
     v.children.forEach(e => {
         e.points.forEach(l => {
             if (l.scale < 3) {
-                obj[3].push(l)
-            } else if (l.scale >= 3 && l.scale < 4.5) {
-                obj[4.5].push(l)
-            } else if (l.scale >= 4.5 && l.scale < 6) {
-                obj[6].push(l)
-            } else if (l.scale >= 6 && l.scale < 7) {
-                obj[7].push(l)
-            } else if (l.scale >= 7 && l.scale < 8) {
-                obj[8].push(l)
+                obj['m1'].push(l)
+            } else if (l.scale >= 3 && l.scale <= 4.5) {
+                obj['m2'].push(l)
+            } else if (l.scale > 4.5 && l.scale < 6) {
+                obj['m3'].push(l)
             } else {
-                obj[8.1].push(l)
+                obj['m4'].push(l)
             }
         })
     });
-
     return obj;
 
 }

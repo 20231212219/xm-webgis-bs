@@ -4,6 +4,7 @@ import requests
 import json
 import logging
 
+
 logging.basicConfig(level=logging.DEBUG,
                     filename='log.txt',
                     encoding='UTF-8',
@@ -18,11 +19,12 @@ gp_object = {
     'scale': '',
     'time': ''
 }
+result = []
+index = 1
 
-
-def get_data():
+def get_data(page=1):
     url = 'https://www.ceic.ac.cn/ajax/speedsearch'
-    params = {'num': '1', 'page': '4'}
+    params = {'num': '1', 'page': page}
 
     # 请求
     response = requests.get(url, params)
@@ -31,11 +33,18 @@ def get_data():
 
     # 去掉前后的多余的括号
     text = response.text.split('(')[1].split(')')[0]
+    print(text)
 
     # 字符串转换成 json 对象
     json_object = json.loads(text)
+    result.append(json_object)
 
-    return json_object
+    if json_object['page'] and json_object['page'] > index:
+        index += 1
+        get_data(index)
+
+
+    return result
 
 
 def set_data(gp):
@@ -48,15 +57,17 @@ def set_data(gp):
 
 
 if __name__ == '__main__':
-    j = get_data()
+    r = get_data()
+    print(r)
 
-    for item in j['shuju']:
-        gp_object['depth'] = item['EPI_DEPTH']
-        gp_object['lon'] = item['EPI_LON']
-        gp_object['lat'] = item['EPI_LAT']
-        gp_object['scale'] = item['M']
-        gp_object['location'] = item['LOCATION_C']
-        gp_object['time'] = item['O_TIME']
-        gp_object['did'] = item['NEW_DID']
+    for j in r:
+        for item in j['shuju']:
+            gp_object['depth'] = item['EPI_DEPTH']
+            gp_object['lon'] = item['EPI_LON']
+            gp_object['lat'] = item['EPI_LAT']
+            gp_object['scale'] = item['M']
+            gp_object['location'] = item['LOCATION_C']
+            gp_object['time'] = item['O_TIME']
+            gp_object['did'] = item['NEW_DID']
 
-        set_data(json.dumps(gp_object))
+            # set_data(json.dumps(gp_object))
