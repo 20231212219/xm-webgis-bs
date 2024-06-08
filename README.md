@@ -6,7 +6,10 @@
 哔哩哔哩视频
 [【个人毕设项目《基于WebGIS的地震灾害信息可视化程序设计》】](http://www.bilibili.com/video/BV1qr42177gT?vd_source=c0c6d8d8f6174f9dea53e55b063defac)
 
-
+##### 运行环境
++ 前端：node、vue2
++ 后端：jdk1.8
++ 数据库：postgresql 11、postgis 3.2.0
 
 ##### 项目运行效果图片
 ![输入图片说明](image/1.png)
