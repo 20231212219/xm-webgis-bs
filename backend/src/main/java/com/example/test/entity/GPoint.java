@@ -3,16 +3,12 @@ package com.example.test.entity;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import org.postgis.Geometry;
-import org.postgis.Point;
-
-import java.time.LocalDateTime;
 
 @Data
 @TableName("global_point")
 public class GPoint {
 
-	private Integer id;
+	private String id;
 
 	@TableField(exist = false)
 	private Double lat;

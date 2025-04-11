@@ -32,7 +32,7 @@
                 <p class="tips">openlayres 矢量热力图</p>
               </div>
             </div>
-            <div class="card-item" @click="gssHeatMap">
+            <!-- <div class="card-item" @click="gssHeatMap">
               <img src="../../assets/analysis/relitu.jpg" class="image" />
               <div>
                 <p class="t">热力图</p>
@@ -41,7 +41,7 @@
                 </p>
                 <p class="tips">geoserver 栅格热力图</p>
               </div>
-            </div>
+            </div> -->
             <div class="card-item" @click="loadFaultLines">
               <img src="../../assets/analysis/duancengxian.jpg" class="image" />
               <div>

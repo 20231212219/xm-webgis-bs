@@ -190,7 +190,7 @@ public class Point1Controller {
 
 
 	@GetMapping("/id/{id}")
-	public Point1 getById(@PathVariable("id") Integer id) {
+	public Point1 getById(@PathVariable("id") String id) {
 		return point1Mapper.getByID(id);
 	}
 

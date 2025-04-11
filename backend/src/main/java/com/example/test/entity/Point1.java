@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 public class Point1 {
 
 	@ExcelProperty("id")
-	private Integer id;
+	private String id;
 
 	@TableField(exist = false)
 	@ExcelProperty("经度")

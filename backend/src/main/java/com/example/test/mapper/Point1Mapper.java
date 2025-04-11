@@ -25,7 +25,7 @@ public interface Point1Mapper extends BaseMapper<Point1> {
 
 
 	@Select("select *,ST_X(geom)as lon,ST_Y(geom)as lat,geometrytype(geom)as type from point1 where id=#{id}")
-	Point1 getByID(@Param("id") Integer id);
+	Point1 getByID(@Param("id") String id);
 
 	/**
 	 * 根据时间段查询
@@ -39,7 +39,7 @@ public interface Point1Mapper extends BaseMapper<Point1> {
 	@Select("SELECT *,ST_X(geom)as lon,ST_Y(geom)as lat,geometrytype(geom)as type from point1 WHERE ST_Intersects(geom, '${s}');")
 	List<Point1> getByGeometry(@Param("s") String s);
 
-	@Insert("INSERT INTO point1(SCALE,DEPTH,LOCATION,d_id,TIME,CITY,GEOM) VALUES(#{gPoint.scale},#{gPoint.depth},#{gPoint.location},#{gPoint.dId},#{gPoint.time},#{gPoint.city},ST_GeomFromText(#{geoStr}, 4326))")
+	@Insert("INSERT INTO point1(id,SCALE,DEPTH,LOCATION,d_id,TIME,CITY,GEOM) VALUES(#{gPoint.id},#{gPoint.scale},#{gPoint.depth},#{gPoint.location},#{gPoint.dId},#{gPoint.time},#{gPoint.city},ST_GeomFromText(#{geoStr}, 4326))")
 	void saveFn(@Param("gPoint") Point1 gPoint, @Param("geoStr") String geoStr);
 
 

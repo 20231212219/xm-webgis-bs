@@ -1,5 +1,6 @@
 package com.example.test.controller;
 
+import cn.hutool.core.util.IdUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.test.common.GeoJsonUtils;
 import com.example.test.entity.GPoint;
@@ -52,6 +53,7 @@ public class GPointController {
 
 	@PostMapping
 	public Object save(@RequestBody GPoint gPoint) {
+		gPoint.setId(IdUtil.randomUUID());
 		System.out.println(gPoint);
 		Resource resource = resourceLoader.getResource("classpath:geojson\\China_1.json");
 

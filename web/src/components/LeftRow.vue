@@ -54,7 +54,7 @@ export default {
 
   mounted() {
     // this.num = 3
-    this.getNum();
+    // this.getNum();
   },
 
   methods: {
